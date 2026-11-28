@@ -639,7 +639,7 @@ def requirement(doc, nr, typ, name, text):
     w1, w2 = TEXT_W // 2, TEXT_W - TEXT_W // 2
     tc = lambda w, body, span='': ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s</w:tcPr>%s</w:tc>'
                                    % (w, span, body))
-    r1 = (tc(w1, tpl_par(doc, run('Nr. ' + nr.replace(' ', '\u00a0'), b=True, i=True), keep=True)) +
+    r1 = (tc(w1, tpl_par(doc, run(nr.replace(' ', '\u00a0'), b=True, i=True), keep=True)) +
           tc(w2, tpl_par(doc, run('Reikalavimo tipas: ' + typ, b=True, i=True), keep=True)))
     r2 = tc(TEXT_W, tpl_par(doc, run('Aprašymas: ', b=True, i=True) + inline(doc, text), keep=True),
             '<w:gridSpan w:val="2"/>')

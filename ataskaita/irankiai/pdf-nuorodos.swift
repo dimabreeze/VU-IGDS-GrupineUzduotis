@@ -5,7 +5,7 @@
 // Įrankis kiekvienai vidinei nuorodai pagal jos tekstą nustato, kas turi būti paskirties puslapyje:
 //   turinio eilutė „3.2. Testavimo atvejai ..... 76“ -> eilutė „3.2. Testavimo atvejai“;
 //   skyrius „1.1.4“, ekranas „EKRANAS01“            -> eilutė, prasidedanti „1.1.4. “ / „EKRANAS01. “;
-//   „FR 1.2.1“, „NFR 1.3.3.3“, „PR 1.6.1“                -> „Nr. FR 1.2.1“ (reikalavimo lentelė);
+//   „FR 1.2.1“, „NFR 1.3.3.3“, „PR 1.6.1“                -> „FR 1.2.1 Reikalavimo tipas…“ (reikalavimo lentelė);
 //   „Ganto diagrama, 5.4“                           -> Ganto diagramos paveikslo pavadinimas;
 //   „TA2“                                           -> „Testavimo atvejo Nr. 2“ (TA lentelės pirmas langelis);
 //   „PA1“, „P1“, „DS1“, „E1“                         -> eilutė „PA1 …“ (lentelės eilutė);
@@ -52,7 +52,9 @@ func rule(_ raw: String) -> (test: Test, global: Bool)? {
     if match(#"^\d+$"#) {   // „3 skyrius“ arba paveikslo ar lentelės numeris („5 pav.“, „5 lentelė.“)
         return ({ $0.hasPrefix(t + ". ") || $0.hasPrefix(t + " pav. ") || $0.hasPrefix(t + " lentelė. ") }, false)
     }
-    if match(#"^(N?FR|PR) \d+(\.\d+)+$"#) { return ({ $0.contains("Nr. " + t) }, true) }
+    if match(#"^(N?FR|PR) \d+(\.\d+)+$"#) {   // reikalavimo lentelės pirmoji eilutė: ID ir „Reikalavimo tipas: …“
+        return ({ $0.hasPrefix(t + " Reikalavimo tipas") }, true)
+    }
     if match(#"^TA\d+$"#) {
         let n = String(t.dropFirst(2))
         return ({ $0 == "Testavimo atvejo Nr. \(n)" || $0.hasPrefix("Testavimo atvejo Nr. \(n) ") }, true)   // TA lentelės viršus
