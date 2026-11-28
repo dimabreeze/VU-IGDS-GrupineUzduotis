@@ -24,8 +24,7 @@ CREATE TABLE "Filialas" (
 );
 
 CREATE TABLE "Kategorija" (
-    "Kodas"     VARCHAR(3)   PRIMARY KEY,
-    "Aprašymas" VARCHAR(255) NOT NULL
+    "Kodas" VARCHAR(3) PRIMARY KEY
 );
 
 CREATE TABLE "Gamintojas" (
@@ -34,8 +33,9 @@ CREATE TABLE "Gamintojas" (
 );
 
 CREATE TABLE "Motociklo tipas" (
-    "ID"          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "Pavadinimas" VARCHAR(50) NOT NULL UNIQUE
+    "ID"             INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "Pavadinimas"    VARCHAR(50) NOT NULL UNIQUE,
+    "Pavadinimas EN" VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE "Motociklo modelis" (
@@ -86,7 +86,6 @@ CREATE TABLE "Klientas" (
     "ID"                 INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "Vardas"             VARCHAR(50)  NOT NULL,
     "Pavardė"            VARCHAR(50)  NOT NULL,
-    "Gimimo data"        DATE         NOT NULL,
     "El. paštas"         VARCHAR(254) UNIQUE,
     "Telefonas"          VARCHAR(20)  NOT NULL,
     "Pažymėjimo numeris" VARCHAR(20)  NOT NULL UNIQUE,

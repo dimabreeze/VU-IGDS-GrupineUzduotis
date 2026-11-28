@@ -2,7 +2,7 @@
 
 Medžiaga ataskaitos skyriui 1.4 „Panaudos atvejų diagrama“.
 
-**Būsena:** baigta 2026-11-18. Papildyta 2026-11-18 rengiant loginę ER diagramą (8 žingsnis): pridėtas PA22 „Planuoti motociklų perkėlimą“ (FR 1.2.5). Po 1 kontrolinio taško (2026-11-19) paaiškinta, kada pasirenkamas grąžinimo filialas (PA15). Aprašant funkcijas (12 žingsnis, 2026-11-19) pridėti paaiškinimai apie išdavimą ir pavėluotą grąžinimą (PA8, PA9). Papildyta 2026-11-28: pridėtas ryšys PA9 «include» PA7 ir PA21 ataskaitų sąrašas.
+**Būsena:** baigta 2026-11-18. Papildyta 2026-11-18 rengiant loginę ER diagramą (8 žingsnis): pridėtas PA22 „Planuoti motociklų perkėlimą“ (FR 1.2.5). Po 1 kontrolinio taško (2026-11-19) paaiškinta, kada pasirenkamas grąžinimo filialas (PA15). Aprašant funkcijas (12 žingsnis, 2026-11-19) pridėti paaiškinimai apie išdavimą ir pavėluotą grąžinimą (PA8, PA9). Papildyta 2026-11-28: pridėtas ryšys PA9 «include» PA7 ir PA21 ataskaitų sąrašas; PA4 ir PA22 paaiškinimai.
 
 Diagramoje pavaizduoti visi trys vartotojai iš `02-vartotojai.md` (klientas, filialo darbuotojas, administratorius) ir jiems sistemoje prieinami panaudos atvejai. Kiekvieno panaudos atvejo ovale skliaustuose nurodytas funkcinio reikalavimo numeris (žr. `04-reikalavimai.md`), kad diagramą būtų galima susieti su reikalavimais. Panaudos atvejis „Tikrinti motociklo užimtumą“ naudojamas keliuose reikalavimuose (FR 1.2.1, FR 1.2.2, FR 1.2.4, FR 1.2.5), todėl numeris ovale nenurodytas.
 
@@ -58,14 +58,15 @@ PA numeriai naudojami tik darbe (pvz., atsekamumo matricai) ir diagramoje nerodo
 - **PA9 Įforminti išdavimą:** motociklą galima išduoti tik tada, kai jis yra išdavimo filiale ir ankstesnė jo nuoma jau užbaigta (motociklas grąžintas). Darbuotojas palygina kliento pateiktą vairuotojo pažymėjimą su sistemoje užregistruotais duomenimis (numeriu, kategorijomis ir jų galiojimu); jei jie nesutampa, darbuotojas juos pataiso. Tada PA7 dar kartą patikrina, ar klientas turi teisę vairuoti motociklą visą nuomos laikotarpį; jei ne, motociklas neišduodamas.
 - **Pavėluotas grąžinimas** atskiru panaudos atveju nevaizduojamas. Filialo tvarkaraštyje (PA8) vėluojanti nuoma pažymima, o šalia rodomas kitas to motociklo laikotarpis. Kaip ir neplanuotos techninės priežiūros atveju, darbuotojas susisiekia su kitu klientu ir perkelia rezervaciją į kitą motociklą (PA4) arba ją atšaukia (PA5). Jei klientas sutinka palaukti, grąžinus motociklą darbuotojas pakeičia rezervacijos pradžią į išdavimo laiką (PA4), kad kaina būtų skaičiuojama už trumpesnį laikotarpį. Plačiau – `12-funkcijos.md`.
 - **Grąžinimo filialas pasirenkamas rezervuojant** (PA2) kartu su išdavimo filialu, todėl jis matomas filialo tvarkaraštyje (PA8) ir PA6 gali patikrinti motociklo buvimo vietą. PA15 taikomas, kai rezervacijoje nurodytas grąžinimo filialas skiriasi nuo išdavimo filialo. Jei klientas nori grąžinti motociklą kitur, rezervacija keičiama (PA4), o PA6 patikrina, ar tai leidžiama (FR 1.2.2).
+- **Rezervacijos keitimas (PA4)** susijęs su tuo pačiu motociklu: keičiant laikotarpį tikrinamas būtent jo užimtumas. Jei jis užimtas, klientas gali atšaukti rezervaciją ir rezervuoti tą patį modelį iš naujo (kitą to paties modelio motociklą), o darbuotojas – perkelti rezervaciją į kitą motociklą.
 - **Patvirtinimas su kaina, užstatu ir baudų tarifais** yra PA2 rezultatas ir atskiru panaudos atveju nevaizduojamas.
-- **PA21 Formuoti statistines ataskaitas:** administratorius pasirenka laikotarpį ir, jei reikia, filialą. Ataskaitos skaičiuojamos iš jau saugomų duomenų, todėl atskirų lentelių nereikia (FR 1.2.5):
-    - **pajamos** – nuomų skaičius, galutinių kainų ir baudų suma pagal filialą, motociklo modelį ir mėnesį;
+- **PA21 Formuoti statistines ataskaitas:** administratorius pasirenka laikotarpį ir, jei reikia, filialą. Ataskaitos skaičiuojamos iš jau saugomų duomenų, todėl atskirų lentelių nereikia (FR 1.2.5; pavyzdžiai – `darbas/ataskaitu-pavyzdziai/`, ataskaitos 2 priedas):
+    - **pajamos** – nuomų skaičius ir galutinių kainų suma (iš jos – baudos) pagal filialą, motociklo modelį ir mėnesį;
     - **rezervacijų kanalai** – kiek rezervacijų klientai sudarė patys internetu, kiek užregistravo darbuotojai ir kiek atšaukta; ataskaita rodo, ar mažėja darbuotojų laikas, skiriamas rezervacijoms;
     - **pavėluoti grąžinimai** – jų skaičius, vidutinis vėlavimas ir baudų suma pagal filialą ir mėnesį;
     - **grąžinimai į kitą filialą** – nuomų skaičius pagal filialų porą (išdavimo → grąžinimo filialas) ir kiek motociklų dėl to padaugėjo ar sumažėjo kiekviename filiale; pagal tai planuojami perkėlimai (PA22);
     - **motociklų naudojimas** – kiekvieno motociklo nuvažiuoti kilometrai (grąžinimo ir išdavimo ridų skirtumas), nuomos ir techninės priežiūros dienos; pagal tai planuojama techninė priežiūra (PA11) ir sprendžiama, kuriuos modelius pirkti ar nurašyti.
-- **PA22 Planuoti motociklų perkėlimą:** administratorius vienu perkėlimu gali perkelti vieną ar kelis motociklus (jie vežami kartu) į kitą filialą. Perkėlimo laikotarpiu motociklai užimti taip pat, kaip nuomos ar techninės priežiūros metu (FR 1.2.5).
+- **PA22 Planuoti motociklų perkėlimą:** administratorius vienu perkėlimu gali perkelti vieną ar kelis motociklus (jie vežami kartu) į kitą filialą. Perkėlimo laikotarpiu motociklai užimti taip pat, kaip nuomos ar techninės priežiūros metu (FR 1.2.5). Kol perkėlimas nesibaigė, administratorius gali jį pakeisti, pvz., pratęsti, jei motociklai vežami ilgiau.
 
 ## Aprėpties patikrinimas
 

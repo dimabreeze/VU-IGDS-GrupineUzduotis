@@ -59,37 +59,37 @@
           <mxGeometry height="90" width="190" x="840" y="1100" as="geometry" />
         </mxCell>
         <mxCell id="leg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeWidth=3;fontSize=10;" value="" vertex="1">
-          <mxGeometry height="225" width="440" x="110" y="-25" as="geometry" />
+          <mxGeometry height="225" width="440" x="110" y="20" as="geometry" />
         </mxCell>
         <mxCell id="legt" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Legenda" vertex="1">
-          <mxGeometry height="30" width="300" x="165" y="-19" as="geometry" />
+          <mxGeometry height="30" width="300" x="165" y="26" as="geometry" />
         </mxCell>
         <mxCell id="legE" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0a30a;strokeColor=#BD7000;fontColor=#000000;fontStyle=1;fontSize=10;" value="E. Išorinė esybė" vertex="1">
-          <mxGeometry height="30" width="145" x="140" y="17" as="geometry" />
+          <mxGeometry height="30" width="145" x="140" y="62" as="geometry" />
         </mxCell>
         <mxCell id="legEt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="Yra už sistemos ribų" vertex="1">
-          <mxGeometry height="30" width="270" x="300" y="17" as="geometry" />
+          <mxGeometry height="30" width="270" x="300" y="62" as="geometry" />
         </mxCell>
         <mxCell id="legP" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;arcSize=18;" value="P. Procesas" vertex="1">
-          <mxGeometry height="30" width="145" x="140" y="60" as="geometry" />
+          <mxGeometry height="30" width="145" x="140" y="105" as="geometry" />
         </mxCell>
         <mxCell id="legPt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="Apdoroja gaunamus duomenis" vertex="1">
-          <mxGeometry height="30" width="270" x="300" y="60" as="geometry" />
+          <mxGeometry height="30" width="270" x="300" y="105" as="geometry" />
         </mxCell>
         <mxCell id="legD" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#fad7ac;strokeColor=#b46504;fontSize=10;" value="DS. Duomenų saugykla" vertex="1">
-          <mxGeometry height="48" width="145" x="140" y="100" as="geometry" />
+          <mxGeometry height="48" width="145" x="140" y="145" as="geometry" />
         </mxCell>
         <mxCell id="legDt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="Sistemoje saugomi duomenys" vertex="1">
-          <mxGeometry height="30" width="270" x="300" y="109" as="geometry" />
+          <mxGeometry height="30" width="270" x="300" y="154" as="geometry" />
         </mxCell>
         <mxCell id="la" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="" vertex="1">
-          <mxGeometry height="2" width="2" x="74" y="224" as="geometry" />
+          <mxGeometry height="2" width="2" x="74" y="269" as="geometry" />
         </mxCell>
         <mxCell id="lb" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="" vertex="1">
-          <mxGeometry height="2" width="2" x="276" y="224" as="geometry" />
+          <mxGeometry height="2" width="2" x="276" y="269" as="geometry" />
         </mxCell>
         <mxCell id="legFt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10;" value="Įvardyti judantys duomenys; lankelis – srautai kertasi nesujungti" vertex="1">
-          <mxGeometry height="30" width="270" x="300" y="160" as="geometry" />
+          <mxGeometry height="30" width="270" x="300" y="205" as="geometry" />
         </mxCell>
         <mxCell id="f0" edge="1" parent="1" source="E1" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=1.5;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=10;fontSize=18;exitX=0.139;exitY=1.004;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitPerimeter=0;" target="P2" value="Rezervacijos&amp;nbsp;&lt;div&gt;duomenys&lt;/div&gt;">
           <mxGeometry relative="1" x="0.8493" y="-60" as="geometry">
@@ -487,8 +487,8 @@
         <mxCell id="mfHCMFQTdwlTQl0sRmWN-3" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=10;" value="Duomenų srautas">
           <mxGeometry relative="1" as="geometry">
             <mxPoint y="-16" as="offset" />
-            <mxPoint x="177.5" y="183" as="sourcePoint" />
-            <mxPoint x="247.5" y="183" as="targetPoint" />
+            <mxPoint x="177.5" y="228" as="sourcePoint" />
+            <mxPoint x="247.5" y="228" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>

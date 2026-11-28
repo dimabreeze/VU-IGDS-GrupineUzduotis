@@ -35,14 +35,10 @@ FILIALAI = [  # ID, miestas, adresas, telefonas
     (2, 'Kaunas', 'Savanorių pr. 287, Kaunas', '+370 37 408 215'),
     (3, 'Klaipėda', 'Taikos pr. 141, Klaipėda', '+370 46 380 512'),
 ]
-KATEGORIJOS = [
-    ('AM', 'Mopedai ir lengvieji keturračiai (iki 45 km/h)'),
-    ('A1', 'Lengvieji motociklai (iki 125 cm³ ir 11 kW)'),
-    ('A2', 'Vidutinės galios motociklai (iki 35 kW)'),
-    ('A', 'Visi motociklai'),
-]
+KATEGORIJOS = [('AM',), ('A1',), ('A2',), ('A',)]
 GAMINTOJAI = [(1, 'Ducati'), (2, 'BMW'), (3, 'Honda'), (4, 'Yamaha')]
-TIPAI = [(1, 'Gatvės'), (2, 'Nuotykių'), (3, 'Turistinis'), (4, 'Sportinis'), (5, 'Klasikinis')]
+TIPAI = [(1, 'Gatvės', 'Street'), (2, 'Nuotykių', 'Adventure'), (3, 'Turistinis', 'Touring'),
+         (4, 'Sportinis', 'Sport'), (5, 'Klasikinis', 'Classic')]
 
 # ID, pavadinimas, tūris cm3, galia kW, sąnaudos l/100 km, gamintojas, tipas, kategorija,
 # kiek motociklų, paros kaina 2025 (2026 – brangiau), užstatas, populiarumas, ar leidžiama į užsienį
@@ -167,7 +163,7 @@ def bauda(tid, velavimas_val):
 
 PASKYROS = []      # (ID, vardas, maiša, vaidmuo)
 DARBUOTOJAI = []   # (ID, vardas, pavardė, el. paštas, tel., filialas, paskyra)
-KLIENTAI = []      # (ID, vardas, pavardė, gimimo data, el. paštas, tel., pažymėjimas, paskyra)
+KLIENTAI = []      # (ID, vardas, pavardė, el. paštas, tel., pažymėjimas, paskyra)
 KL_KAT = []        # (klientas, kategorija, galioja iki)
 TEISES = {}        # klientas -> {kategorija: galioja iki}
 
@@ -201,8 +197,10 @@ def sukurti_zmones():
             kategorijos, metai = [], (1980, 2000)   # tik B kategorija – motociklų nuomotis negali
         else:
             kategorijos, metai = ['A1', 'A2', 'A'], (1970, 1995)
-        gim = date(R.randint(*metai), R.randint(1, 12), R.randint(1, 28))
-        KLIENTAI.append((kid, 'Klientas', str(kid), gim, f'{prisij}@gmail.com' if su_paskyra else None,
+        # buvusi gimimo data (atributas pašalintas 2026-11-28): atsitiktiniai skaičiai traukiami kaip anksčiau,
+        # kad kiti duomenys, į kuriuos remiasi testavimo atvejai, nepasikeistų
+        date(R.randint(*metai), R.randint(1, 12), R.randint(1, 28))
+        KLIENTAI.append((kid, 'Klientas', str(kid), f'{prisij}@gmail.com' if su_paskyra else None,
                          telefonas(), str(numeriai[kid - 1]), paskyra))
         galioja = date(R.randint(2028, 2038), R.randint(1, 12), R.randint(1, 28))
         if kid == 26:
@@ -271,7 +269,7 @@ def nauja_nuoma(m, pradzia, paros, grazinimo_fil, sukurta, busena, velavimas=Non
     pabaiga = pabaiga or pradzia + timedelta(days=paros)
     klientai = tinkami_klientai(m['kategorija'], pabaiga)
     kl = R.choice(klientai)
-    turi_paskyra = KLIENTAI[kl - 1][7] is not None
+    turi_paskyra = KLIENTAI[kl - 1][6] is not None
     darb = None if (turi_paskyra and R.random() < 0.7) else darbuotojas_filiale(m['filialas'])
     t = tarifas(m['modelis'], sukurta.date())
     nid = len(NUOMOS) + 1
@@ -470,9 +468,9 @@ def rasyti():
     p.append('BEGIN;\n')
     p.append(insert('Paskyra', ['ID', 'Prisijungimo vardas', 'Slaptažodžio maiša', 'Vaidmuo'], PASKYROS, True))
     p.append(insert('Filialas', ['ID', 'Miestas', 'Adresas', 'Telefonas'], FILIALAI, True))
-    p.append(insert('Kategorija', ['Kodas', 'Aprašymas'], KATEGORIJOS))
+    p.append(insert('Kategorija', ['Kodas'], KATEGORIJOS))
     p.append(insert('Gamintojas', ['ID', 'Pavadinimas'], GAMINTOJAI, True))
-    p.append(insert('Motociklo tipas', ['ID', 'Pavadinimas'], TIPAI, True))
+    p.append(insert('Motociklo tipas', ['ID', 'Pavadinimas', 'Pavadinimas EN'], TIPAI, True))
     p.append(insert('Motociklo modelis', ['ID', 'Pavadinimas', 'Variklio tūris', 'Galia', 'Degalų sąnaudos', 'Nuotrauka',
                                           'Gamintojo ID', 'Tipo ID', 'Kategorijos kodas'],
                     [(m[0], m[1], m[2], m[3], m[4], f'nuotraukos/{NUOTRAUKA[m[0]]}.jpg', m[5], m[6], m[7]) for m in MODELIAI], True))
@@ -482,7 +480,7 @@ def rasyti():
                       m['filialas']) for m in MOTOCIKLAI], True))
     p.append(insert('Tarifas', ['ID', 'Paros kaina', 'Užstatas', 'Galioja nuo', 'Galioja iki', 'Modelio ID'], TARIFAI, True))
     p.append(insert('Baudos pakopa', ['Tarifo ID', 'Vėlavimas nuo (val.)', 'Bauda'], PAKOPOS))
-    p.append(insert('Klientas', ['ID', 'Vardas', 'Pavardė', 'Gimimo data', 'El. paštas', 'Telefonas', 'Pažymėjimo numeris',
+    p.append(insert('Klientas', ['ID', 'Vardas', 'Pavardė', 'El. paštas', 'Telefonas', 'Pažymėjimo numeris',
                                  'Paskyros ID'], KLIENTAI, True))
     p.append(insert('Kliento kategorija', ['Kliento ID', 'Kategorijos kodas', 'Galioja iki'], KL_KAT))
     p.append(insert('Darbuotojas', ['ID', 'Vardas', 'Pavardė', 'El. paštas', 'Telefonas', 'Filialo ID', 'Paskyros ID'],

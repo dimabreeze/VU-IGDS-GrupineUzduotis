@@ -28,7 +28,7 @@ Medžiaga ataskaitos skyriui 1.1.3 „Vartotojai“. Vartotojų uždaviniai atit
     - iš anksto planuoja motociklo techninę priežiūrą, nurodydamas jos laikotarpį; tuo laikotarpiu motociklas nerodomas paieškoje ir jo negalima rezervuoti;
     - neplanuotos techninės priežiūros atveju, jei motociklas jau rezervuotas, susisiekia su klientu, pasiūlo kitą motociklą ir perkelia arba atšaukia rezervaciją; tik tada sistema leidžia suplanuoti priežiūrą.
 - **Patirtis dalykinėje srityje:** eilinis darbuotojas.
-- **Patirtis informacinėse technologijose:** patyręs (bazinis kompiuterinis raštingumas).
+- **Patirtis informacinėse technologijose:** naujokas – patyręs (pakanka bazinio kompiuterinio raštingumo).
 - **Papildomos charakteristikos:**
     - dirba prie aptarnavimo stalo, dažnai priimamas tik sezonui;
     - todėl sistemą turi išmokti per trumpą laiką (per maždaug tris valandas), o kasdienes operacijas atlikti nedideliu veiksmų skaičiumi.

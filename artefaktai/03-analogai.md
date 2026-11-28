@@ -90,4 +90,8 @@ Priežiūros laikotarpiai planuojami su datomis ir automatiškai pašalina motoc
 6. **Pritaikyta motociklų nuomai.**  
 Skirtingai nei universali RentSyst sistema, mūsų IS orientuota į motociklų nuomos specifiką (kategorijos A2/A, kelionės į užsienį).
 
-**Kodėl ne paruošta SaaS sistema.** RentSyst „Basic“ planas UAB „Brrrūm“ kainuotų apie 120 € per mėnesį be PVM, tačiau viešai nėra informacijos, ar sistema tikrina vairuotojo pažymėjimo kategoriją ir ar leidžia grąžinimą į kitą filialą tikrindama, kuriame filiale motociklas turi būti kitos rezervacijos pradžioje. Būtent šios taisyklės sprendžia pagrindines įmonės problemas (dvigubas rezervacijas ir nenuoseklų teisių tikrinimą). Nuosavos sistemos sukūrimas kainuoja daugiau, tačiau nėra nuolatinio mokesčio, didėjančio kartu su parku, o duomenys lieka įmonės duomenų bazėje.
+**Kodėl ne paruošta SaaS sistema.** RentSyst „Basic“ planas UAB „Brrrūm“ parkui kainuotų apie 120 € per mėnesį be PVM. Tačiau viešai nėra informacijos, ar ši sistema tikrina vairuotojo pažymėjimo kategoriją pagal motociklo klasę ir ar, leisdama grąžinti motociklą į kitą filialą, tikrina, kuriame filiale jis turi būti kitos rezervacijos pradžioje. Šias motociklų nuomos taisykles įmonė nori užtikrinti sistemoje, o ne darbuotojų atidumu. Be to, nuosava sistema:
+- neturi nuolatinio mokesčio, kuris didėja kartu su parku: jos sukūrimas – vienkartinė investicija su baigtiniu ir apskaičiuojamu atsipirkimo laikotarpiu (ekonominis pagrindimas į šio darbo apimtį neįeina);
+- leidžia įmonei pačiai spręsti, kada ir kaip ją plėsti (pvz., perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4), nepriklausant nuo tiekėjo planų ir kainų;
+- palieka duomenis įmonės duomenų bazėje;
+- gali būti naudojama toliau: pritaikyta automobilių nuomai arba parduodama kaip paruoštas sprendimas kitoms nuomos įmonėms.

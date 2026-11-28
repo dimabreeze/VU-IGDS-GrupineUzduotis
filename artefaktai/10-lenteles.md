@@ -2,7 +2,7 @@
 
 Medžiaga ataskaitos skyriams 2.1.2 „Duomenų modelis“ ir 2.2.2 „Duomenų modelio aprašymas“.
 
-**Būsena:** baigta 2026-11-19. Aprašant funkcijas (12 žingsnis, 2026-11-19) patikslintas skyrius „Taisyklės, kurias tikrina sistemos funkcijos“: užimtumo laikotarpio apibrėžimas, užraktai, išdavimo ir nurašymo taisyklės. Papildyta 2026-11-28: patikslinta, kada kviečiama `tikrintiKlientoTeise`.
+**Būsena:** baigta 2026-11-19. Aprašant funkcijas (12 žingsnis, 2026-11-19) patikslintas skyrius „Taisyklės, kurias tikrina sistemos funkcijos“: užimtumo laikotarpio apibrėžimas, užraktai, išdavimo ir nurašymo taisyklės. Papildyta 2026-11-28: patikslinta, kada kviečiama `tikrintiKlientoTeise`; pašalintas Kategorijos stulpelis „Aprašymas“, Motociklo tipui pridėtas „Pavadinimas EN“ (NFR 1.3.2.1), skyriuje „Bendri sprendimai“ – kalbos; pašalinta Kliento „Gimimo data“.
 
 Fizinė ER diagrama sudaryta iš loginės ER diagramos (`08-loginis-er.md`). Kiekviena esybė tapo lentele, `M:N` ryšiai – atskiromis lentelėmis, o `1:N` ir `1:1` ryšiai – išoriniais raktais. Diagrama nubraižyta varnos pėdos žymėjimu: lentelė vaizduojama trimis stulpeliais (raktas, atributas, duomenų tipas), ryšys jungia pirminio rakto eilutę su išorinio rakto eilute, o linijos galai rodo, kiek įrašų gali būti kiekvienoje ryšio pusėje (kodėl kiekvienas ryšys toks – skyrius „Ryšiai“). Lentelės nuspalvintos pagal tas pačias sritis kaip loginėje diagramoje. Diagramoje rodomi tik pirminiai ir išoriniai raktai, atributų pavadinimai ir duomenų tipai; kiti apribojimai (`NOT NULL`, `UNIQUE`, `CHECK`, numatytosios reikšmės) aprašyti lentelių aprašyme.
 
@@ -18,7 +18,7 @@ Savikontrolei parašytas SQL skriptas `darbas/schema.sql`, kuris sukuria šią s
 
 - **Duomenų bazių valdymo sistema nepasirinkta.** Naudojami tik SQL standarto duomenų tipai: `INTEGER`, `SMALLINT`, `DECIMAL`, `VARCHAR`, `CHAR`, `DATE`, `TIMESTAMP`, `BOOLEAN`. Pavadinimai tokie pat kaip loginėje diagramoje, o išorinio rakto pavadinime nurodoma lentelė, į kurią jis rodo (pvz., „Filialo ID“).
 - **Pirminiai raktai.** Loginio modelio „Kodas“ tampa sveikojo skaičiaus pirminiu raktu „ID“, kurį sistema sugeneruoja automatiškai. Toks raktas nesikeičia ir yra trumpas išoriniuose raktuose. Išimtis – Kategorija: jos raktas yra pati kategorijos žymė „Kodas“ (AM, A1, A2, A), nes ji trumpa, nekinta ir suprantama be papildomos užklausos. Paskyros raktas taip pat „ID“, o loginio modelio raktas „Prisijungimo vardas“ tapo unikaliu atributu, kad jį būtų galima pakeisti nekeičiant susijusių įrašų.
-- **Laikas ir datos.** Visi motociklo užimtumo laikotarpiai – nuomos planuojama pradžia ir pabaiga, išdavimo ir grąžinimo laikas, techninės priežiūros ir perkėlimo pradžia ir pabaiga – saugomi kaip `TIMESTAMP`, nes prieinamumą reikia rodyti tiksliai, o vėlavimas skaičiuojamas valandomis. `DATE` naudojama tik kalendorinėms datoms, nesusijusioms su užimtumu: tarifo galiojimui (tarifas parenkamas pagal rezervavimo dieną), kategorijos galiojimui ir gimimo datai.
+- **Laikas ir datos.** Visi motociklo užimtumo laikotarpiai – nuomos planuojama pradžia ir pabaiga, išdavimo ir grąžinimo laikas, techninės priežiūros ir perkėlimo pradžia ir pabaiga – saugomi kaip `TIMESTAMP`, nes prieinamumą reikia rodyti tiksliai, o vėlavimas skaičiuojamas valandomis. `DATE` naudojama tik kalendorinėms datoms, nesusijusioms su užimtumu: tarifo galiojimui (tarifas parenkamas pagal rezervavimo dieną) ir kategorijos galiojimui.
 - **Pinigų sumos** saugomos kaip `DECIMAL` eurais (ne slankiojo kablelio skaičiai), kad nebūtų apvalinimo klaidų.
 - **Silpnos esybės.** Išdavimo ir Grąžinimo pirminis raktas kartu yra išorinis raktas į Nuomą („Nuomos ID“), todėl kiekviena nuoma turi ne daugiau kaip vieną išdavimą ir vieną grąžinimą. Baudos pakopos pirminis raktas sudėtinis: tarifas ir dalinis raktas „Vėlavimas nuo (val.)“.
 - **`M:N` ryšiai** tapo lentelėmis su sudėtiniu pirminiu raktu: Kliento kategorija (ryšys „turi teisę“ su atributu „Galioja iki“) ir Perkeliamas motociklas (ryšys „perkeliamas“). Kiekvieno ryšio kardinalumas ir privalomumas paaiškintas skyriuje „Ryšiai“.
@@ -26,6 +26,7 @@ Savikontrolei parašytas SQL skriptas `darbas/schema.sql`, kuris sukuria šią s
 - **Įrašų trynimas.** Kartu su pagrindiniu įrašu ištrinami tik nuo jo priklausantys įrašai: tarifo baudų pakopos, kliento kategorijos ir perkėlimo motociklai. Kitų įrašų, į kuriuos yra nuorodų, ištrinti negalima: užbaigtos nuomos ir jų istorija saugomos ne trumpiau kaip 5 metus (NFR 1.3.4.2), o nebenaudojamo motociklo požymis „Naudojamas“ išjungiamas (motociklas netrinamas).
 - **Normalizacija.** Lentelės atitinka trečiąją normalinę formą: reikšmės atominės, o neraktiniai atributai priklauso tik nuo viso pirminio rakto. Sąmoningas nukrypimas – Grąžinimo „Galutinė kaina“ ir „Bauda“. Tai išvestiniai atributai, kuriuos galima apskaičiuoti iš tarifo, nuomos laikų ir baudų pakopų, bet jie saugomi kaip užfiksuotas atsiskaitymo su klientu rezultatas: skaičiavimo taisyklės gali keistis, o perskaičiuotos senų nuomų sumos nebesutaptų su sumokėtomis.
 - **Klasifikatoriai.** Gamintojas, Motociklo tipas ir Kategorija – atskiros lentelės, nes jų reikšmės kartojasi daugelyje modelių, pagal jas ieškoma ir grupuojamos ataskaitos, o įvedant tekstą ta pati reikšmė galėtų būti užrašyta skirtingai. Gamintojus ir tipus tvarko administratorius kartu su modeliais (FR 1.2.5), kategorijos įvedamos diegiant sistemą. Nuomos „Būsena“ ir Paskyros „Vaidmuo“ į atskiras lenteles neiškeliami: jų reikšmių sąrašą nustato ne įmonė, o pati sistema (nuo būsenos priklauso nuomos eiga, nuo vaidmens – leidžiami veiksmai, NFR 1.3.5.1), todėl nauja reikšmė be programos pakeitimų nebūtų naudinga. Šių atributų leistinos reikšmės apribotos `CHECK` sąlyga. Filialo „Miestas“ nesikartoja (kiekvienas filialas kitame mieste), o techninės priežiūros „Priežastis“ – laisvas aprašymas.
+- **Kalbos (NFR 1.3.2.1).** Sąsajos tekstai saugomi vertimų failuose. Motociklo tipus tvarko administratorius, todėl tipo pavadinimas saugomas abiem kalbomis („Pavadinimas“, „Pavadinimas EN“). Gamintojų ir modelių pavadinimai neverčiami. Kategorija turi tik kodą (AM, A1, A2, A): kokius motociklus ji leidžia vairuoti, nustato nacionalinės taisyklės, todėl sistema jų nedubliuoja.
 - **Išplečiamumas.** Kadangi kategorijų apimties taisyklės nesaugomos, naujas pažymėjimo kategorijas (pvz., B, C, D) ir naujus motociklų tipus galima pridėti kaip įrašus, nekeičiant schemos. Kitų transporto priemonių nuomai reikėtų tik apibendrinti lentelę „Motociklo modelis“.
 
 ### Taisyklės, kurias tikrina sistemos funkcijos
@@ -141,7 +142,6 @@ Vairuotojo pažymėjimo kategorijų klasifikatorius. Įrašai (AM, A1, A2, A) į
 | Atributas | Duomenų tipas | Apribojimai |
 |---|---|---|
 | Kodas | `VARCHAR(3)` | `PK` |
-| Aprašymas | `VARCHAR(255)` | `NOT NULL`; paaiškinimas klientui, pvz., „A2 – vidutinės galios motociklai“ |
 
 ### Gamintojas
 
@@ -160,6 +160,7 @@ Motociklų tipų klasifikatorius paieškai ir kortelei (pvz., turistinis, enduro
 |---|---|---|
 | ID | `INTEGER` | `PK`, generuojamas automatiškai |
 | Pavadinimas | `VARCHAR(50)` | `NOT NULL`, `UNIQUE` |
+| Pavadinimas EN | `VARCHAR(50)` | `NOT NULL`, `UNIQUE`; pavadinimas anglų kalba (NFR 1.3.2.1) |
 
 ### Motociklo modelis
 
@@ -225,7 +226,6 @@ Nuomininkas ir jo vairuotojo pažymėjimo duomenys.
 | ID | `INTEGER` | `PK`, generuojamas automatiškai |
 | Vardas | `VARCHAR(50)` | `NOT NULL` |
 | Pavardė | `VARCHAR(50)` | `NOT NULL` |
-| Gimimo data | `DATE` | `NOT NULL` |
 | El. paštas | `VARCHAR(254)` | `UNIQUE`; gali būti tuščias, jei klientą telefonu užregistravo darbuotojas; pagal jį paskyra susiejama su klientu |
 | Telefonas | `VARCHAR(20)` | `NOT NULL` |
 | Pažymėjimo numeris | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` |

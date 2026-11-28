@@ -2,7 +2,7 @@
 
 Medžiaga ataskaitos skyriui 1.5.1 „Duomenų srautų diagrama“.
 
-**Būsena:** baigta 2026-11-19. Po 1 kontrolinio taško (2026-11-19) pridėti srautai DS2 → P3 ir DS4 → P3 (srautų – 49), patikslinta, kada P6 įrašo naują motociklo filialą. Rengiant fizinę ER diagramą (10 žingsnis, 2026-11-19) į DS2 įtrauktos naujos esybės Gamintojas ir Motociklo tipas; diagrama nekeičiama. Papildyta 2026-11-28: P3 rašo į DS4 (pažymėjimo duomenys tikslinami išduodant), srautas DS5 → P1 pervadintas „Nuomų laikotarpiai ir rezultatai“, diagrama perbraižyta kompaktiškiau.
+**Būsena:** baigta 2026-11-19. Po 1 kontrolinio taško (2026-11-19) pridėti srautai DS2 → P3 ir DS4 → P3 (srautų – 49), patikslinta, kada P6 įrašo naują motociklo filialą. Rengiant fizinę ER diagramą (10 žingsnis, 2026-11-19) į DS2 įtrauktos naujos esybės Gamintojas ir Motociklo tipas; diagrama nekeičiama. Papildyta 2026-11-28: P3 rašo į DS4 (pažymėjimo duomenys tikslinami išduodant), srautas DS5 → P1 pervadintas „Nuomų laikotarpiai ir rezultatai“, diagrama perbraižyta kompaktiškiau; naujas filialas po perkėlimo – laiko įvykis.
 
 Diagrama nubraižyta viename lygyje („0 lygis“) su procesais, kaip dėstytojo anksčiau priimtame pavyzdyje (`saltiniai/lab-DSD-diagrama.png`): atskiros konteksto diagramos ir gilesnių lygių nėra. 
 Žymėjimas: 
@@ -73,7 +73,7 @@ Saugyklos sudarytos iš loginės ER diagramos esybių (`08-loginis-er.md`); su s
 - **P7 užimtumo ir nuomų duomenis gauna iš P1**, nes tik P1 skaito visus užimtumo laikotarpius. Taip išvengiama dar kelių srautų iš saugyklų, kurie kirstų daugelį kitų.
 - **P3 skaito motociklų ir klientų duomenis.** Tvarkaraštyje ir išduodant darbuotojas turi matyti, kuris motociklas (valstybinis numeris) ir kuriam klientui (vardas, pažymėjimo numeris) išduodamas, todėl P3 skaito DS2 ir DS4. Baudų pakopas P3 ima iš DS3 pagal tarifą, su kuriuo susieta nuoma (ryšys „įkainojama“, `08-loginis-er.md`). Grąžinimo filialas pasirenkamas rezervuojant (P2), todėl grąžinant jis neįvedamas, o P3 įrašo jį į DS2 kaip naują motociklo filialą.
 - **P3 tikrina pažymėjimą išduodant (PA7).** Darbuotojas sutikrina kliento pateiktą vairuotojo pažymėjimą su DS4 duomenimis ir, jei jie nesutampa, juos pataiso, todėl P3 rašo į DS4. Reikiamą modelio kategoriją P3 ima iš DS2, kurią jis jau skaito, todėl šiam patikrinimui P1 nereikalingas.
-- **Naujas filialas po perkėlimo.** P6 įrašo naują motociklo filialą į DS2, kai baigiasi perkėlimo laikotarpis, o ne planuodamas perkėlimą; iki tol motociklo buvimo vietą nusako motociklo buvimo vietos taisyklė (`08-loginis-er.md`).
+- **Naujas filialas po perkėlimo.** P6 įrašo naują motociklo filialą į DS2, kai baigiasi perkėlimo laikotarpis, o ne planuodamas perkėlimą. Tai laiko įvykis: sistema naują filialą įrašo automatiškai perkėlimo pabaigos laiku, o jei perkėlimas vėluoja, administratorius pakeičia jo pabaigą (PA22). Iki tol motociklo buvimo vietą nusako motociklo buvimo vietos taisyklė (`08-loginis-er.md`).
 - **Neplanuota techninė priežiūra** atskiru procesu nevaizduojama: darbuotojas per P2 perkelia rezervaciją į kitą motociklą arba ją atšaukia, o tada per P4 suplanuoja priežiūrą (FR 1.2.4). Susisiekimas su klientu vyksta už sistemos ribų.
 - **Prisijungimas nevaizduojamas** (laikomas bazine funkcija). Todėl paskyrų saugyklą DS8 skaito tik P5 (darbuotojų paskyrų tvarkymas), o kliento paskyros sukūrimas registruojantis diagramoje nerodomas.
 - **Perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4** (mokėjimai, pažeidimai, buhalterinė apskaita, nuolaidos) neįtraukti, kaip ir ER diagramoje.

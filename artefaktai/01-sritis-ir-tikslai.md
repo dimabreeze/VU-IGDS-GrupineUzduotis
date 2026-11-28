@@ -43,18 +43,18 @@ Tokia praktika būdinga ir Lietuvos rinkai. Peržiūrėjus aštuonių Lietuvos m
 
 ## IS tikslai
 
-1. **Panaikinti dvigubas rezervacijas ir užtikrinti momentinį patvirtinimą.** Motociklo užimtumas tikrinamas vienoje bendroje duomenų bazėje rezervacijos metu, todėl klientas iš karto gauna galutinį atsakymą.
-2. **Sumažinti darbuotojų laiką, skiriamą rezervacijoms.** Dauguma rezervacijų atliekama ir keičiama internetu be darbuotojo dalyvavimo; darbuotojas tik išduoda ir priima motociklą.
-3. **Užtikrinti skaidrią ir teisingą kainą.** Kaina, užstatas ir baudos skaičiuojami automatiškai pagal tarifus, o klientas prieš rezervuodamas mato kainą, užstatą ir aiškius baudų už pavėluotą grąžinimą tarifus.
-4. **Padidinti paslaugos prieinamumą.** Rezervuoti galima visą parą iš bet kurio įrenginio, matant visų filialų pasiūlymą; be to, galimas grąžinimas į kitą filialą.
-5. **Sumažinti riziką įmonei.** Motociklas neišduodamas klientui, kurio pažymėjime nėra tinkamos kategorijos arba ji negalioja visą nuomos laikotarpį.
-6. **Suteikti vadovui duomenų sprendimams priimti.** Sistema rodo esamus ir istorinius parko užimtumo duomenis ir formuoja statistines ataskaitas apie pajamas, rezervacijų kanalus, pavėluotus ir į kitą filialą grąžintus motociklus bei motociklų naudojimą.
+1. **Panaikinti dvigubas rezervacijas ir užtikrinti momentinį patvirtinimą.** Motociklo užimtumas tikrinamas vienoje bendroje duomenų bazėje rezervacijos metu, todėl klientas iš karto gauna galutinį atsakymą. Siektinas rezultatas: dvigubų rezervacijų nėra – iš kelių vienu metu pateiktų to paties motociklo rezervacijų patvirtinama tik viena (NFR 1.3.3.3).
+2. **Sumažinti darbuotojų laiką, skiriamą rezervacijoms.** Dauguma rezervacijų atliekama ir keičiama internetu be darbuotojo dalyvavimo; darbuotojas tik išduoda ir priima motociklą. Siektinas rezultatas: didėja internetu klientų pačių sudarytų rezervacijų dalis (statistinė ataskaita apie rezervacijų kanalus).
+3. **Užtikrinti skaidrią ir teisingą kainą.** Kaina, užstatas ir baudos skaičiuojami automatiškai pagal tarifus, o klientas prieš rezervuodamas mato kainą, užstatą ir aiškius baudų už pavėluotą grąžinimą tarifus. Siektinas rezultatas: kaina ir bauda skaičiuojamos tik sistemoje, rankinių skaičiavimų nėra.
+4. **Padidinti paslaugos prieinamumą.** Rezervuoti galima visą parą iš bet kurio įrenginio, matant visų filialų pasiūlymą; be to, galimas grąžinimas į kitą filialą. Siektinas rezultatas: sistema pasiekiama ne mažiau kaip 99 % laiko (NFR 1.3.3.2).
+5. **Sumažinti riziką įmonei.** Motociklas neišduodamas klientui, kurio pažymėjime nėra tinkamos kategorijos arba ji negalioja visą nuomos laikotarpį. Siektinas rezultatas: nėra nė vienos rezervacijos ar išdavimo, kai kliento kategorija netinka arba negalioja visą nuomos laikotarpį.
+6. **Suteikti vadovui duomenų sprendimams priimti.** Sistema rodo esamus ir istorinius parko užimtumo duomenis ir formuoja statistines ataskaitas apie pajamas, rezervacijų kanalus, pavėluotus ir į kitą filialą grąžintus motociklus bei motociklų naudojimą. Siektinas rezultatas: parko užimtumo ir ataskaitų nebereikia skaičiuoti rankiniu būdu.
 
 ## Sistemos ribos
 
 Į pirmąją sistemos versiją **neįeina** (keturi iš jų aprašyti kaip perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4):
 
-- mokėjimas internetu ir integracija su mokėjimų sistema (šioje versijoje už nuomą sumokama filiale);
+- mokėjimas internetu ir integracija su mokėjimų sistema (šioje versijoje už nuomą sumokama ir užstatas paliekamas filiale: sistema apskaičiuoja sumas, bet mokėjimo ir užstato fakto neregistruoja);
 - mokėjimas dalimis;
 - nuoma organizacijoms (juridiniams asmenims);
 - integracija su buhalterinės apskaitos sistema;

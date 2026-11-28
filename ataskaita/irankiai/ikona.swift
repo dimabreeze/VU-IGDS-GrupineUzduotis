@@ -18,6 +18,8 @@ case "DRAWIO": color = NSColor(calibratedRed: 0.95, green: 0.55, blue: 0.10, alp
 case "XLSX": color = NSColor(calibratedRed: 0.13, green: 0.45, blue: 0.27, alpha: 1)
 case "PNG": color = NSColor(calibratedRed: 0.15, green: 0.39, blue: 0.92, alpha: 1)
 case "HTML", "CSS": color = NSColor(calibratedRed: 0.49, green: 0.23, blue: 0.93, alpha: 1)
+case "PDF": color = NSColor(calibratedRed: 0.80, green: 0.13, blue: 0.13, alpha: 1)
+case "SQL": color = NSColor(calibratedRed: 0.05, green: 0.50, blue: 0.55, alpha: 1)
 default: color = NSColor.darkGray
 }
 

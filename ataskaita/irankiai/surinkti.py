@@ -27,6 +27,7 @@ ataskaita.md sintaksė (Markdown poaibis):
                                     (iki bloko pabaigos) gali eiti punktai „- “ (iki 3 lygių pagal įtrauką)
                                     ir pastraipos; „Sąlygos po“ – paskutinė lentelės eilutė
   ::: gulscias ... :::              gulsčias puslapis (atskiras skyrius)
+  ::: gulscias siauros-parastes      gulsčias puslapis siauromis paraštėmis (didelei diagramai)
   \\pagebreak                        naujas puslapis
   @pav:id, @lent:id                 nuoroda į paveikslo ar lentelės numerį
   Paveikslų ir lentelių pavadinimai (taip pat reikalavimų ir TA) dedami po objektu centre (stilius Caption);
@@ -96,6 +97,7 @@ class Doc:
         self.link_count = 0
         self.icon_cache = {}
         self.landscape = False
+        self.narrow = False
         self.sections = 0       # kiek skyrių pertraukų įterpta
         self.secs = set()       # skyrių numeriai (be galinio taško)
         self.ids = set()        # ID, turintys žymę (FR 1.2.1, PA1, ...)
@@ -454,7 +456,11 @@ def figure(doc, cap_text, path, opts):
     o = dict(re.findall(r'(\w+)=([^\s}]+)', opts))
     wpx, hpx = png_size(path)
     max_w = TEXT_W_LAND if doc.landscape else TEXT_W
-    if doc.landscape:
+    if doc.narrow:
+        # siauros paraštės: pavadinimui ir šaltinio failų nuorodoms paliekama 4 cm
+        max_w = PG_H - 2 * N_SIDE
+        max_h = PG_W - N_TOP - N_BOTTOM - (4 * CM if o.get('failai') else 2 * CM)
+    elif doc.landscape:
         # gulsčiame puslapyje vieta paliekama tik pavadinimui ir šaltinio failų nuorodoms
         max_h = PG_W - 2 * M_TOP - (int(4.5 * CM) if o.get('failai') else 3 * CM)
     else:
@@ -752,13 +758,21 @@ def test_case(doc, nr, name, block):
 
 
 # ---------------------------------------------------------------- skyriai (puslapio orientacija)
-def sect_xml(sect_tpl, landscape, first):
+# Siauros gulsčio puslapio paraštės (::: gulscias siauros-parastes): viršuje 0,5 cm, apačioje 1 cm,
+# kairėje ir dešinėje 1 cm; puslapio numeris – 0,5 cm nuo krašto.
+N_TOP, N_BOTTOM, N_SIDE, N_FOOTER = 283, 567, 567, 283
+
+
+def sect_xml(sect_tpl, landscape, first, narrow=False):
     s = sect_tpl
     if not first:
         s = s.replace('<w:titlePg/>', '')
         s = re.sub(r'<w:pgNumType [^>]*/>', '', s)
     if landscape:
         s = re.sub(r'<w:pgSz [^>]*/>', '<w:pgSz w:w="%d" w:h="%d" w:orient="landscape"/>' % (PG_H, PG_W), s)
+    if narrow:
+        s = re.sub(r'<w:pgMar [^>]*/>', '<w:pgMar w:top="%d" w:right="%d" w:bottom="%d" w:left="%d" w:header="%d" '
+                   'w:footer="%d" w:gutter="0"/>' % (N_TOP, N_SIDE, N_BOTTOM, N_SIDE, N_TOP, N_FOOTER), s)
     return s
 
 
@@ -867,11 +881,14 @@ def convert(doc, md, sect_tpl):
                        % sect_xml(sect_tpl, False, first_section))
             first_section = False
             doc.landscape = True
+            doc.narrow = 'siauros-parastes' in s
             k += 1
             continue
         if s == ':::' and doc.landscape:
-            out.append('<w:p><w:pPr><w:sectPr>%s</w:sectPr></w:pPr></w:p>' % sect_xml(sect_tpl, True, False))
+            out.append('<w:p><w:pPr><w:sectPr>%s</w:sectPr></w:pPr></w:p>'
+                       % sect_xml(sect_tpl, True, False, doc.narrow))
             doc.landscape = False
+            doc.narrow = False
             k += 1
             continue
         if s.startswith('::: reikalavimas'):

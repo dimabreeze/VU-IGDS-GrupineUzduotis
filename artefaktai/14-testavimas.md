@@ -2,7 +2,7 @@
 
 Medžiaga ataskaitos skyriams 3.1 „Testavimo apžvalga“ ir 3.2 „Testavimo atvejai“.
 
-**Būsena:** baigta 2026-11-19. Per 2 kontrolinį tašką (2026-11-20) 3.1.2 skyriaus lentelėje prie FR 1.2.1 pridėtas TA2 1 žingsnis. 2026-11-24 pradiniai duomenys pateikti sąrašais, nurodyta, kas atlieka žingsnius; pradiniai duomenys nebesiejami su bandomosios duomenų bazės būsena; bandomieji duomenys apibrėžti 2.2.1 skyriuje, pastaba apie tuščius stulpelius perkelta į 3.2 skyrių; sąlygos po pateiktos sąrašais ir ataskaitoje perkeltos į TA lentelės paskutinę eilutę. 2026-11-25 sąlygose po nurodytos lentelės ir stulpeliai, kuriuos tikrina testuotojas (pilkoji dėžė); TA1 papildytas 9 žingsniu (paieška techninės priežiūros metu), TA sandara (aprašymas, pradiniai duomenys, žingsniai, sąlygos po) aprašyta 3.2 skyriuje sąrašu, įžangoje liko tik testavimo būdas. Papildyta 2026-11-28: TA2 papildytas 6 žingsniu (pažymėjimo tikrinimas išduodant).
+**Būsena:** baigta 2026-11-19. Per 2 kontrolinį tašką (2026-11-20) 3.1.2 skyriaus lentelėje prie FR 1.2.1 pridėtas TA2 1 žingsnis. 2026-11-24 pradiniai duomenys pateikti sąrašais, nurodyta, kas atlieka žingsnius; pradiniai duomenys nebesiejami su bandomosios duomenų bazės būsena; bandomieji duomenys apibrėžti 2.2.1 skyriuje, pastaba apie tuščius stulpelius perkelta į 3.2 skyrių; sąlygos po pateiktos sąrašais ir ataskaitoje perkeltos į TA lentelės paskutinę eilutę. 2026-11-25 sąlygose po nurodytos lentelės ir stulpeliai, kuriuos tikrina testuotojas (pilkoji dėžė); TA1 papildytas 9 žingsniu (paieška techninės priežiūros metu), TA sandara (aprašymas, pradiniai duomenys, žingsniai, sąlygos po) aprašyta 3.2 skyriuje sąrašu, įžangoje liko tik testavimo būdas. Papildyta 2026-11-28: TA2 papildytas 6 žingsniu (pažymėjimo tikrinimas išduodant); TA2 pradiniai duomenys (84 VZL), NFR 1.3.4.3 – tikrinamas matuojant.
 
 Testavimas planuojamas sistemos lygiu, testavimo atvejai (TA) sudaryti pagal panaudos atvejus. Sistema tikrinama juodosios dėžės principu per sąsają, o duomenų bazėje papildomai patikrinama, kas įrašyta, – tai pilkosios dėžės testavimas. Duomenys parinkti ekvivalenčių klasių ir ribinių reikšmių metodais, ir kiekvienas TA apima ne tik tinkamus, bet ir netinkamus duomenis.
 
@@ -40,7 +40,7 @@ Stulpelyje „Kaip tikrinama“ nurodytas testavimo atvejis (3.2 skyrius) arba t
 | Prieiga pagal vaidmenis | NFR 1.3.5.1 | TA1 (1 žingsnis): klientas mato tik savo rezervacijas |
 | Duomenų apsauga | NFR 1.3.5.2 | Kreipiantis HTTP adresu naršyklė nukreipiama į HTTPS; duomenų bazėje saugoma tik slaptažodžio maiša, o ne pats slaptažodis |
 
-**Netestuojamas reikalavimas – NFR 1.3.4.3 „Klaidų taisymas ir atnaujinimai“.** Reikalavimas nustato ne programos savybę, o priežiūros darbų tvarką: per kiek laiko ištaisomos kritinės klaidos ir kada diegiami atnaujinimai. Todėl programos testavimu jo patikrinti negalima. Jo laikymasis vertinamas sistemos veikimo ir priežiūros etape.
+**Reikalavimas, tikrinamas ne testuojant, – NFR 1.3.4.3 „Klaidų taisymas ir atnaujinimai“.** Reikalavimas nustato ne programos savybę, o priežiūros darbų tvarką: per kiek laiko ištaisomos kritinės klaidos ir kada diegiami atnaujinimai. Todėl jis tikrinamas ne programos testavimu, o matuojant veikimo ir priežiūros etape: kritinių klaidų ištaisymo laiką ir atnaujinimų diegimo laiką.
 
 **Pasiekiamumas ir planiniai atnaujinimai.** NFR 1.3.3.2 neišskiria planinių atnaujinimų, kurie sezono metu diegiami 0–6 val. (NFR 1.3.4.3), todėl sintetinė stebėsena veikimo etape jų metu sistemą laiko nepasiekiama ir šios prastovos turi tilpti į leistiną 1 %. Testavimo etape atnaujinimai nediegiami, todėl naktiniams testams tai įtakos neturi.
 
@@ -129,7 +129,7 @@ Kiekvienas TA pateikiamas viena lentele, kurią sudaro šios dalys:
     - nuo 24 val. – 100,00 €.
 - Klientas 26 (turi paskyrą):
   - kategorijos A1, A2 ir A galioja iki 2027-05-10;
-  - rezervacija Nr. 642: kitas BMW F 900 R (valst. nr. 84 VZL), 2027-04-14 11:00 – 2027-04-18 11:00, išdavimas ir grąžinimas Kaune.
+  - rezervacija Nr. 642: kitas BMW F 900 R (valst. nr. 84 VZL), 2027-04-14 11:00 – 2027-04-18 11:00, išdavimas ir grąžinimas Kaune; kitų 84 VZL užimtumo laikotarpių iki 2027-05-12 11:00 nėra.
 - Klientas 33 (turi paskyrą): tik A1 kategorija, galioja iki 2030-01-21.
 - Klientas 35 (paskyros neturi): pažymėjime motociklų kategorijų nėra.
 

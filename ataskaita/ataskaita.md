@@ -43,18 +43,18 @@ Tokia praktika būdinga ir Lietuvos rinkai. Peržiūrėjus aštuonių Lietuvos m
 
 ### 1.1.2. IS tikslai
 
-1. **Panaikinti dvigubas rezervacijas ir užtikrinti momentinį patvirtinimą.** Motociklo užimtumas tikrinamas vienoje bendroje duomenų bazėje rezervacijos metu, todėl klientas iš karto gauna galutinį atsakymą.
-2. **Sumažinti darbuotojų laiką, skiriamą rezervacijoms.** Dauguma rezervacijų atliekama ir keičiama internetu be darbuotojo dalyvavimo; darbuotojas tik išduoda ir priima motociklą.
-3. **Užtikrinti skaidrią ir teisingą kainą.** Kaina, užstatas ir baudos skaičiuojami automatiškai pagal tarifus, o klientas prieš rezervuodamas mato kainą, užstatą ir aiškius baudų už pavėluotą grąžinimą tarifus.
-4. **Padidinti paslaugos prieinamumą.** Rezervuoti galima visą parą iš bet kurio įrenginio, matant visų filialų pasiūlymą; be to, galimas grąžinimas į kitą filialą.
-5. **Sumažinti riziką įmonei.** Motociklas neišduodamas klientui, kurio pažymėjime nėra tinkamos kategorijos arba ji negalioja visą nuomos laikotarpį.
-6. **Suteikti vadovui duomenų sprendimams priimti.** Sistema rodo esamus ir istorinius parko užimtumo duomenis ir formuoja statistines ataskaitas apie pajamas, rezervacijų kanalus, pavėluotus ir į kitą filialą grąžintus motociklus bei motociklų naudojimą.
+1. **Panaikinti dvigubas rezervacijas ir užtikrinti momentinį patvirtinimą.** Motociklo užimtumas tikrinamas vienoje bendroje duomenų bazėje rezervacijos metu, todėl klientas iš karto gauna galutinį atsakymą. Siektinas rezultatas: dvigubų rezervacijų nėra – iš kelių vienu metu pateiktų to paties motociklo rezervacijų patvirtinama tik viena (NFR 1.3.3.3).
+2. **Sumažinti darbuotojų laiką, skiriamą rezervacijoms.** Dauguma rezervacijų atliekama ir keičiama internetu be darbuotojo dalyvavimo; darbuotojas tik išduoda ir priima motociklą. Siektinas rezultatas: didėja internetu klientų pačių sudarytų rezervacijų dalis (statistinė ataskaita apie rezervacijų kanalus).
+3. **Užtikrinti skaidrią ir teisingą kainą.** Kaina, užstatas ir baudos skaičiuojami automatiškai pagal tarifus, o klientas prieš rezervuodamas mato kainą, užstatą ir aiškius baudų už pavėluotą grąžinimą tarifus. Siektinas rezultatas: kaina ir bauda skaičiuojamos tik sistemoje, rankinių skaičiavimų nėra.
+4. **Padidinti paslaugos prieinamumą.** Rezervuoti galima visą parą iš bet kurio įrenginio, matant visų filialų pasiūlymą; be to, galimas grąžinimas į kitą filialą. Siektinas rezultatas: sistema pasiekiama ne mažiau kaip 99 % laiko (NFR 1.3.3.2).
+5. **Sumažinti riziką įmonei.** Motociklas neišduodamas klientui, kurio pažymėjime nėra tinkamos kategorijos arba ji negalioja visą nuomos laikotarpį. Siektinas rezultatas: nėra nė vienos rezervacijos ar išdavimo, kai kliento kategorija netinka arba negalioja visą nuomos laikotarpį.
+6. **Suteikti vadovui duomenų sprendimams priimti.** Sistema rodo esamus ir istorinius parko užimtumo duomenis ir formuoja statistines ataskaitas apie pajamas, rezervacijų kanalus, pavėluotus ir į kitą filialą grąžintus motociklus bei motociklų naudojimą. Siektinas rezultatas: parko užimtumo ir ataskaitų nebereikia skaičiuoti rankiniu būdu.
 
 #### Sistemos ribos
 
 Į pirmąją sistemos versiją **neįeina** (keturi iš jų aprašyti kaip perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4):
 
-- mokėjimas internetu ir integracija su mokėjimų sistema (šioje versijoje už nuomą sumokama filiale);
+- mokėjimas internetu ir integracija su mokėjimų sistema (šioje versijoje už nuomą sumokama ir užstatas paliekamas filiale: sistema apskaičiuoja sumas, bet mokėjimo ir užstato fakto neregistruoja);
 - mokėjimas dalimis;
 - nuoma organizacijoms (juridiniams asmenims);
 - integracija su buhalterinės apskaitos sistema;
@@ -90,7 +90,7 @@ Tokia praktika būdinga ir Lietuvos rinkai. Peržiūrėjus aštuonių Lietuvos m
     - iš anksto planuoja motociklo techninę priežiūrą, nurodydamas jos laikotarpį; tuo laikotarpiu motociklas nerodomas paieškoje ir jo negalima rezervuoti;
     - neplanuotos techninės priežiūros atveju, jei motociklas jau rezervuotas, susisiekia su klientu, pasiūlo kitą motociklą ir perkelia arba atšaukia rezervaciją; tik tada sistema leidžia suplanuoti priežiūrą.
 - **Patirtis dalykinėje srityje:** eilinis darbuotojas.
-- **Patirtis informacinėse technologijose:** patyręs (bazinis kompiuterinis raštingumas).
+- **Patirtis informacinėse technologijose:** naujokas – patyręs (pakanka bazinio kompiuterinio raštingumo).
 - **Papildomos charakteristikos:**
     - dirba prie aptarnavimo stalo, dažnai priimamas tik sezonui;
     - todėl sistemą turi išmokti per trumpą laiką (per maždaug tris valandas), o kasdienes operacijas atlikti nedideliu veiksmų skaičiumi.
@@ -201,25 +201,33 @@ Priežiūros laikotarpiai planuojami su datomis ir automatiškai pašalina motoc
 6. **Pritaikyta motociklų nuomai.**  
 Skirtingai nei universali RentSyst sistema, mūsų IS orientuota į motociklų nuomos specifiką (kategorijos A2/A, kelionės į užsienį).
 
-**Kodėl ne paruošta SaaS sistema.** RentSyst „Basic“ planas UAB „Brrrūm“ kainuotų apie 120 € per mėnesį be PVM, tačiau viešai nėra informacijos, ar sistema tikrina vairuotojo pažymėjimo kategoriją ir ar leidžia grąžinimą į kitą filialą tikrindama, kuriame filiale motociklas turi būti kitos rezervacijos pradžioje. Būtent šios taisyklės sprendžia pagrindines įmonės problemas (dvigubas rezervacijas ir nenuoseklų teisių tikrinimą). Nuosavos sistemos sukūrimas kainuoja daugiau, tačiau nėra nuolatinio mokesčio, didėjančio kartu su parku, o duomenys lieka įmonės duomenų bazėje.
+**Kodėl ne paruošta SaaS sistema.** RentSyst „Basic“ planas UAB „Brrrūm“ parkui kainuotų apie 120 € per mėnesį be PVM. Tačiau viešai nėra informacijos, ar ši sistema tikrina vairuotojo pažymėjimo kategoriją pagal motociklo klasę ir ar, leisdama grąžinti motociklą į kitą filialą, tikrina, kuriame filiale jis turi būti kitos rezervacijos pradžioje. Šias motociklų nuomos taisykles įmonė nori užtikrinti sistemoje, o ne darbuotojų atidumu. Be to, nuosava sistema:
+- neturi nuolatinio mokesčio, kuris didėja kartu su parku: jos sukūrimas – vienkartinė investicija su baigtiniu ir apskaičiuojamu atsipirkimo laikotarpiu (ekonominis pagrindimas į šio darbo apimtį neįeina);
+- leidžia įmonei pačiai spręsti, kada ir kaip ją plėsti (pvz., perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4), nepriklausant nuo tiekėjo planų ir kainų;
+- palieka duomenis įmonės duomenų bazėje;
+- gali būti naudojama toliau: pritaikyta automobilių nuomai arba parduodama kaip paruoštas sprendimas kitoms nuomos įmonėms.
 
 ### 1.1.5. Sistemos kūrimo terminai
 
-Sistemos kūrimo grafikas apima visus šešis IS kūrimo etapus: analizę, projektavimą, programavimą, testavimą, diegimą, veikimą ir priežiūrą. Nors šiame darbe atliekami tik pirmieji du etapai, grafike parodyti ir likusių etapų terminai. Projektas pradedamas 2026-09-21 ir trunka 90 savaičių; techninis projektas suderinamas su užsakovu 2026-11-23 – 2026-11-29 savaitę.
+Sistemos kūrimo grafikas apima visus šešis IS kūrimo etapus. Projektas pradedamas 2026-09-21 ir trunka 90 savaičių (iki 2028-06-11):
 
-Sistema sukuriama per 9 savaites (iki 2027-01-31).  
-* Testuojama 14 savaičių:  
-  - sistemos testavimas pagal panaudos atvejus, 
+* **Analizė** – 6 savaitės (2026-09-21 – 2026-11-01). 
+* **Projektavimas** – 4 savaitės (2026-11-02 – 2026-11-29); techninis projektas suderinamas su užsakovu 2026-11-23 – 2026-11-29 savaitę. 
+* **Programavimas** – 9 savaitės (2026-11-30 – 2027-01-31):
+  - kuriama duomenų bazė, serverio dalis ir sąsaja;
+  - parengiami žinynų ir duomenų perkėlimo scenarijai. Jie išbandomi su senos sistemos (bendros filialų „Excel“ lentelės) kopija: scenarijus atmeta eilutes, kuriose trūksta privalomų kliento duomenų, ir rezervacijas, kurios sutampa su jau perkeltomis (tikrinama funkcija `tikrintiUzimtuma`); atmestas eilutes filialų darbuotojai sutvarko lentelėje.
+* **Testavimas** – 14 savaičių (2027-01-25 – 2027-05-02), pradedamas paskutinę programavimo savaitę:
+  - sistemos testavimas pagal panaudos atvejus,
   - naktiniai automatiniai testai,
-  - priėmimo bandymai su filialų darbuotojais (UAT) ir 
-  - eksploatacinis priėmimo testavimas (OAT); 
-     
-* Programuotojai taiso klaidas nuo pirmos testavimo dienos iki OAT pabaigos. 
-* Žinynų ir duomenų perkėlimo scenarijai parengiami programuojant ir išbandomi su senos sistemos (bendros filialų „Excel“ lentelės) kopija. Scenarijus atmeta eilutes, kuriose trūksta privalomų kliento duomenų, ir rezervacijas, kurios sutampa su jau perkeltomis (tikrinama funkcija `tikrintiUzimtuma`); atmestas eilutes filialų darbuotojai sutvarko lentelėje. Priėmimo bandymai (UAT) ir mokymai vyksta su perkeltais duomenimis. 
-* Po OAT paruošiama gamybinė infrastruktūra ir mokomi darbuotojai, o naudotojo dokumentacija rengiama nuo savaitės prieš mokymus iki jų pabaigos. 
-* Paskutinę savaitę prieš paleidimą sistema įdiegiama gamybinėje aplinkoje ir perkeliami duomenys, įskaitant mokymų metu į lentelę įrašytas rezervacijas; po perkėlimo lentelė nebepildoma. 
-* Sistema paleidžiama 2027-05-31 – 2027-06-06, iš karto po duomenų perkėlimo. Pasirinktas staigus perėjimas: nuo paleidimo dienos rezervacijos priimamos tik sistemoje. Lygiagretus perėjimas atmestas, nes pildant dvi rezervacijų vietas vėl atsirastų dvigubos rezervacijos – pagrindinė problema, kurią sistema sprendžia. Riziką mažina išbandytas duomenų perkėlimas, priėmimo bandymai su perkeltais duomenimis ir garantinė priežiūra, per kurią sezono metu kritinės klaidos ištaisomos per 1 darbo dieną (NFR 1.3.4.3). 
-* Po paleidimo 52 savaites vyksta garantinė priežiūra; ji apima visus metus, taigi ir visus nuomos sezono mėnesius (2027 m. birželį–spalį ir 2028 m. balandį–gegužę), todėl per ją patikrinamas metinis pasiekiamumas (NFR 1.3.3.2) ir klaidų taisymo bei atnaujinimų terminai (NFR 1.3.4.3).
+  - priėmimo bandymai su filialų darbuotojais (UAT) – su perkeltais duomenimis,
+  - eksploatacinis priėmimo testavimas (OAT),
+  - programuotojai taiso klaidas nuo pirmos testavimo dienos iki OAT pabaigos.
+* **Diegimas** – 5 savaitės (2027-05-03 – 2027-06-06):
+  - paruošiama gamybinė infrastruktūra;
+  - mokomi darbuotojai. Mokymai vyksta palaipsniui: kiekviename filiale atskirai, nedidelėmis grupėmis, kad nė vienas filialas nesustotų dirbti, nes diegiama jau prasidėjus nuomos sezonui. Vienam darbuotojui mokymas trunka ne ilgiau kaip 3 valandas (NFR 1.3.2.2), o per 2 savaites apmokomi visų trijų filialų darbuotojai. Naudotojo dokumentacija rengiama nuo savaitės prieš mokymus iki jų pabaigos;
+  - paskutinę savaitę prieš paleidimą sistema įdiegiama gamybinėje aplinkoje ir perkeliami duomenys, įskaitant mokymų metu į lentelę įrašytas rezervacijas; po perkėlimo lentelė nebepildoma;
+  - sistema paleidžiama 2027-05-31 – 2027-06-06. Pasirinktas staigus perėjimas: nuo paleidimo dienos rezervacijos priimamos tik sistemoje. Lygiagretus perėjimas atmestas, nes pildant dvi rezervacijų vietas vėl atsirastų dvigubos rezervacijos – pagrindinė problema, kurią sistema sprendžia. Riziką mažina išbandytas duomenų perkėlimas, priėmimo bandymai su perkeltais duomenimis ir garantinė priežiūra, per kurią sezono metu kritinės klaidos ištaisomos per 1 darbo dieną (NFR 1.3.4.3).
+* **Veikimas ir priežiūra** – 53 savaitės (2027-06-07 – 2028-06-11). 52 savaites vyksta garantinė priežiūra; ji apima visus metus, taigi ir visus nuomos sezono mėnesius (2027 m. birželį–spalį ir 2028 m. balandį–gegužę), todėl per ją patikrinamas metinis pasiekiamumas (NFR 1.3.3.2) ir klaidų taisymo bei atnaujinimų terminai (NFR 1.3.4.3). Paskutinę savaitę parengiama projekto užbaigimo ataskaita.
 
 Kiekvienas etapas baigiamas kontroliniu tašku (◆), kuris pažymėtas pirmojoje savaitėje po etapo pabaigos: užsakovas patvirtina reikalavimų specifikaciją, techninį projektą, priimtą sistemą ir projekto užbaigimą, o projekto vadovas – programavimo pabaigą ir sistemos paleidimą.
 
@@ -384,14 +392,15 @@ Lentelė: Panaudos atvejų sąrašas {#lent:pa}
 - **PA9 Įforminti išdavimą:** motociklą galima išduoti tik tada, kai jis yra išdavimo filiale ir ankstesnė jo nuoma jau užbaigta (motociklas grąžintas). Darbuotojas palygina kliento pateiktą vairuotojo pažymėjimą su sistemoje užregistruotais duomenimis (numeriu, kategorijomis ir jų galiojimu); jei jie nesutampa, darbuotojas juos pataiso. Tada PA7 dar kartą patikrina, ar klientas turi teisę vairuoti motociklą visą nuomos laikotarpį; jei ne, motociklas neišduodamas.
 - **Pavėluotas grąžinimas** atskiru panaudos atveju nevaizduojamas. Filialo tvarkaraštyje (PA8) vėluojanti nuoma pažymima, o šalia rodomas kitas to motociklo laikotarpis. Kaip ir neplanuotos techninės priežiūros atveju, darbuotojas susisiekia su kitu klientu ir perkelia rezervaciją į kitą motociklą (PA4) arba ją atšaukia (PA5). Jei klientas sutinka palaukti, grąžinus motociklą darbuotojas pakeičia rezervacijos pradžią į išdavimo laiką (PA4), kad kaina būtų skaičiuojama už trumpesnį laikotarpį. Plačiau – 2.2.1 skyriuje.
 - **Grąžinimo filialas pasirenkamas rezervuojant** (PA2) kartu su išdavimo filialu, todėl jis matomas filialo tvarkaraštyje (PA8) ir PA6 gali patikrinti motociklo buvimo vietą. PA15 taikomas, kai rezervacijoje nurodytas grąžinimo filialas skiriasi nuo išdavimo filialo. Jei klientas nori grąžinti motociklą kitur, rezervacija keičiama (PA4), o PA6 patikrina, ar tai leidžiama (FR 1.2.2).
+- **Rezervacijos keitimas (PA4)** susijęs su tuo pačiu motociklu: keičiant laikotarpį tikrinamas būtent jo užimtumas. Jei jis užimtas, klientas gali atšaukti rezervaciją ir rezervuoti tą patį modelį iš naujo (kitą to paties modelio motociklą), o darbuotojas – perkelti rezervaciją į kitą motociklą.
 - **Patvirtinimas su kaina, užstatu ir baudų tarifais** yra PA2 rezultatas ir atskiru panaudos atveju nevaizduojamas.
-- **PA21 Formuoti statistines ataskaitas:** administratorius pasirenka laikotarpį ir, jei reikia, filialą. Ataskaitos skaičiuojamos iš jau saugomų duomenų, todėl atskirų lentelių nereikia (FR 1.2.5):
-    - **pajamos** – nuomų skaičius, galutinių kainų ir baudų suma pagal filialą, motociklo modelį ir mėnesį;
+- **PA21 Formuoti statistines ataskaitas:** administratorius pasirenka laikotarpį ir, jei reikia, filialą. Ataskaitos skaičiuojamos iš jau saugomų duomenų, todėl atskirų lentelių nereikia (FR 1.2.5; pavyzdžiai – 2 priedas):
+    - **pajamos** – nuomų skaičius ir galutinių kainų suma (iš jos – baudos) pagal filialą, motociklo modelį ir mėnesį;
     - **rezervacijų kanalai** – kiek rezervacijų klientai sudarė patys internetu, kiek užregistravo darbuotojai ir kiek atšaukta; ataskaita rodo, ar mažėja darbuotojų laikas, skiriamas rezervacijoms;
     - **pavėluoti grąžinimai** – jų skaičius, vidutinis vėlavimas ir baudų suma pagal filialą ir mėnesį;
     - **grąžinimai į kitą filialą** – nuomų skaičius pagal filialų porą (išdavimo → grąžinimo filialas) ir kiek motociklų dėl to padaugėjo ar sumažėjo kiekviename filiale; pagal tai planuojami perkėlimai (PA22);
     - **motociklų naudojimas** – kiekvieno motociklo nuvažiuoti kilometrai (grąžinimo ir išdavimo ridų skirtumas), nuomos ir techninės priežiūros dienos; pagal tai planuojama techninė priežiūra (PA11) ir sprendžiama, kuriuos modelius pirkti ar nurašyti.
-- **PA22 Planuoti motociklų perkėlimą:** administratorius vienu perkėlimu gali perkelti vieną ar kelis motociklus (jie vežami kartu) į kitą filialą. Perkėlimo laikotarpiu motociklai užimti taip pat, kaip nuomos ar techninės priežiūros metu (FR 1.2.5).
+- **PA22 Planuoti motociklų perkėlimą:** administratorius vienu perkėlimu gali perkelti vieną ar kelis motociklus (jie vežami kartu) į kitą filialą. Perkėlimo laikotarpiu motociklai užimti taip pat, kaip nuomos ar techninės priežiūros metu (FR 1.2.5). Kol perkėlimas nesibaigė, administratorius gali jį pakeisti, pvz., pratęsti, jei motociklai vežami ilgiau.
 
 ## 1.5. Duomenų diagramos
 
@@ -406,7 +415,7 @@ Diagrama nubraižyta viename lygyje („0 lygis“) su procesais: atskiros konte
 
 Kai srautai kertasi nesujungti, kirtimo vietoje piešiamas lankelis.
 
-::: gulscias
+::: gulscias siauros-parastes
 
 ![Motociklų nuomos IS duomenų srautų diagrama (0 lygis) {#pav:dsd}](../artefaktai/09-dsd.png){failai=../artefaktai/09-dsd.drawio,../artefaktai/09-dsd.png}
 
@@ -470,7 +479,7 @@ Lentelė: Procesų gaunami ir perduodami duomenų srautai
 - **P7 užimtumo ir nuomų duomenis gauna iš P1**, nes tik P1 skaito visus užimtumo laikotarpius. Taip išvengiama dar kelių srautų iš saugyklų, kurie kirstų daugelį kitų.
 - **P3 skaito motociklų ir klientų duomenis.** Tvarkaraštyje ir išduodant darbuotojas turi matyti, kuris motociklas (valstybinis numeris) ir kuriam klientui (vardas, pažymėjimo numeris) išduodamas, todėl P3 skaito DS2 ir DS4. Baudų pakopas P3 ima iš DS3 pagal tarifą, su kuriuo susieta nuoma (ryšys „įkainojama“, 1.5.2 skyrius). Grąžinimo filialas pasirenkamas rezervuojant (P2), todėl grąžinant jis neįvedamas, o P3 įrašo jį į DS2 kaip naują motociklo filialą.
 - **P3 tikrina pažymėjimą išduodant (PA7).** Darbuotojas sutikrina kliento pateiktą vairuotojo pažymėjimą su DS4 duomenimis ir, jei jie nesutampa, juos pataiso, todėl P3 rašo į DS4. Reikiamą modelio kategoriją P3 ima iš DS2, kurią jis jau skaito, todėl šiam patikrinimui P1 nereikalingas.
-- **Naujas filialas po perkėlimo.** P6 įrašo naują motociklo filialą į DS2, kai baigiasi perkėlimo laikotarpis, o ne planuodamas perkėlimą; iki tol motociklo buvimo vietą nusako motociklo buvimo vietos taisyklė (1.5.2 skyrius).
+- **Naujas filialas po perkėlimo.** P6 įrašo naują motociklo filialą į DS2, kai baigiasi perkėlimo laikotarpis, o ne planuodamas perkėlimą. Tai laiko įvykis: sistema naują filialą įrašo automatiškai perkėlimo pabaigos laiku, o jei perkėlimas vėluoja, administratorius pakeičia jo pabaigą (PA22). Iki tol motociklo buvimo vietą nusako motociklo buvimo vietos taisyklė (1.5.2 skyrius).
 - **Neplanuota techninė priežiūra** atskiru procesu nevaizduojama: darbuotojas per P2 perkelia rezervaciją į kitą motociklą arba ją atšaukia, o tada per P4 suplanuoja priežiūrą (FR 1.2.4). Susisiekimas su klientu vyksta už sistemos ribų.
 - **Prisijungimas nevaizduojamas** (laikomas bazine funkcija). Todėl paskyrų saugyklą DS8 skaito tik P5 (darbuotojų paskyrų tvarkymas), o kliento paskyros sukūrimas registruojantis diagramoje nerodomas.
 - **Perspektyviniai reikalavimai PR 1.6.1–PR 1.6.4** (mokėjimai, pažeidimai, buhalterinė apskaita, nuolaidos) neįtraukti, kaip ir ER diagramoje.
@@ -481,7 +490,7 @@ Duomenų modelis sudarytas pagal funkcinius reikalavimus FR 1.2.1–FR 1.2.5 ir 
 
 Išoriniai raktai loginiame lygmenyje nevaizduojami: juos atstoja ryšiai. Atributų tipai, išoriniai raktai ir apribojimai apibrėžti fizinėje ER diagramoje (2.1.2 skyrius) ir lentelių aprašyme (2.2.2 skyrius).
 
-::: gulscias
+::: gulscias siauros-parastes
 
 ![Motociklų nuomos IS loginė ER diagrama {#pav:er}](../artefaktai/08-loginis-er.png){failai=../artefaktai/08-loginis-er.drawio,../artefaktai/08-loginis-er.png}
 
@@ -493,16 +502,16 @@ Lentelė: Loginės ER diagramos esybės {#lent:esybes}
 | Esybė | Atributai (raktas pabrauktas) | Paskirtis | Reikalavimai |
 |---|---|---|---|
 | Filialas | <u>Kodas</u>, Miestas, Adresas, Telefonas | Įmonės filialas (Vilnius, Kaunas, Klaipėda) | FR 1.2.1, FR 1.2.3, FR 1.2.5 |
-| Kategorija | <u>Kodas</u> (AM, A1, A2, A), Aprašymas | Vairuotojo pažymėjimo kategorija (klasifikatorius); aprašymas paaiškina kategoriją klientui (pvz., „A2 – vidutinės galios motociklai“) | FR 1.2.1, FR 1.2.2 |
+| Kategorija | <u>Kodas</u> (AM, A1, A2, A) | Vairuotojo pažymėjimo kategorija (klasifikatorius); kokius motociklus ji leidžia vairuoti, nustato nacionalinės taisyklės, todėl sistema to nedubliuoja | FR 1.2.1, FR 1.2.2 |
 | Gamintojas | <u>Kodas</u>, Pavadinimas | Motociklų gamintojas (klasifikatorius, pvz., Honda, BMW) | FR 1.2.5 |
-| Motociklo tipas | <u>Kodas</u>, Pavadinimas | Motociklo tipas paieškai ir kortelei (klasifikatorius, pvz., turistinis, enduro) | FR 1.2.1, FR 1.2.5, NFR 1.3.1.3 |
+| Motociklo tipas | <u>Kodas</u>, Pavadinimas, Pavadinimas EN | Motociklo tipas paieškai ir kortelei (klasifikatorius, pvz., turistinis, enduro); pavadinimas lietuvių ir anglų kalbomis | FR 1.2.1, FR 1.2.5, NFR 1.3.1.3, NFR 1.3.2.1 |
 | Motociklo modelis | <u>Kodas</u>, Pavadinimas, Variklio tūris, Galia, Degalų sąnaudos, Nuotrauka | Charakteristikos paieškai ir motociklo kortelei | FR 1.2.1, FR 1.2.5, NFR 1.3.1.3 |
 | Motociklas | <u>Kodas</u>, Valstybinis numeris, VIN, Pagaminimo metai, Rida, Leidžiama išvažiuoti į užsienį, Naudojamas | Konkretus parko motociklas | FR 1.2.1, FR 1.2.3, FR 1.2.5 |
 | Tarifas | <u>Kodas</u>, Paros kaina, Užstatas, Galioja nuo, Galioja iki | Modelio paros kaina, užstatas ir baudų pakopos rezervacijoms, sudarytoms tam tikru laikotarpiu | FR 1.2.2, FR 1.2.3, FR 1.2.5 |
 | Baudos pakopa (silpna) | <ud>Vėlavimas nuo (val.)</ud>, Bauda | Baudų už pavėluotą grąžinimą tarifų lentelės eilutė | FR 1.2.2, FR 1.2.3 |
 | Techninė priežiūra | <u>Kodas</u>, Pradžia, Pabaiga, Priežastis | Laikotarpis, kai motociklas prižiūrimas ir neprieinamas | FR 1.2.4 |
 | Perkėlimas | <u>Kodas</u>, Pradžia, Pabaiga | Vieno ar kelių motociklų pervežimas į kitą filialą | FR 1.2.5 |
-| Klientas | <u>Kodas</u>, Vardas, Pavardė, Gimimo data, El. paštas, Telefonas, Pažymėjimo numeris | Nuomininkas ir jo vairuotojo pažymėjimo duomenys | FR 1.2.2 |
+| Klientas | <u>Kodas</u>, Vardas, Pavardė, El. paštas, Telefonas, Pažymėjimo numeris | Nuomininkas ir jo vairuotojo pažymėjimo duomenys | FR 1.2.2 |
 | Nuoma | <u>Kodas</u>, Sukūrimo laikas, Planuojama pradžia, Planuojama pabaiga, Būsena | Rezervacija, kuri vėliau tampa nuoma | FR 1.2.2, FR 1.2.3, NFR 1.3.4.2 |
 | Išdavimas (silpna) | Laikas, Rida, Būklė | Motociklo išdavimo klientui faktas | FR 1.2.3 |
 | Grąžinimas (silpna) | Laikas, Rida, Būklė, Galutinė kaina (išvestinis), Bauda (išvestinis) | Motociklo grąžinimo faktas ir galutinis atsiskaitymas | FR 1.2.3 |
@@ -541,7 +550,7 @@ Lentelė: Loginės ER diagramos ryšiai {#lent:ryšiai-log}
 
 #### Modelio sprendimai
 
-- **Rezervacija ir nuoma – viena esybė Nuoma.** Jos būsena: rezervuota, aktyvi, užbaigta arba atšaukta. Užbaigtos nuomos netrinamos (NFR 1.3.4.2), todėl iš jų formuojamos statistinės ataskaitos ir parko užimtumas (FR 1.2.5); atskiros ataskaitų esybės nereikia.
+- **Rezervacija ir nuoma – viena esybė Nuoma.** Jos būsena: rezervuota, aktyvi, užbaigta arba atšaukta. Užbaigtos nuomos netrinamos (NFR 1.3.4.2), todėl iš jų formuojamos statistinės ataskaitos ir parko užimtumas (FR 1.2.5); atskiros ataskaitų esybės nereikia. Būsena keičiama taip: rezervuota → aktyvi, kai įforminamas išdavimas (PA9, kartu įrašomas Išdavimas); aktyvi → užbaigta, kai įforminamas grąžinimas (PA10, kartu įrašomas Grąžinimas); rezervuota → atšaukta, kai rezervaciją atšaukia klientas ar darbuotojas (PA5), taip pat kai klientas neatvyksta – tada rezervaciją atšaukia darbuotojas. Kiti perėjimai neleidžiami; būsena ir išdavimo ar grąžinimo įrašas keičiami vienoje transakcijoje.
 - **Tarifas parenkamas rezervuojant.** Nuoma susieta su motociklo modelio tarifu, galiojusiu rezervavimo dieną (ryšys „įkainojama“). Iš jo imama paros kaina ir užstatas, o grąžinant – baudų pakopos, todėl baudą galima apskaičiuoti pagal tuos pačius tarifus, kuriuos klientas matė patvirtinime (FR 1.2.2). Tarifas, pagal kurį jau yra rezervacijų, nekeičiamas: jo galiojimas baigiamas data „Galioja iki“ ir sukuriamas naujas tarifas. Vienam modeliui tą pačią dieną galioja tik vienas tarifas. Todėl Nuomoje paros kainos ir užstato kopijuoti nereikia. Galutinė kaina ir bauda apskaičiuojamos grąžinant ir saugomos Grąžinime (FR 1.2.3).
 - **Išdavimas ir Grąžinimas – silpnos esybės.** Jos neturi savo rakto ir identifikuojamos per nuomą (kiekviena nuoma turi ne daugiau kaip vieną išdavimą ir vieną grąžinimą). Taip nuomoje nėra tuščių laukų, kol motociklas neišduotas, ir matyti, kas išdavė ir kas priėmė motociklą.
 - **Baudos pakopa – silpna esybė.** Pakopa neturi savo kodo: ji identifikuojama tarifu ir daliniu raktu „Vėlavimas nuo (val.)“, o kitos esybės į ją nenurodo (Grąžinime saugoma baudos suma). Pakopa turi tik apatinę ribą: ji galioja nuo savo „Vėlavimas nuo (val.)“ iki kitos pakopos pradžios, o paskutinė pakopa – be viršutinės ribos. Taikoma pakopa su didžiausia „Vėlavimas nuo (val.)“ reikšme, kuri neviršija vėlavimo (vėlavimas ≥ „Vėlavimas nuo (val.)“). Bauda nesumuojama: imama tik tos pakopos suma. Jei pakopos su „Vėlavimas nuo (val.)“ = 0 nėra, iki pirmosios pakopos bauda lygi 0; jei tarifas pakopų neturi, baudos nėra. Pavyzdys: pakopos „nuo 1 val. – 20 Eur“ ir „nuo 3 val. – 60 Eur“ reiškia, kad vėluojant iki 1 val. bauda – 0 Eur, 2 val. – 20 Eur, 50 val. – 60 Eur (sumos – tik pavyzdys). Didesniems motociklams baudos gali būti didesnės. Viršutinė riba nesaugoma, todėl pakopos negali persidengti ir tarp jų negali likti tarpų.
@@ -582,7 +591,7 @@ Išdavimo ir grąžinimo metu filialo darbuotojas turi galėti pažymėti motoci
 :::
 
 ::: reikalavimas PR 1.6.3 funkcinis | Integracija su buhalterinės apskaitos sistema
-Užbaigus nuomą, sistema turi automatiškai perduoti jos mokėjimų duomenis (sumą, PVM, mokėjimo datą ir būdą) į įmonės naudojamą buhalterinės apskaitos sistemą. Administratorius turi matyti, kurių nuomų duomenys perduoti, o kurių perdavimas nepavyko.
+Užbaigus nuomą, sistema turi automatiškai perduoti jos mokėjimų duomenis (sumą, PVM, mokėjimo datą ir būdą; mokėjimo duomenys atsiranda įgyvendinus PR 1.6.1) į įmonės naudojamą buhalterinės apskaitos sistemą. Administratorius turi matyti, kurių nuomų duomenys perduoti, o kurių perdavimas nepavyko.
 :::
 
 ::: reikalavimas PR 1.6.4 funkcinis | Nuolaidos ir kompensacijos
@@ -597,7 +606,7 @@ Filialo darbuotojas turi galėti suteikti klientui nuolaidą arba kompensaciją 
 
 Struktūrinė schema rodo, iš kokių funkcijų sudaryta sistema ir kaip jos skaidomos į smulkesnes. Ji nubraižyta medžio pavidalu, kurio viršuje – sistema, kiekvienas lygis nuspalvintas sava spalva (žalia, oranžinė, geltona, šviesiai geltona), funkcijos pavadintos veiksmažodžio bendratimi.
 
-::: gulscias
+::: gulscias siauros-parastes
 
 ![Motociklų nuomos IS funkcijų struktūrinė schema {#pav:schema}](../artefaktai/11-strukturine-schema.png){failai=../artefaktai/11-strukturine-schema.drawio,../artefaktai/11-strukturine-schema.png}
 
@@ -669,7 +678,7 @@ Lentelėje kiekviena funkcija nurodyta vieną kartą; „Tikrinti motociklo uži
 Fizinė ER diagrama sudaryta iš loginės ER diagramos (1.5.2 skyrius). Kiekviena esybė tapo lentele, `M:N` ryšiai – atskiromis lentelėmis, o `1:N` ir `1:1` ryšiai – išoriniais raktais. Diagrama nubraižyta varnos pėdos žymėjimu: lentelė vaizduojama trimis stulpeliais (raktas, atributas, duomenų tipas), ryšys jungia pirminio rakto eilutę su išorinio rakto eilute, o linijos galai rodo, kiek įrašų gali būti kiekvienoje ryšio pusėje (kodėl kiekvienas ryšys toks – 2.2.2 skyriaus poskyris „Ryšiai“). Lentelės nuspalvintos pagal tas pačias sritis kaip loginėje diagramoje. Diagramoje rodomi tik pirminiai ir išoriniai raktai, atributų pavadinimai ir duomenų tipai; kiti apribojimai (`NOT NULL`, `UNIQUE`, `CHECK`, numatytosios reikšmės) aprašyti lentelių aprašyme.
 
 
-::: gulscias
+::: gulscias siauros-parastes
 
 ![Motociklų nuomos IS fizinė ER diagrama {#pav:fer}](../artefaktai/10-fizinis-er.png){failai=../artefaktai/10-fizinis-er.drawio,../artefaktai/10-fizinis-er.png}
 
@@ -859,7 +868,7 @@ Užstatas į galutinę kainą neįeina: jis sumokamas ir grąžinamas filiale at
 
 - **Duomenų bazių valdymo sistema nepasirinkta.** Naudojami tik SQL standarto duomenų tipai: `INTEGER`, `SMALLINT`, `DECIMAL`, `VARCHAR`, `CHAR`, `DATE`, `TIMESTAMP`, `BOOLEAN`. Pavadinimai tokie pat kaip loginėje diagramoje, o išorinio rakto pavadinime nurodoma lentelė, į kurią jis rodo (pvz., „Filialo ID“).
 - **Pirminiai raktai.** Loginio modelio „Kodas“ tampa sveikojo skaičiaus pirminiu raktu „ID“, kurį sistema sugeneruoja automatiškai. Toks raktas nesikeičia ir yra trumpas išoriniuose raktuose. Išimtis – Kategorija: jos raktas yra pati kategorijos žymė „Kodas“ (AM, A1, A2, A), nes ji trumpa, nekinta ir suprantama be papildomos užklausos. Paskyros raktas taip pat „ID“, o loginio modelio raktas „Prisijungimo vardas“ tapo unikaliu atributu, kad jį būtų galima pakeisti nekeičiant susijusių įrašų.
-- **Laikas ir datos.** Visi motociklo užimtumo laikotarpiai – nuomos planuojama pradžia ir pabaiga, išdavimo ir grąžinimo laikas, techninės priežiūros ir perkėlimo pradžia ir pabaiga – saugomi kaip `TIMESTAMP`, nes prieinamumą reikia rodyti tiksliai, o vėlavimas skaičiuojamas valandomis. `DATE` naudojama tik kalendorinėms datoms, nesusijusioms su užimtumu: tarifo galiojimui (tarifas parenkamas pagal rezervavimo dieną), kategorijos galiojimui ir gimimo datai.
+- **Laikas ir datos.** Visi motociklo užimtumo laikotarpiai – nuomos planuojama pradžia ir pabaiga, išdavimo ir grąžinimo laikas, techninės priežiūros ir perkėlimo pradžia ir pabaiga – saugomi kaip `TIMESTAMP`, nes prieinamumą reikia rodyti tiksliai, o vėlavimas skaičiuojamas valandomis. `DATE` naudojama tik kalendorinėms datoms, nesusijusioms su užimtumu: tarifo galiojimui (tarifas parenkamas pagal rezervavimo dieną) ir kategorijos galiojimui.
 - **Pinigų sumos** saugomos kaip `DECIMAL` eurais (ne slankiojo kablelio skaičiai), kad nebūtų apvalinimo klaidų.
 - **Silpnos esybės.** Išdavimo ir Grąžinimo pirminis raktas kartu yra išorinis raktas į Nuomą („Nuomos ID“), todėl kiekviena nuoma turi ne daugiau kaip vieną išdavimą ir vieną grąžinimą. Baudos pakopos pirminis raktas sudėtinis: tarifas ir dalinis raktas „Vėlavimas nuo (val.)“.
 - **`M:N` ryšiai** tapo lentelėmis su sudėtiniu pirminiu raktu: Kliento kategorija (ryšys „turi teisę“ su atributu „Galioja iki“) ir Perkeliamas motociklas (ryšys „perkeliamas“). Kiekvieno ryšio kardinalumas ir privalomumas paaiškintas skyriuje „Ryšiai“.
@@ -867,6 +876,7 @@ Užstatas į galutinę kainą neįeina: jis sumokamas ir grąžinamas filiale at
 - **Įrašų trynimas.** Kartu su pagrindiniu įrašu ištrinami tik nuo jo priklausantys įrašai: tarifo baudų pakopos, kliento kategorijos ir perkėlimo motociklai. Kitų įrašų, į kuriuos yra nuorodų, ištrinti negalima: užbaigtos nuomos ir jų istorija saugomos ne trumpiau kaip 5 metus (NFR 1.3.4.2), o nebenaudojamo motociklo požymis „Naudojamas“ išjungiamas (motociklas netrinamas).
 - **Normalizacija.** Lentelės atitinka trečiąją normalinę formą: reikšmės atominės, o neraktiniai atributai priklauso tik nuo viso pirminio rakto. Sąmoningas nukrypimas – Grąžinimo „Galutinė kaina“ ir „Bauda“. Tai išvestiniai atributai, kuriuos galima apskaičiuoti iš tarifo, nuomos laikų ir baudų pakopų, bet jie saugomi kaip užfiksuotas atsiskaitymo su klientu rezultatas: skaičiavimo taisyklės gali keistis, o perskaičiuotos senų nuomų sumos nebesutaptų su sumokėtomis.
 - **Klasifikatoriai.** Gamintojas, Motociklo tipas ir Kategorija – atskiros lentelės, nes jų reikšmės kartojasi daugelyje modelių, pagal jas ieškoma ir grupuojamos ataskaitos, o įvedant tekstą ta pati reikšmė galėtų būti užrašyta skirtingai. Gamintojus ir tipus tvarko administratorius kartu su modeliais (FR 1.2.5), kategorijos įvedamos diegiant sistemą. Nuomos „Būsena“ ir Paskyros „Vaidmuo“ į atskiras lenteles neiškeliami: jų reikšmių sąrašą nustato ne įmonė, o pati sistema (nuo būsenos priklauso nuomos eiga, nuo vaidmens – leidžiami veiksmai, NFR 1.3.5.1), todėl nauja reikšmė be programos pakeitimų nebūtų naudinga. Šių atributų leistinos reikšmės apribotos `CHECK` sąlyga. Filialo „Miestas“ nesikartoja (kiekvienas filialas kitame mieste), o techninės priežiūros „Priežastis“ – laisvas aprašymas.
+- **Kalbos (NFR 1.3.2.1).** Sąsajos tekstai saugomi vertimų failuose. Motociklo tipus tvarko administratorius, todėl tipo pavadinimas saugomas abiem kalbomis („Pavadinimas“, „Pavadinimas EN“). Gamintojų ir modelių pavadinimai neverčiami. Kategorija turi tik kodą (AM, A1, A2, A): kokius motociklus ji leidžia vairuoti, nustato nacionalinės taisyklės, todėl sistema jų nedubliuoja.
 - **Išplečiamumas.** Kadangi kategorijų apimties taisyklės nesaugomos, naujas pažymėjimo kategorijas (pvz., B, C, D) ir naujus motociklų tipus galima pridėti kaip įrašus, nekeičiant schemos. Kitų transporto priemonių nuomai reikėtų tik apibendrinti lentelę „Motociklo modelis“.
 
 ##### Taisyklės, kurias tikrina sistemos funkcijos
@@ -988,7 +998,6 @@ Lentelė: Lentelės „Kategorija“ atributai
 | Atributas | Duomenų tipas | Apribojimai |
 |---|---|---|
 | Kodas | `VARCHAR(3)` | `PK` |
-| Aprašymas | `VARCHAR(255)` | `NOT NULL`; paaiškinimas klientui, pvz., „A2 – vidutinės galios motociklai“ |
 
 ##### Gamintojas
 
@@ -1009,6 +1018,7 @@ Lentelė: Lentelės „Motociklo tipas“ atributai
 |---|---|---|
 | ID | `INTEGER` | `PK`, generuojamas automatiškai |
 | Pavadinimas | `VARCHAR(50)` | `NOT NULL`, `UNIQUE` |
+| Pavadinimas EN | `VARCHAR(50)` | `NOT NULL`, `UNIQUE`; pavadinimas anglų kalba (NFR 1.3.2.1) |
 
 ##### Motociklo modelis
 
@@ -1079,7 +1089,6 @@ Lentelė: Lentelės „Klientas“ atributai
 | ID | `INTEGER` | `PK`, generuojamas automatiškai |
 | Vardas | `VARCHAR(50)` | `NOT NULL` |
 | Pavardė | `VARCHAR(50)` | `NOT NULL` |
-| Gimimo data | `DATE` | `NOT NULL` |
 | El. paštas | `VARCHAR(254)` | `UNIQUE`; gali būti tuščias, jei klientą telefonu užregistravo darbuotojas; pagal jį paskyra susiejama su klientu |
 | Telefonas | `VARCHAR(20)` | `NOT NULL` |
 | Pažymėjimo numeris | `VARCHAR(20)` | `NOT NULL`, `UNIQUE` |
@@ -1407,7 +1416,7 @@ Lentelė: Testuojami funkciniai ir nefunkciniai reikalavimai {#lent:testuojami}
 | Prieiga pagal vaidmenis | NFR 1.3.5.1 | TA1 (1 žingsnis): klientas mato tik savo rezervacijas |
 | Duomenų apsauga | NFR 1.3.5.2 | Kreipiantis HTTP adresu naršyklė nukreipiama į HTTPS; duomenų bazėje saugoma tik slaptažodžio maiša, o ne pats slaptažodis |
 
-**Netestuojamas reikalavimas – NFR 1.3.4.3 „Klaidų taisymas ir atnaujinimai“.** Reikalavimas nustato ne programos savybę, o priežiūros darbų tvarką: per kiek laiko ištaisomos kritinės klaidos ir kada diegiami atnaujinimai. Todėl programos testavimu jo patikrinti negalima. Jo laikymasis vertinamas sistemos veikimo ir priežiūros etape.
+**Reikalavimas, tikrinamas ne testuojant, – NFR 1.3.4.3 „Klaidų taisymas ir atnaujinimai“.** Reikalavimas nustato ne programos savybę, o priežiūros darbų tvarką: per kiek laiko ištaisomos kritinės klaidos ir kada diegiami atnaujinimai. Todėl jis tikrinamas ne programos testavimu, o matuojant veikimo ir priežiūros etape: kritinių klaidų ištaisymo laiką ir atnaujinimų diegimo laiką.
 
 **Pasiekiamumas ir planiniai atnaujinimai.** NFR 1.3.3.2 neišskiria planinių atnaujinimų, kurie sezono metu diegiami 0–6 val. (NFR 1.3.4.3), todėl sintetinė stebėsena veikimo etape jų metu sistemą laiko nepasiekiama ir šios prastovos turi tilpti į leistiną 1 %. Testavimo etape atnaujinimai nediegiami, todėl naktiniams testams tai įtakos neturi.
 
@@ -1485,7 +1494,7 @@ Pradiniai duomenys (sąlygos prieš):
     - nuo 24 val. – 100,00 €.
 - Klientas 26 (turi paskyrą):
   - kategorijos A1, A2 ir A galioja iki 2027-05-10;
-  - rezervacija Nr. 642: kitas BMW F 900 R (valst. nr. 84 VZL), 2027-04-14 11:00 – 2027-04-18 11:00, išdavimas ir grąžinimas Kaune.
+  - rezervacija Nr. 642: kitas BMW F 900 R (valst. nr. 84 VZL), 2027-04-14 11:00 – 2027-04-18 11:00, išdavimas ir grąžinimas Kaune; kitų 84 VZL užimtumo laikotarpių iki 2027-05-12 11:00 nėra.
 - Klientas 33 (turi paskyrą): tik A1 kategorija, galioja iki 2030-01-21.
 - Klientas 35 (paskyros neturi): pažymėjime motociklų kategorijų nėra.
 | Nr. | Testavimo atvejo (scenarijaus) žingsnis | Laukiamas rezultatas | Pavyko gauti laukiamą rezultatą? (Taip/Ne) | Klaidos, pastabos |
@@ -1631,7 +1640,7 @@ Lentelė: Nefunkcinių reikalavimų atsekamumo matrica {#lent:matrica-b}
 | NFR 1.3.1.1 Prisitaikanti sąsaja | 2.3.2 „Tinklelis ir išdėstymas“; EKRANAS01 360 ir 1280 px | Peržiūra 360 ir 1280 px pločio ekranuose |
 | NFR 1.3.1.2 Vieningas stilius | 2.3.2: paletė, šriftas, mygtukai; vienas stiliaus failas | Puslapių palyginimas su 2.3.2 |
 | NFR 1.3.1.3 Motociklo kortelė | Motociklo modelis (Nuotrauka, charakteristikos), Motociklo tipas, Kategorija, Tarifas (Paros kaina); EKRANAS01 | Paieškos rezultatų peržiūra |
-| NFR 1.3.2.1 Kalbos | Perjungiklis LT \| EN visuose ekranuose | Kalbos perjungimas kiekviename puslapyje |
+| NFR 1.3.2.1 Kalbos | Perjungiklis LT \| EN visuose ekranuose; vertimų failai; Motociklo tipas („Pavadinimas EN“) | Kalbos perjungimas kiekviename puslapyje |
 | NFR 1.3.2.2 Darbuotojo mokymas | Darbuotojo operacijos PA2, PA9, PA10, PA11; EKRANAS04; mokymai (Ganto diagrama, 5.4) | Priėmimo bandymai |
 | NFR 1.3.2.3 Trumpas rezervacijos kelias | EKRANAS01 → EKRANAS02 → EKRANAS03 | TA2 (4) |
 | NFR 1.3.2.4 Aiški atsisakymo priežastis | `tikrintiUzimtuma` ir `tikrintiKlientoTeise` grąžina priežastį; EKRANAS02 (atmetimas), EKRANAS04 (įspėjimas) | TA1–TA4 |
@@ -1640,6 +1649,24 @@ Lentelė: Nefunkcinių reikalavimų atsekamumo matrica {#lent:matrica-b}
 | NFR 1.3.3.3 Vienalaikės rezervacijos | Operacijos PA2, PA4, PA11, PA22 užrakina motociklą prieš `tikrintiUzimtuma` | TA4 |
 | NFR 1.3.4.1 Duomenų dubliavimas ir atsarginės kopijos | Gamybinė infrastruktūra ir atkūrimo patikra (Ganto diagrama, 5.1, 6.4) | Atkūrimo bandymas |
 | NFR 1.3.4.2 Istoriniai duomenys | Nuoma, Išdavimas, Grąžinimas netrinami; nuomos būsena „užbaigta“ (1.5.2 ir 2.2.2 skyriai) | Bandymas ištrinti užbaigtą nuomą |
-| NFR 1.3.4.3 Klaidų taisymas ir atnaujinimai | Garantinė priežiūra (Ganto diagrama, 6.1) | Netestuojamas – priežiūros darbų tvarka, ne programos savybė |
+| NFR 1.3.4.3 Klaidų taisymas ir atnaujinimai | Garantinė priežiūra (Ganto diagrama, 6.1) | Matuojama veikimo etape (klaidų ištaisymo ir atnaujinimų diegimo laikas) |
 | NFR 1.3.5.1 Prieiga pagal vaidmenis | Paskyra (Vaidmuo) | TA1 (1) |
 | NFR 1.3.5.2 Duomenų apsauga | Paskyra (Slaptažodžio maiša); HTTPS (Ganto diagrama, 3.6, 5.1) | HTTPS nukreipimo ir maišos patikra |
+
+## 2 priedas. Statistinių ataskaitų pavyzdžiai {-}
+
+Statistinių ataskaitų (PA21, 1.4 skyrius) pavyzdžiai sugeneruoti iš bandomosios duomenų bazės (būsena 2026-11-19 12:00) ataskaitų funkcijomis, kurios skaičiuoja tik iš jau saugomų duomenų. Kiekviena ataskaita – atskiras PDF failas su viena lentele. Laikotarpis – 2026 m. nuomos sezonas (2026-04-01 – 2026-10-31), rezervacijų kanalų ataskaitos – 2026-01-01 – 2026-11-19. Pajamos – grąžintų nuomų galutinių kainų suma; baudos į ją jau įskaičiuotos, todėl rodomos kaip jos dalis.
+
+![Statistinė ataskaita: pajamos pagal filialą ir mėnesį {#pav:at-pajamos-filialai}](../darbas/ataskaitu-pavyzdziai/pajamos-filialai.png){plotis=17.2 failai=../darbas/ataskaitu-pavyzdziai/pajamos-filialai.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: pajamos pagal motociklo modelį {#pav:at-pajamos-modeliai}](../darbas/ataskaitu-pavyzdziai/pajamos-modeliai.png){plotis=17.2 failai=../darbas/ataskaitu-pavyzdziai/pajamos-modeliai.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: rezervacijų kanalai {#pav:at-kanalai}](../darbas/ataskaitu-pavyzdziai/rezervaciju-kanalai.png){plotis=17.4 failai=../darbas/ataskaitu-pavyzdziai/rezervaciju-kanalai.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: pavėluoti grąžinimai {#pav:at-velavimai}](../darbas/ataskaitu-pavyzdziai/pavelavimai.png){plotis=18.0 failai=../darbas/ataskaitu-pavyzdziai/pavelavimai.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: grąžinimai į kitą filialą {#pav:at-kitur}](../darbas/ataskaitu-pavyzdziai/grazinimai-kitur.png){plotis=15.4 failai=../darbas/ataskaitu-pavyzdziai/grazinimai-kitur.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: filialų balansas dėl grąžinimų į kitą filialą {#pav:at-balansas}](../darbas/ataskaitu-pavyzdziai/filialu-balansas.png){plotis=15.4 failai=../darbas/ataskaitu-pavyzdziai/filialu-balansas.pdf,../darbas/ataskaitos.sql}
+
+![Statistinė ataskaita: motociklų naudojimas {#pav:at-naudojimas}](../darbas/ataskaitu-pavyzdziai/motociklu-naudojimas.png){plotis=18.1 failai=../darbas/ataskaitu-pavyzdziai/motociklu-naudojimas.pdf,../darbas/ataskaitos.sql}

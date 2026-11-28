@@ -43,6 +43,10 @@ Savikontrolei sukurta PostgreSQL duomenų bazė su išgalvotais duomenimis (atas
 | `patikra.sql` | Taisyklių, kurių neužtikrina duomenų bazės apribojimai, patikra (15 patikrų); visose eilutėse turi būti 0 pažeidimų |
 | `funkcijos.sql` | 2.2.1 skyriaus funkcijos `tikrintiUzimtuma`, `tikrintiKlientoTeise`, `skaiciuotiKaina` ir operacijos pavyzdys `rezervuoti` (PL/pgSQL, `artefaktai/12-funkcijos.md`) |
 | `funkciju_testai.sql` | Funkcijų pavyzdžiai su tikėtinu ir gautu rezultatu; stulpelyje „Sutampa“ visur turi būti `t` |
+| `ataskaitos.sql` | Statistinių ataskaitų vadovui funkcijos (PA21): pajamos, rezervacijų kanalai, pavėluoti grąžinimai, grąžinimai į kitą filialą ir filialų balansas, motociklų naudojimas; parametrai – laikotarpis ir filialas |
+| `ataskaitu_testai.sql` | Ataskaitų patikra (12 atvejų): konkretūs 3 testavimo atvejo duomenys ir sumos, palygintos su lentelėmis; stulpelyje „Sutampa“ visur turi būti `t` |
+| `ataskaitu_pavyzdziai.sql` | Ataskaitų pavyzdžiai 2026 m. sezonui (`make local-ataskaitos` arba `make db-ataskaitos`) |
+| `ataskaitu_pdf.py`, `pdf_png.swift`, `ataskaitu-pavyzdziai/` | Iš `ataskaitu_pavyzdziai.sql` užklausų sukuria po vieną PDF su viena lentele ir jo PNG vaizdą ataskaitos 2 priedui (`make ataskaitu-pavyzdziai`; reikia Google Chrome ir `swiftc`) |
 | `lygiagreti_rezervacija.sh` | Dviejų vienu metu pateiktų rezervacijų pavyzdys (NFR 1.3.3.3): su užraktu įrašoma tik viena |
 | `docker-compose.yml` | Duomenų bazės paleidimas Docker konteineryje |
 
@@ -50,10 +54,12 @@ Savikontrolei sukurta PostgreSQL duomenų bazė su išgalvotais duomenimis (atas
 
 | Komanda | Ką daro |
 |---|---|
-| `make db-tikrinti` | Paleidžia Docker duomenų bazę ir atlieka visas patikras: taisyklių patikrą, funkcijų pavyzdžius ir lygiagrečias rezervacijas |
+| `make db-tikrinti` | Paleidžia Docker duomenų bazę ir atlieka visas patikras: taisyklių patikrą, funkcijų pavyzdžius, ataskaitų patikrą ir lygiagrečias rezervacijas |
 | `make db-up` / `make db-down` | Paleidžia (ir palaukia, kol įkelti duomenys) / sustabdo Docker duomenų bazę |
-| `make db-reset` | Sukuria Docker duomenų bazę iš naujo (pakeitus `schema.sql`, `duomenys.sql` ar `funkcijos.sql`) |
-| `make db-patikra`, `make db-testai`, `make db-lygiagreti` | Atskiros patikros Docker duomenų bazėje |
+| `make db-reset` | Sukuria Docker duomenų bazę iš naujo (pakeitus `schema.sql`, `duomenys.sql`, `funkcijos.sql` ar `ataskaitos.sql`) |
+| `make db-patikra`, `make db-testai`, `make db-ataskaitu-testai`, `make db-lygiagreti` | Atskiros patikros Docker duomenų bazėje |
+| `make db-ataskaitos`, `make local-ataskaitos` | Statistinių ataskaitų pavyzdžiai (Docker / laikinoje duomenų bazėje be Docker) |
+| `make ataskaitu-pavyzdziai` | Iš naujo sukuria ataskaitų pavyzdžių PDF ir PNG failus (`darbas/ataskaitu-pavyzdziai/`, ataskaitos 2 priedas) |
 | `make db-psql` | Interaktyvus `psql` Docker duomenų bazėje |
 | `make local-tikrinti` | Visos patikros be Docker: laikina PostgreSQL 19 duomenų bazė sukuriama ir po patikrų ištrinama |
 | `make duomenys` | Iš naujo sugeneruoja `duomenys.sql` |
@@ -71,6 +77,7 @@ cd darbas
 docker compose up -d
 docker compose exec db psql -U motonuoma -d motonuoma -f /patikra.sql
 docker compose exec db psql -U motonuoma -d motonuoma -f /funkciju_testai.sql
+docker compose exec db psql -U motonuoma -d motonuoma -f /ataskaitu_testai.sql
 ```
 
 Lygiagrečių rezervacijų pavyzdžiui reikia kompiuteryje įdiegto `psql`:
@@ -114,7 +121,9 @@ createdb motonuoma
 psql -d motonuoma -f darbas/schema.sql
 psql -d motonuoma -f darbas/duomenys.sql
 psql -d motonuoma -f darbas/funkcijos.sql
+psql -d motonuoma -f darbas/ataskaitos.sql
 psql -d motonuoma -f darbas/patikra.sql
 psql -d motonuoma -f darbas/funkciju_testai.sql
+psql -d motonuoma -f darbas/ataskaitu_testai.sql
 PGDATABASE=motonuoma sh darbas/lygiagreti_rezervacija.sh
 ```

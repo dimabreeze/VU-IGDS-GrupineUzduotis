@@ -179,7 +179,7 @@ Nefunkciniai reikalavimai apibrėžia, KAIP sistema turi veikti, ir taikomi visa
 
 | ***Nr. PR 1.6.3*** | ***Reikalavimo tipas: funkcinis*** |
 |---|---|
-| ***Aprašymas:*** | Užbaigus nuomą, sistema turi automatiškai perduoti jos mokėjimų duomenis (sumą, PVM, mokėjimo datą ir būdą) į įmonės naudojamą buhalterinės apskaitos sistemą. Administratorius turi matyti, kurių nuomų duomenys perduoti, o kurių perdavimas nepavyko. |
+| ***Aprašymas:*** | Užbaigus nuomą, sistema turi automatiškai perduoti jos mokėjimų duomenis (sumą, PVM, mokėjimo datą ir būdą; mokėjimo duomenys atsiranda įgyvendinus PR 1.6.1) į įmonės naudojamą buhalterinės apskaitos sistemą. Administratorius turi matyti, kurių nuomų duomenys perduoti, o kurių perdavimas nepavyko. |
 
 ### PR 1.6.4. Nuolaidos ir kompensacijos
 

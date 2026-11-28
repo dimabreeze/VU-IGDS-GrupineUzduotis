@@ -60,11 +60,11 @@ INSERT INTO "Filialas" ("ID", "Miestas", "Adresas", "Telefonas") OVERRIDING SYST
 ALTER TABLE "Filialas" ALTER COLUMN "ID" RESTART WITH 4;
 
 -- Kategorija: 4 įr.
-INSERT INTO "Kategorija" ("Kodas", "Aprašymas") VALUES
-    ('AM', 'Mopedai ir lengvieji keturračiai (iki 45 km/h)'),
-    ('A1', 'Lengvieji motociklai (iki 125 cm³ ir 11 kW)'),
-    ('A2', 'Vidutinės galios motociklai (iki 35 kW)'),
-    ('A', 'Visi motociklai');
+INSERT INTO "Kategorija" ("Kodas") VALUES
+    ('AM'),
+    ('A1'),
+    ('A2'),
+    ('A');
 
 -- Gamintojas: 4 įr.
 INSERT INTO "Gamintojas" ("ID", "Pavadinimas") OVERRIDING SYSTEM VALUE VALUES
@@ -75,12 +75,12 @@ INSERT INTO "Gamintojas" ("ID", "Pavadinimas") OVERRIDING SYSTEM VALUE VALUES
 ALTER TABLE "Gamintojas" ALTER COLUMN "ID" RESTART WITH 5;
 
 -- Motociklo tipas: 5 įr.
-INSERT INTO "Motociklo tipas" ("ID", "Pavadinimas") OVERRIDING SYSTEM VALUE VALUES
-    (1, 'Gatvės'),
-    (2, 'Nuotykių'),
-    (3, 'Turistinis'),
-    (4, 'Sportinis'),
-    (5, 'Klasikinis');
+INSERT INTO "Motociklo tipas" ("ID", "Pavadinimas", "Pavadinimas EN") OVERRIDING SYSTEM VALUE VALUES
+    (1, 'Gatvės', 'Street'),
+    (2, 'Nuotykių', 'Adventure'),
+    (3, 'Turistinis', 'Touring'),
+    (4, 'Sportinis', 'Sport'),
+    (5, 'Klasikinis', 'Classic');
 ALTER TABLE "Motociklo tipas" ALTER COLUMN "ID" RESTART WITH 6;
 
 -- Motociklo modelis: 15 įr.
@@ -276,47 +276,47 @@ INSERT INTO "Baudos pakopa" ("Tarifo ID", "Vėlavimas nuo (val.)", "Bauda") VALU
     (31, 24, 125);
 
 -- Klientas: 40 įr.
-INSERT INTO "Klientas" ("ID", "Vardas", "Pavardė", "Gimimo data", "El. paštas", "Telefonas", "Pažymėjimo numeris", "Paskyros ID") OVERRIDING SYSTEM VALUE VALUES
-    (1, 'Klientas', '1', DATE '1986-01-06', 'klientas_1@gmail.com', '+37068316632', '72561166', 10),
-    (2, 'Klientas', '2', DATE '1983-01-03', 'klientas_2@gmail.com', '+37069018791', '36673639', 11),
-    (3, 'Klientas', '3', DATE '1998-02-19', 'klientas_3@gmail.com', '+37065391827', '59330615', 12),
-    (4, 'Klientas', '4', DATE '1976-03-08', 'klientas_4@gmail.com', '+37062838564', '46726640', 13),
-    (5, 'Klientas', '5', DATE '1989-11-21', 'klientas_5@gmail.com', '+37060791135', '78758900', 14),
-    (6, 'Klientas', '6', DATE '1997-06-27', 'klientas_6@gmail.com', '+37065683068', '63677153', 15),
-    (7, 'Klientas', '7', DATE '1970-01-22', 'klientas_7@gmail.com', '+37067617707', '50811259', 16),
-    (8, 'Klientas', '8', DATE '1992-10-15', 'klientas_8@gmail.com', '+37069615679', '39298954', 17),
-    (9, 'Klientas', '9', DATE '1968-07-10', 'klientas_9@gmail.com', '+37062482960', '88080251', 18),
-    (10, 'Klientas', '10', DATE '1976-06-16', 'klientas_10@gmail.com', '+37061929480', '17272944', 19),
-    (11, 'Klientas', '11', DATE '1966-07-15', 'klientas_11@gmail.com', '+37060907276', '65144515', 20),
-    (12, 'Klientas', '12', DATE '1982-12-27', 'klientas_12@gmail.com', '+37064104751', '18664330', 21),
-    (13, 'Klientas', '13', DATE '1979-01-12', 'klientas_13@gmail.com', '+37067030488', '96631593', 22),
-    (14, 'Klientas', '14', DATE '1977-04-16', 'klientas_14@gmail.com', '+37060271861', '98739352', 23),
-    (15, 'Klientas', '15', DATE '1966-11-26', 'klientas_15@gmail.com', '+37069506018', '78311606', 24),
-    (16, 'Klientas', '16', DATE '1977-12-12', 'klientas_16@gmail.com', '+37061006371', '81440325', 25),
-    (17, 'Klientas', '17', DATE '1976-04-23', 'klientas_17@gmail.com', '+37068637877', '50078202', 26),
-    (18, 'Klientas', '18', DATE '1990-05-09', 'klientas_18@gmail.com', '+37064694037', '74773101', 27),
-    (19, 'Klientas', '19', DATE '1982-05-07', 'klientas_19@gmail.com', '+37061774664', '92733156', 28),
-    (20, 'Klientas', '20', DATE '1985-08-19', 'klientas_20@gmail.com', '+37068371763', '22176004', 29),
-    (21, 'Klientas', '21', DATE '1987-08-12', 'klientas_21@gmail.com', '+37063921025', '78401935', 30),
-    (22, 'Klientas', '22', DATE '1966-07-19', 'klientas_22@gmail.com', '+37064266981', '80121102', 31),
-    (23, 'Klientas', '23', DATE '1976-09-27', 'klientas_23@gmail.com', '+37064852580', '89971027', 32),
-    (24, 'Klientas', '24', DATE '1994-06-02', 'klientas_24@gmail.com', '+37065807778', '53633846', 33),
-    (25, 'Klientas', '25', DATE '1967-10-25', 'klientas_25@gmail.com', '+37066428243', '75663953', 34),
-    (26, 'Klientas', '26', DATE '1993-02-10', 'klientas_26@gmail.com', '+37066555722', '52672583', 35),
-    (27, 'Klientas', '27', DATE '2004-01-11', 'klientas_27@gmail.com', '+37067860518', '98658609', 36),
-    (28, 'Klientas', '28', DATE '2006-06-16', 'klientas_28@gmail.com', '+37066752605', '55581583', 37),
-    (29, 'Klientas', '29', DATE '2001-05-16', 'klientas_29@gmail.com', '+37067333743', '58329025', 38),
-    (30, 'Klientas', '30', DATE '1997-03-02', 'klientas_30@gmail.com', '+37062662797', '34314993', 39),
-    (31, 'Klientas', '31', DATE '1999-06-04', 'klientas_31@gmail.com', '+37069047087', '20478103', 40),
-    (32, 'Klientas', '32', DATE '1996-05-17', 'klientas_32@gmail.com', '+37061035247', '85436113', 41),
-    (33, 'Klientas', '33', DATE '2004-02-06', 'klientas_33@gmail.com', '+37061206661', '33400541', 42),
-    (34, 'Klientas', '34', DATE '2004-04-11', 'klientas_34@gmail.com', '+37067721083', '44559740', 43),
-    (35, 'Klientas', '35', DATE '1998-10-19', NULL, '+37066195309', '80866014', NULL),
-    (36, 'Klientas', '36', DATE '1983-11-04', NULL, '+37061168728', '79865998', NULL),
-    (37, 'Klientas', '37', DATE '1971-02-23', NULL, '+37065672161', '61382379', NULL),
-    (38, 'Klientas', '38', DATE '1973-12-04', NULL, '+37066844558', '94629829', NULL),
-    (39, 'Klientas', '39', DATE '1990-02-20', NULL, '+37065708340', '24275967', NULL),
-    (40, 'Klientas', '40', DATE '1993-10-28', NULL, '+37064394911', '91786246', NULL);
+INSERT INTO "Klientas" ("ID", "Vardas", "Pavardė", "El. paštas", "Telefonas", "Pažymėjimo numeris", "Paskyros ID") OVERRIDING SYSTEM VALUE VALUES
+    (1, 'Klientas', '1', 'klientas_1@gmail.com', '+37068316632', '72561166', 10),
+    (2, 'Klientas', '2', 'klientas_2@gmail.com', '+37069018791', '36673639', 11),
+    (3, 'Klientas', '3', 'klientas_3@gmail.com', '+37065391827', '59330615', 12),
+    (4, 'Klientas', '4', 'klientas_4@gmail.com', '+37062838564', '46726640', 13),
+    (5, 'Klientas', '5', 'klientas_5@gmail.com', '+37060791135', '78758900', 14),
+    (6, 'Klientas', '6', 'klientas_6@gmail.com', '+37065683068', '63677153', 15),
+    (7, 'Klientas', '7', 'klientas_7@gmail.com', '+37067617707', '50811259', 16),
+    (8, 'Klientas', '8', 'klientas_8@gmail.com', '+37069615679', '39298954', 17),
+    (9, 'Klientas', '9', 'klientas_9@gmail.com', '+37062482960', '88080251', 18),
+    (10, 'Klientas', '10', 'klientas_10@gmail.com', '+37061929480', '17272944', 19),
+    (11, 'Klientas', '11', 'klientas_11@gmail.com', '+37060907276', '65144515', 20),
+    (12, 'Klientas', '12', 'klientas_12@gmail.com', '+37064104751', '18664330', 21),
+    (13, 'Klientas', '13', 'klientas_13@gmail.com', '+37067030488', '96631593', 22),
+    (14, 'Klientas', '14', 'klientas_14@gmail.com', '+37060271861', '98739352', 23),
+    (15, 'Klientas', '15', 'klientas_15@gmail.com', '+37069506018', '78311606', 24),
+    (16, 'Klientas', '16', 'klientas_16@gmail.com', '+37061006371', '81440325', 25),
+    (17, 'Klientas', '17', 'klientas_17@gmail.com', '+37068637877', '50078202', 26),
+    (18, 'Klientas', '18', 'klientas_18@gmail.com', '+37064694037', '74773101', 27),
+    (19, 'Klientas', '19', 'klientas_19@gmail.com', '+37061774664', '92733156', 28),
+    (20, 'Klientas', '20', 'klientas_20@gmail.com', '+37068371763', '22176004', 29),
+    (21, 'Klientas', '21', 'klientas_21@gmail.com', '+37063921025', '78401935', 30),
+    (22, 'Klientas', '22', 'klientas_22@gmail.com', '+37064266981', '80121102', 31),
+    (23, 'Klientas', '23', 'klientas_23@gmail.com', '+37064852580', '89971027', 32),
+    (24, 'Klientas', '24', 'klientas_24@gmail.com', '+37065807778', '53633846', 33),
+    (25, 'Klientas', '25', 'klientas_25@gmail.com', '+37066428243', '75663953', 34),
+    (26, 'Klientas', '26', 'klientas_26@gmail.com', '+37066555722', '52672583', 35),
+    (27, 'Klientas', '27', 'klientas_27@gmail.com', '+37067860518', '98658609', 36),
+    (28, 'Klientas', '28', 'klientas_28@gmail.com', '+37066752605', '55581583', 37),
+    (29, 'Klientas', '29', 'klientas_29@gmail.com', '+37067333743', '58329025', 38),
+    (30, 'Klientas', '30', 'klientas_30@gmail.com', '+37062662797', '34314993', 39),
+    (31, 'Klientas', '31', 'klientas_31@gmail.com', '+37069047087', '20478103', 40),
+    (32, 'Klientas', '32', 'klientas_32@gmail.com', '+37061035247', '85436113', 41),
+    (33, 'Klientas', '33', 'klientas_33@gmail.com', '+37061206661', '33400541', 42),
+    (34, 'Klientas', '34', 'klientas_34@gmail.com', '+37067721083', '44559740', 43),
+    (35, 'Klientas', '35', NULL, '+37066195309', '80866014', NULL),
+    (36, 'Klientas', '36', NULL, '+37061168728', '79865998', NULL),
+    (37, 'Klientas', '37', NULL, '+37065672161', '61382379', NULL),
+    (38, 'Klientas', '38', NULL, '+37066844558', '94629829', NULL),
+    (39, 'Klientas', '39', NULL, '+37065708340', '24275967', NULL),
+    (40, 'Klientas', '40', NULL, '+37064394911', '91786246', NULL);
 ALTER TABLE "Klientas" ALTER COLUMN "ID" RESTART WITH 41;
 
 -- Kliento kategorija: 104 įr.
