@@ -28,7 +28,7 @@ Po `make ataskaita` patikrink `ataskaita/Brrrum_IS_ataskaita.pdf` Swift skriptu 
 
 ## Rezultatas
 
-Rusiškai, trumpai:
+Lietuviškai, trumpai (kitomis kalbomis – tik jei užduotyje to aiškiai paprašyta):
 
 - kiekvienas žingsnis: „Gerai“ arba „KLAIDA“ ir svarbiausia žurnalo ištrauka (ne visas žurnalas);
 - jei KLAIDA – tikėtina priežastis (failas:eilutė) ir siūlomas pataisymas, bet pats šaltinių netaisyk;

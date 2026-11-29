@@ -38,7 +38,7 @@ Tokiu atveju nieko nekeisk ir grąžink klausimus su variantais.
 
 ## Rezultatas
 
-Rusiškai:
+Lietuviškai (kitomis kalbomis – tik jei užduotyje to aiškiai paprašyta):
 
 - worktree kelias ir šaka;
 - vietų sąrašas iš 2 žingsnio: kiekviena vieta – pakeista / nekeista ir kodėl;

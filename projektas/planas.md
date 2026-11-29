@@ -49,7 +49,7 @@ Jei vėluojame, pirmiausia supaprastiname dizaino maketus (13 žingsnis), o DSD 
 
 - Einame žingsniais iš eilės. Kiekviename žingsnyje pirmiausia aptariame, paskui rezultatą įrašome į šio projekto artefaktą.
 - Visus sprendimus rašome į `sprendimai.md` (sprendimų žurnalas, rašomas tik lietuvių kalba), kad kituose žingsniuose nereikėtų ginčytis iš naujo.
-- Artefaktus ir šį planą rašome lietuvių kalba, aptarimas vyksta rusų kalba.
+- Artefaktus ir šį planą rašome lietuvių kalba. Su Dmitrij aptariama rusų kalba, su kitais (Antanu, dėstytoju) – lietuvių; agentai ataskaitas rašo lietuviškai.
 - Reikalavimų numerius (FR 1.2.1, NFR 1.3.1.1 ir t. t.) suteikiame vieną kartą ir toliau nurodome tik juos: pagal juos susiejamos diagramos, funkcijos ir testai.
 - Pabaigoje (16 žingsnis) viską surenkame į šabloną.
 - Visi dokumentai suderinti tarpusavyje: bet kokio pakeitimo atveju iš karto atnaujiname visus failus, kuriuose minimas tas pats faktas (artefaktus, `planas.md`, `sprendimai.md`, `README.md`). Neatitikimų būti neturi.

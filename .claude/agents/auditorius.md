@@ -31,7 +31,7 @@ G. **Faktai.** Teiginiai apie konkurentus ir rinką (`03-analogai.md`, `artefakt
 
 ## Rezultatas
 
-Rašyk rusiškai, citatas ir siūlomas formuluotes – lietuviškai. Lentelė, surūšiuota pagal svarbą (1 – faktų neatitikimas ataskaitoje, 2 – neatitikimas tarp artefaktų, 3 – apipavidalinimas):
+Rašyk lietuviškai (kitomis kalbomis – tik jei užduotyje to aiškiai paprašyta; citatos ir siūlomos formuluotės – visada lietuviškai). Lentelė, surūšiuota pagal svarbą (1 – faktų neatitikimas ataskaitoje, 2 – neatitikimas tarp artefaktų, 3 – apipavidalinimas):
 
 | Nr. | Svarba | Patikra (A–G) | Failas:eilutė | Kas rasta | Kur kitaip (failas:eilutė) | Siūlymas |
 

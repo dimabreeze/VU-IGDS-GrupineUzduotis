@@ -32,7 +32,7 @@ Tu esi kurso „Informacinės ir grupinio darbo sistemos“ (VU MIF) dėstytojas
 
 ## Rezultatas
 
-Rusiškai, siūlomos formuluotės – lietuviškai:
+Lietuviškai (kitomis kalbomis – tik jei užduotyje to aiškiai paprašyta; siūlomos formuluotės – visada lietuviškai):
 
 1. **5 didžiausios rizikos** (kas, kodėl dėstytojas užkibtų, ką daryti).
 2. Lentelė pagal skyrius: | Skyrius | Įvertinimas (gerai / abejotina / silpna) | Pastaba (failas:eilutė) | Siūlymas | Prioritetas (iki pateikimo / iki gynimo / nebūtina) |.

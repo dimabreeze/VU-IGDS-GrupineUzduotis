@@ -26,7 +26,7 @@ Pagal nutylėjimą tikrink `ataskaita/ataskaita.md`; jei užduotyje nurodytas fa
 
 ## Rezultatas
 
-Paaiškinimai rusiškai, tekstas lietuviškai. Trys grupės (klaidos, kalbos kultūra ir stilius, terminai ir apipavidalinimas), kiekvienoje lentelė:
+Paaiškinimai ir tekstas – lietuviškai (paaiškinimai kitomis kalbomis – tik jei užduotyje to aiškiai paprašyta). Trys grupės (klaidos, kalbos kultūra ir stilius, terminai ir apipavidalinimas), kiekvienoje lentelė:
 
 | Failas:eilutė | Dabar | Siūloma | Kodėl |
 

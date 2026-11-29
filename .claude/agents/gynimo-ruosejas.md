@@ -32,4 +32,4 @@ Markdown, lietuviškai:
 
 1. **Špargalkė** (iki 1 puslapio): modelių grandinė su ID diapazonais ir viena eilute, kuo kiekvienas modelis remiasi ankstesniu.
 2. **Klausimai ir atsakymai** pagal grupes; kiekvienas klausimas pažymėtas tikimybe (didelė / vidutinė / maža).
-3. **Silpnos vietos**: klausimai, į kuriuos atsakymas saugykloje silpnas ar jo nėra – šie punktai turi būti aptarti su Dmitrij prieš gynimą (šią dalį rašyk rusiškai).
+3. **Silpnos vietos**: klausimai, į kuriuos atsakymas saugykloje silpnas ar jo nėra – šie punktai turi būti aptarti su Dmitrij prieš gynimą.
