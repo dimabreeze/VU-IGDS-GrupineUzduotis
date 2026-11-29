@@ -9,7 +9,7 @@ Dėstytojo sąlyga: senas diagramas naudoti galima, bet darbo lygis turi būti a
 
 ## Terminas ir grafikas
 
-Ataskaitą dėstytojui pateikti: **pirmadienį, 2026-11-23**. Po to – gynimas auditorijoje.
+Ataskaitą dėstytojui pateikti: **pirmadienį, 2026-11-23**. Po to – gynimas auditorijoje. Atnaujinta 2026-11-29: gynimas nukeltas savaite, į 2026-11-30 – 2026-12-06 savaitę; Ganto diagrama pastumta 7 dienomis (`sprendimai.md`, 2026-11-29).
 
 | Diena | Žingsniai |
 |---|---|
@@ -160,7 +160,7 @@ Jei vėluojame, pirmiausia supaprastiname dizaino maketus (13 žingsnis), o DSD 
 - Visi 6 IS gyvavimo ciklo etapai su terminais, nors aprašome tik analizę ir projektavimą.
 - Darome pabaigoje, kai aiški darbų apimtis.
 - Artefaktas: Ganto diagrama (PNG).
-- Atlikta 2026-11-19–20: `artefaktai/15-ganto-diagrama.xlsx` (pagal pavyzdį `saltiniai/lab-GANTT-diagrama.xlsx`: sąlyginis formatavimas, ryšiai datų formulėse, kontroliniai taškai ◆ pirmą savaitę po etapo), `.png` ir aprašymas `15-ganto-diagrama.md`. Pradžia 2026-09-21 – kad 2.5 „Techninio projekto suderinimas“ sutaptų su ataskaitos pateikimo savaite 2026-11-23; programavimas iki 2027-01-31; UAT 2027-03-29 – 04-18, OAT 04-19 – 05-02; diegimas: infrastruktūra → mokymai (dokumentacija nuo savaitės prieš mokymus iki jų pabaigos) → įdiegimas ir duomenų perkėlimas iš „Excel“ (papildyta 2026-11-28: perkėlimas tiesiai prieš paleidimą, scenarijai išbandomi su lentelės kopija, staigus perėjimas) → paleidimas 2027-05-31 – 06-06 → priežiūra; pabaiga 2028-06-11 (90 savaičių); 6 etapai, 35 darbai, 6 kontroliniai taškai. Savos antraštės grafikas neturi: paveikslo pavadinimas – ataskaitoje.
+- Atlikta 2026-11-19–20: `artefaktai/15-ganto-diagrama.xlsx` (pagal pavyzdį `saltiniai/lab-GANTT-diagrama.xlsx`: sąlyginis formatavimas, ryšiai datų formulėse, kontroliniai taškai ◆ pirmą savaitę po etapo), `.png` ir aprašymas `15-ganto-diagrama.md`. Pradžia 2026-09-21 (nuo 2026-11-29 – 2026-09-28: gynimas nukeltas savaite, visas grafikas pastumtas 7 dienomis, žr. `sprendimai.md`, 2026-11-29; kitos šio punkto datos – iki pastūmimo) – kad 2.5 „Techninio projekto suderinimas“ sutaptų su ataskaitos pateikimo savaite 2026-11-23; programavimas iki 2027-01-31; UAT 2027-03-29 – 04-18, OAT 04-19 – 05-02; diegimas: infrastruktūra → mokymai (dokumentacija nuo savaitės prieš mokymus iki jų pabaigos) → įdiegimas ir duomenų perkėlimas iš „Excel“ (papildyta 2026-11-28: perkėlimas tiesiai prieš paleidimą, scenarijai išbandomi su lentelės kopija, staigus perėjimas) → paleidimas 2027-05-31 – 06-06 → priežiūra; pabaiga 2028-06-11 (90 savaičių); 6 etapai, 35 darbai, 6 kontroliniai taškai. Savos antraštės grafikas neturi: paveikslo pavadinimas – ataskaitoje.
 
 ### F etapas. Surinkimas
 

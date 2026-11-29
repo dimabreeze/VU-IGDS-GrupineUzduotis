@@ -209,25 +209,25 @@ Skirtingai nei universali RentSyst sistema, mūsų IS orientuota į motociklų n
 
 ### 1.1.5. Sistemos kūrimo terminai
 
-Sistemos kūrimo grafikas apima visus šešis IS kūrimo etapus. Projektas pradedamas 2026-09-21 ir trunka 90 savaičių (iki 2028-06-11):
+Sistemos kūrimo grafikas apima visus šešis IS kūrimo etapus. Projektas pradedamas 2026-09-28 ir trunka 90 savaičių (iki 2028-06-18):
 
-* **Analizė** – 6 savaitės (2026-09-21 – 2026-11-01). 
-* **Projektavimas** – 4 savaitės (2026-11-02 – 2026-11-29); techninis projektas suderinamas su užsakovu 2026-11-23 – 2026-11-29 savaitę. 
-* **Programavimas** – 9 savaitės (2026-11-30 – 2027-01-31):
+* **Analizė** – 6 savaitės (2026-09-28 – 2026-11-08). 
+* **Projektavimas** – 4 savaitės (2026-11-09 – 2026-12-06); techninis projektas suderinamas su užsakovu 2026-11-30 – 2026-12-06 savaitę. 
+* **Programavimas** – 9 savaitės (2026-12-07 – 2027-02-07):
   - kuriama duomenų bazė, serverio dalis ir sąsaja;
   - parengiami žinynų ir duomenų perkėlimo scenarijai. Jie išbandomi su senos sistemos (bendros filialų „Excel“ lentelės) kopija: scenarijus atmeta eilutes, kuriose trūksta privalomų kliento duomenų, ir rezervacijas, kurios sutampa su jau perkeltomis (tikrinama funkcija `tikrintiUzimtuma`); atmestas eilutes filialų darbuotojai sutvarko lentelėje.
-* **Testavimas** – 14 savaičių (2027-01-25 – 2027-05-02), pradedamas paskutinę programavimo savaitę:
+* **Testavimas** – 14 savaičių (2027-02-01 – 2027-05-09), pradedamas paskutinę programavimo savaitę:
   - sistemos testavimas pagal panaudos atvejus,
   - naktiniai automatiniai testai,
   - priėmimo bandymai su filialų darbuotojais (UAT) – su perkeltais duomenimis,
   - eksploatacinis priėmimo testavimas (OAT),
   - programuotojai taiso klaidas nuo pirmos testavimo dienos iki OAT pabaigos.
-* **Diegimas** – 5 savaitės (2027-05-03 – 2027-06-06):
+* **Diegimas** – 5 savaitės (2027-05-10 – 2027-06-13):
   - paruošiama gamybinė infrastruktūra;
   - mokomi darbuotojai. Mokymai vyksta palaipsniui: kiekviename filiale atskirai, nedidelėmis grupėmis, kad nė vienas filialas nesustotų dirbti, nes diegiama jau prasidėjus nuomos sezonui. Vienam darbuotojui mokymas trunka ne ilgiau kaip 3 valandas (NFR 1.3.2.2), o per 2 savaites apmokomi visų trijų filialų darbuotojai. Naudotojo dokumentacija rengiama nuo savaitės prieš mokymus iki jų pabaigos;
   - paskutinę savaitę prieš paleidimą sistema įdiegiama gamybinėje aplinkoje ir perkeliami duomenys, įskaitant mokymų metu į lentelę įrašytas rezervacijas; po perkėlimo lentelė nebepildoma;
-  - sistema paleidžiama 2027-05-31 – 2027-06-06. Pasirinktas staigus perėjimas: nuo paleidimo dienos rezervacijos priimamos tik sistemoje. Lygiagretus perėjimas atmestas, nes pildant dvi rezervacijų vietas vėl atsirastų dvigubos rezervacijos – pagrindinė problema, kurią sistema sprendžia. Riziką mažina išbandytas duomenų perkėlimas, priėmimo bandymai su perkeltais duomenimis ir garantinė priežiūra, per kurią sezono metu kritinės klaidos ištaisomos per 1 darbo dieną (NFR 1.3.4.3).
-* **Veikimas ir priežiūra** – 53 savaitės (2027-06-07 – 2028-06-11). 52 savaites vyksta garantinė priežiūra; ji apima visus metus, taigi ir visus nuomos sezono mėnesius (2027 m. birželį–spalį ir 2028 m. balandį–gegužę), todėl per ją patikrinamas metinis pasiekiamumas (NFR 1.3.3.2) ir klaidų taisymo bei atnaujinimų terminai (NFR 1.3.4.3). Paskutinę savaitę parengiama projekto užbaigimo ataskaita.
+  - sistema paleidžiama 2027-06-07 – 2027-06-13. Pasirinktas staigus perėjimas: nuo paleidimo dienos rezervacijos priimamos tik sistemoje. Lygiagretus perėjimas atmestas, nes pildant dvi rezervacijų vietas vėl atsirastų dvigubos rezervacijos – pagrindinė problema, kurią sistema sprendžia. Riziką mažina išbandytas duomenų perkėlimas, priėmimo bandymai su perkeltais duomenimis ir garantinė priežiūra, per kurią sezono metu kritinės klaidos ištaisomos per 1 darbo dieną (NFR 1.3.4.3).
+* **Veikimas ir priežiūra** – 53 savaitės (2027-06-14 – 2028-06-18). 52 savaites vyksta garantinė priežiūra; ji apima visus metus, taigi ir visus nuomos sezono mėnesius (2027 m. birželį–spalį ir 2028 m. balandį–gegužę), todėl per ją patikrinamas metinis pasiekiamumas (NFR 1.3.3.2) ir klaidų taisymo bei atnaujinimų terminai (NFR 1.3.4.3). Paskutinę savaitę parengiama projekto užbaigimo ataskaita.
 
 Kiekvienas etapas baigiamas kontroliniu tašku (◆), kuris pažymėtas pirmojoje savaitėje po etapo pabaigos: užsakovas patvirtina reikalavimų specifikaciją, techninį projektą, priimtą sistemą ir projekto užbaigimą, o projekto vadovas – programavimo pabaigą ir sistemos paleidimą.
 
