@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A university group assignment (VU MIF, course "Informacinės ir grupinio darbo sistemos"): analysis and design — **not implementation** — of an information system for a fictional motorcycle rental company UAB „Brrrūm“. The deliverable is a filled-in report template (`saltiniai/GrupinesUzduotiesAtaskaitosSablonas_2026_v1.docx`): `ataskaita/Brrrum_IS_ataskaita.docx` and `.pdf`, built from `ataskaita/ataskaita.md` (step 16). Two students: Dmitrij Kosmakov and Antanas Čypas.
 
-**Read `projektas/HANDOFF.md` first** (Russian): it holds the current state, the next step, how every finished step was done, and the working rules. Then `projektas/planas.md` (16-step plan, schedule, which lecture slides apply to each step) and `projektas/sprendimai.md` (dated decision log). Do not re-propose decisions already recorded there.
+**Read `projektas/HANDOFF.md` first** (Lithuanian): it holds the current state, the next step, the working rules, a summary of model decisions with a "do not re-propose" list, and technical notes not recorded elsewhere (detailed history is in `projektas/sprendimai.md`). Then `projektas/planas.md` (16-step plan, schedule, which lecture slides apply to each step) and `projektas/sprendimai.md` (dated decision log). Do not re-propose decisions already recorded there.
 
 ## Working rules (set by Dmitrij; full list in projektas/HANDOFF.md §3)
 
-- **Languages:** discuss with the user in Russian; everything written to the repo — artifacts, `projektas/planas.md`, `projektas/sprendimai.md`, `README.md`, commit messages — in Lithuanian.
+- **Languages:** discuss with the user in Russian; everything written to the repo — artifacts, `projektas/planas.md`, `projektas/sprendimai.md`, `projektas/HANDOFF.md`, `README.md`, commit messages — in Lithuanian (only this file is in English).
 - **Discuss before writing.** Propose wording in chat (Lithuanian text, Russian explanation, list of open questions) without touching files. Items the user does not comment on count as accepted. "делай правки" allows editing files, not committing.
 - **Commit only after explicit approval** ("ок"). Commit message style: `N žingsnis: <pavadinimas>`.
 - **Keep all documents consistent.** Any changed fact (names, numbers, requirement IDs) must be updated everywhere it appears — grep across `artefaktai/`, `.drawio` files, `projektas/planas.md`, `projektas/sprendimai.md`, `README.md`, `db/*.sql`, `db/generuoti_duomenis.py` and `ataskaita/ataskaita.md` before reporting back. The report text is a separate copy of the artifacts (file references replaced by section numbers), so a change must be made in both.

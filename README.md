@@ -13,7 +13,7 @@ Darbo planas: [`projektas/planas.md`](projektas/planas.md). Priimti sprendimai: 
 | `db/` | Bandomoji duomenų bazė savikontrolei (žr. žemiau) |
 | `irankiai/` | Ataskaitos surinkimo, paveikslų ir pavyzdžių generavimo įrankiai (paleidžiami per `Makefile`) |
 | `ataskaita/` | Galutinė ataskaita (`Brrrum_IS_ataskaita.docx` ir `.pdf`), jos tekstas `ataskaita.md` ir šablono kopija |
-| `projektas/` | Darbo planas (`planas.md`), sprendimų žurnalas (`sprendimai.md`) ir perdavimo užrašai Claude Code sesijoms (`HANDOFF.md`, rusų kalba) |
+| `projektas/` | Darbo planas (`planas.md`), sprendimų žurnalas (`sprendimai.md`) ir perdavimo užrašai Claude Code sesijoms (`HANDOFF.md`) |
 | `saltiniai/` | Ataskaitos šablonas, laboratorinio darbo ER diagrama, dėstytojo anksčiau priimtos panaudos atvejų (PAD) ir duomenų srautų (DSD) diagramos bei Ganto diagrama (`lab-GANTT-diagrama.xlsx`), paskaitų skaidrės |
 | `.claude/agents/` | Claude Code pagalbinių agentų aprašai: `auditorius` (nuoseklumo patikra), `tikrintojas` (patikros ir surinkimas), `vykdytojas` (priimtų pakeitimų perkėlimas į visas kopijas), `recenzentas` (vertinimas dėstytojo akimis), `gynimo-ruosejas` (klausimai gynimui), `redaktorius` (lietuvių kalba) |
 
