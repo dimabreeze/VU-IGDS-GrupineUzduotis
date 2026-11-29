@@ -40,7 +40,7 @@ Savikontrolei sukurta PostgreSQL duomenų bazė su išgalvotais duomenimis (atas
 | `schema.sql` | Lentelės ir apribojimai pagal fizinę ER diagramą (`artefaktai/10-lenteles.md`) |
 | `duomenys.sql` | Bandomieji duomenys: 3 filialai, 15 modelių, 40 motociklų, 40 klientų, 2025–2026 m. sezonų nuomos, 2027 m. rezervacijos, techninė priežiūra, perkėlimai, pavėluoto grąžinimo ir laukusio kliento atvejis. Būsena – 2026-11-19 12:00 |
 | `generuoti_duomenis.py` | Skriptas, kuris sugeneruoja `duomenys.sql` (`python3 darbas/generuoti_duomenis.py`); duomenis keisti per jį, o ne rankomis |
-| `patikra.sql` | Taisyklių, kurių neužtikrina duomenų bazės apribojimai, patikra (15 patikrų); visose eilutėse turi būti 0 pažeidimų |
+| `patikra.sql` | Taisyklių, kurių neužtikrina duomenų bazės apribojimai, patikra (16 patikrų); visose eilutėse turi būti 0 pažeidimų |
 | `funkcijos.sql` | 2.2.1 skyriaus funkcijos `tikrintiUzimtuma`, `tikrintiKlientoTeise`, `skaiciuotiKaina` ir operacijos pavyzdys `rezervuoti` (PL/pgSQL, `artefaktai/12-funkcijos.md`) |
 | `funkciju_testai.sql` | Funkcijų pavyzdžiai su tikėtinu ir gautu rezultatu; stulpelyje „Sutampa“ visur turi būti `t` |
 | `ataskaitos.sql` | Statistinių ataskaitų vadovui funkcijos (PA21): pajamos, rezervacijų kanalai, pavėluoti grąžinimai, grąžinimai į kitą filialą ir filialų balansas, motociklų naudojimas; parametrai – laikotarpis ir filialas |

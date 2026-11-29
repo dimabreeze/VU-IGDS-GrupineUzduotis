@@ -889,7 +889,8 @@ Kai kurių taisyklių duomenų bazės apribojimais (`PK`, `FK`, `UNIQUE`, `NOT N
 - rida grąžinant ne mažesnė nei išduodant – tikrinama fiksuojant ridą ir būklę;
 - „Galutinė kaina“ ir „Bauda“ apskaičiuojamos pagal nuomos tarifą ir baudų pakopas – funkcija `skaiciuotiKaina`;
 - nebenaudojamas (nurašytas) motociklas neturi būsimų užimtumo laikotarpių: nurašymas užrakina motociklo įrašą ir tik tada tikrina, ar jų nėra;
-- paskyros vaidmuo atitinka, kam ji priklauso (kliento paskyra – vaidmuo „klientas“, darbuotojo – „darbuotojas“ arba „administratorius“).
+- paskyros vaidmuo atitinka, kam ji priklauso (kliento paskyra – vaidmuo „klientas“, darbuotojo – „darbuotojas“ arba „administratorius“);
+- filialo darbuotojas (paskyros vaidmuo „darbuotojas“) visada priskirtas filialui, o tuščias „Filialo ID“ leidžiamas tik administratoriui.
 
 Motociklo užimtumo laikotarpis apibrėžtas 2.2.1 skyriuje: nuoma prasideda planuojama pradžia, o baigiasi grąžinimo laiku (jei motociklas grąžintas), vykstanti – ne anksčiau nei dabartiniu laiku, rezervuota – planuojama pabaiga.
 

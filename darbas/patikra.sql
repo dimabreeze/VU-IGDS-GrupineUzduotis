@@ -123,5 +123,9 @@ SELECT * FROM (
 	FROM "Išdavimas" i JOIN "Nuoma" n ON n."ID" = i."Nuomos ID"
 	JOIN uzimtumas u ON u.moto = n."Motociklo ID" AND NOT (u.rusis = 'nuoma' AND u.id = n."ID")
 	WHERE u.pradzia <= i."Laikas" AND i."Laikas" < u.pabaiga
+	UNION ALL
+	SELECT 16, 'Filialo darbuotojas priskirtas filialui (be filialo – tik administratorius)', COUNT(*)
+	FROM "Darbuotojas" d JOIN "Paskyra" p ON p."ID" = d."Paskyros ID"
+	WHERE p."Vaidmuo" = 'darbuotojas' AND d."Filialo ID" IS NULL
 ) patikros
 ORDER BY "Nr.";

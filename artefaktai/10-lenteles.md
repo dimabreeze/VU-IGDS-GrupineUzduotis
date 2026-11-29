@@ -12,7 +12,7 @@ Fizinė ER diagrama sudaryta iš loginės ER diagramos (`08-loginis-er.md`). Kie
 
 *Motociklų nuomos IS fizinė ER diagrama* (paveikslo numeris bus suteiktas surenkant ataskaitą)
 
-Savikontrolei parašytas SQL skriptas `darbas/schema.sql`, kuris sukuria šią schemą (ataskaitoje nepateikiamas). Jis patikrintas PostgreSQL 18 ir 19: sukuriamos 18 lentelių ir 29 išoriniai raktai, teisingi pavyzdiniai duomenys įrašomi, o 12 apribojimus pažeidžiančių įrašų atmetami. Diagramos ir skripto lentelės, atributai, tipai ir raktai sutampa. Schemai sukurti bandomieji (išgalvoti) duomenys `darbas/duomenys.sql` – 2025–2026 m. sezonų nuomos ir 2027 m. rezervacijos – ir užklausos `darbas/patikra.sql` (15 patikrų), kurios tikrina skyriuje „Taisyklės, kurias tikrina sistemos funkcijos“ išvardytas taisykles ir operacijų įrašomų duomenų (būsenos, motociklo filialo ir ridos) suderinamumą; su bandomaisiais duomenimis pažeidimų nerasta. Kaip paleisti duomenų bazę – `README.md`.
+Savikontrolei parašytas SQL skriptas `darbas/schema.sql`, kuris sukuria šią schemą (ataskaitoje nepateikiamas). Jis patikrintas PostgreSQL 18 ir 19: sukuriamos 18 lentelių ir 29 išoriniai raktai, teisingi pavyzdiniai duomenys įrašomi, o 12 apribojimus pažeidžiančių įrašų atmetami. Diagramos ir skripto lentelės, atributai, tipai ir raktai sutampa. Schemai sukurti bandomieji (išgalvoti) duomenys `darbas/duomenys.sql` – 2025–2026 m. sezonų nuomos ir 2027 m. rezervacijos – ir užklausos `darbas/patikra.sql` (16 patikrų), kurios tikrina skyriuje „Taisyklės, kurias tikrina sistemos funkcijos“ išvardytas taisykles ir operacijų įrašomų duomenų (būsenos, motociklo filialo ir ridos) suderinamumą; su bandomaisiais duomenimis pažeidimų nerasta. Kaip paleisti duomenų bazę – `README.md`.
 
 ## Bendri sprendimai
 
@@ -42,7 +42,8 @@ Kai kurių taisyklių duomenų bazės apribojimais (`PK`, `FK`, `UNIQUE`, `NOT N
 - rida grąžinant ne mažesnė nei išduodant – tikrinama fiksuojant ridą ir būklę;
 - „Galutinė kaina“ ir „Bauda“ apskaičiuojamos pagal nuomos tarifą ir baudų pakopas – funkcija `skaiciuotiKaina`;
 - nebenaudojamas (nurašytas) motociklas neturi būsimų užimtumo laikotarpių: nurašymas užrakina motociklo įrašą ir tik tada tikrina, ar jų nėra;
-- paskyros vaidmuo atitinka, kam ji priklauso (kliento paskyra – vaidmuo „klientas“, darbuotojo – „darbuotojas“ arba „administratorius“).
+- paskyros vaidmuo atitinka, kam ji priklauso (kliento paskyra – vaidmuo „klientas“, darbuotojo – „darbuotojas“ arba „administratorius“);
+- filialo darbuotojas (paskyros vaidmuo „darbuotojas“) visada priskirtas filialui, o tuščias „Filialo ID“ leidžiamas tik administratoriui.
 
 Motociklo užimtumo laikotarpis apibrėžtas `12-funkcijos.md`: nuoma prasideda planuojama pradžia, o baigiasi grąžinimo laiku (jei motociklas grąžintas), vykstanti – ne anksčiau nei dabartiniu laiku, rezervuota – planuojama pabaiga.
 
