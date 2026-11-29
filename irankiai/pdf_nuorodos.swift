@@ -9,7 +9,7 @@
 //   „Ganto diagrama, 5.4“                           -> Ganto diagramos paveikslo pavadinimas;
 //   „TA2“                                           -> „Testavimo atvejo Nr. 2“ (TA lentelės pirmas langelis);
 //   „PA1“, „P1“, „DS1“, „E1“                         -> eilutė „PA1 …“ (lentelės eilutė);
-//   „[12]“, „3“ (skyrius), „1 priedas“              -> eilutė „12. “ / „3. “ / „1 priedas. “;
+//   „[12]“, „3“ (skyrius), „1 priedas“              -> eilutė „[12] “ / „3. “ / „1 priedas. “;
 //   „5“ (@pav:, @lent: nuoroda)                     -> pavadinimas „5 pav. “ / „5 lentelė. “.
 // Antraštės, reikalavimai, TA ir ekranai dokumente yra vienoje vietoje – nuoroda nukreipiama ten, kur jie iš
 // tikrųjų yra (Word kartais nurodo puslapį, esantį 1–2 puslapiais toliau). Lentelių eilutės (PA, P, DS, E) ir
@@ -50,7 +50,7 @@ func rule(_ raw: String) -> (test: Test, global: Bool)? {
     let source = t.hasPrefix("[")
     t = norm(t.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. –")))
     func match(_ re: String) -> Bool { t.range(of: re, options: .regularExpression) != nil }
-    if source { return ({ $0.hasPrefix(t + ". ") || $0.contains(" \(t). ") || $0.hasSuffix(" \(t).") }, false) }   // „1. 2. 3. … 9. Bikerent…“
+    if source { return ({ $0.hasPrefix("[\(t)] ") }, false) }   // „[1] Bikerent…“ (kitos žymės – žr. idKey)
     if match(#"^\d+ pried"#) { return ({ $0.hasPrefix(t + ". ") || $0 == t }, true) }
     if match(#"^\d+(\.\d+)+$"#) || match(#"^EKRANAS\d+$"#) { return ({ $0.hasPrefix(t + ". ") }, true) }
     if match(#"^\d+$"#) {   // „3 skyrius“ arba paveikslo ar lentelės numeris („5 pav.“, „5 lentelė.“)
@@ -67,10 +67,13 @@ func rule(_ raw: String) -> (test: Test, global: Bool)? {
     return nil
 }
 
-// lentelės eilutės ID (PA1, P1, DS1, E1) iš nuorodos teksto
+// lentelės eilutės ID (PA1, P1, DS1, E1) arba šaltinio žymė ([1]) iš nuorodos teksto – reguliarusis reiškinys
 func idKey(_ raw: String) -> String? {
     let t = norm(raw.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. –\n")))
-    return t.range(of: #"^(PA|DS|P|E)\d+$"#, options: .regularExpression) != nil ? t : nil
+    if raw.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("["), t.range(of: #"^\d+$"#, options: .regularExpression) != nil {
+        return #"(?:^|(?<=\] ))\["# + t + #"\](?=\s)"#   // eilutės pradžioje arba po kitos žymės
+    }
+    return t.range(of: #"^(PA|DS|P|E)\d+$"#, options: .regularExpression) != nil ? #"(?<=^|\s)"# + t + #"(?=\s|$)"# : nil
 }
 
 // puslapių eilutės (normalizuotos) su jų vieta tekste – skaitoma vieną kartą
@@ -135,13 +138,15 @@ for i in 0..<doc.pageCount {
             for j in [k, k - 1, k + 1, k - 2, k + 2] where j >= 0 && j < doc.pageCount && !tocPages.contains(j) {
                 if let y = hits(j, test, wordY: j == k ? wy : nil).first { found = [(j, y)]; break }
             }
-            // PDFKit kartais sujungia visą lentelės stulpelį į vieną eilutę („Nr. PA1 PA2 … PA22“) –
-            // tada tinka Word nurodytas puslapis, jei jame yra šis ID kaip atskiras žodis
-            if found.isEmpty, let key = idKey(raw) {
-                let ns = (doc.page(at: k)?.string ?? "") as NSString
-                let r = ns.range(of: #"(?<=^|\s)\#(key)(?=\s|$)"#, options: .regularExpression)
-                if r.location != NSNotFound, let b = lineBounds(k, r) {
-                    found = [(k, min(b.maxY + 12, doc.page(at: k)!.bounds(for: .mediaBox).maxY))]
+            // PDFKit kartais sujungia visą lentelės stulpelį ar šaltinių žymes į vieną eilutę („Nr. PA1 PA2 … PA22“,
+            // „[1] [2] … [11] Bikerent…“) – tada ieškoma paties ID kaip atskiro žodžio artimiausiame puslapyje
+            if found.isEmpty, let key = idKey(raw), let re = try? NSRegularExpression(pattern: key, options: [.anchorsMatchLines]) {
+                for j in [k, k - 1, k + 1, k - 2, k + 2] where j >= 0 && j < doc.pageCount && !tocPages.contains(j) {
+                    let s = doc.page(at: j)?.string ?? ""
+                    if let m = re.firstMatch(in: s, range: NSRange(location: 0, length: (s as NSString).length)),
+                       let b = lineBounds(j, m.range) {
+                        found = [(j, min(b.maxY + 12, doc.page(at: j)!.bounds(for: .mediaBox).maxY))]; break
+                    }
                 }
             }
         }

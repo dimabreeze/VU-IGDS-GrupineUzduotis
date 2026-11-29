@@ -321,7 +321,7 @@ def new_num(doc, abstract):
     return n
 
 
-ABS_BULLET, ABS_DECIMAL = 90, 91
+ABS_BULLET, ABS_DECIMAL, ABS_SOURCES = 90, 91, 92
 
 
 def list_par(doc, text, num_id, ilvl, in_table=False, sz=None):
@@ -970,7 +970,7 @@ def convert(doc, md, sect_tpl):
             for lvl, numbered, restart, text in items:
                 key = (lvl, numbered)
                 if key not in nums or restart:
-                    nums[key] = new_num(doc, ABS_DECIMAL if numbered else ABS_BULLET)
+                    nums[key] = new_num(doc, (ABS_SOURCES if doc.in_sources else ABS_DECIMAL) if numbered else ABS_BULLET)
                 for kk in list(nums):
                     if kk[0] > lvl:
                         del nums[kk]
@@ -1115,6 +1115,11 @@ ABSTRACTS = (
               '<w:lvlJc w:val="left"/><w:pPr><w:ind w:left="%d" w:hanging="357"/></w:pPr></w:lvl>'
               % (lv, fmt, txt, left) for lv, fmt, txt, left in [(0, 'decimal', '%1.', 1077),
                                                                  (1, 'lowerLetter', '%2)', 1434)])
+    + '</w:abstractNum>'
+    # šaltinių sąrašas: [1], [2], … – kaip nuorodos tekste; žymė ten pat kaip „1.“, platesnė įtrauka – „[10]“
+    + '<w:abstractNum w:abstractNumId="%d"><w:multiLevelType w:val="singleLevel"/>' % ABS_SOURCES
+    + '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="[%1]"/>'
+      '<w:lvlJc w:val="left"/><w:pPr><w:ind w:left="1287" w:hanging="567"/></w:pPr></w:lvl>'
     + '</w:abstractNum>')
 
 
