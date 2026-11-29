@@ -185,8 +185,8 @@ Užstatas į galutinę kainą neįeina: jis sumokamas ir grąžinamas filiale at
 
 ## Savikontrolė (ataskaitoje nepateikiama)
 
-Funkcijos įgyvendintos PL/pgSQL kalba faile `darbas/funkcijos.sql` ir išbandytos su bandomąja duomenų baze:
+Funkcijos įgyvendintos PL/pgSQL kalba faile `db/funkcijos.sql` ir išbandytos su bandomąja duomenų baze:
 
-- `darbas/funkciju_testai.sql` – 24 atvejai su tikėtinu ir gautu rezultatu; visi sutampa. Tarp jų: visi 2.2.1 skyriaus pavyzdžiai, keičiama rezervacija, techninė priežiūra, sutampanti su rezervacija, ir priežiūra tarp rezervacijų, perkėlimas, nebenaudojamas motociklas, kategorijos galiojimo riba, tarifas be pakopų, tarifo pasikeitimas sezono viduryje. `skaiciuotiKaina` rezultatas sutampa su visų 582 grąžinimų įrašyta kaina ir bauda.
-- `darbas/lygiagreti_rezervacija.sh` – du klientai per dvi sesijas vienu metu rezervuoja tą patį motociklą. Su užraktu antrasis gauna „Motociklas užimtas“; be užrakto (tik palyginimui) įrašomos abi rezervacijos.
-- `darbas/patikra.sql` naudoja tą patį užimtumo laikotarpio apibrėžimą; pridėta patikra Nr. 15 (išduota tik grąžinus ankstesnę nuomą). Bandomuosiuose duomenyse yra aukščiau aprašytas pavėluoto grąžinimo ir laukusio kliento atvejis.
+- `db/funkciju_testai.sql` – 24 atvejai su tikėtinu ir gautu rezultatu; visi sutampa. Tarp jų: visi 2.2.1 skyriaus pavyzdžiai, keičiama rezervacija, techninė priežiūra, sutampanti su rezervacija, ir priežiūra tarp rezervacijų, perkėlimas, nebenaudojamas motociklas, kategorijos galiojimo riba, tarifas be pakopų, tarifo pasikeitimas sezono viduryje. `skaiciuotiKaina` rezultatas sutampa su visų 582 grąžinimų įrašyta kaina ir bauda.
+- `db/lygiagreti_rezervacija.sh` – du klientai per dvi sesijas vienu metu rezervuoja tą patį motociklą. Su užraktu antrasis gauna „Motociklas užimtas“; be užrakto (tik palyginimui) įrašomos abi rezervacijos.
+- `db/patikra.sql` naudoja tą patį užimtumo laikotarpio apibrėžimą; pridėta patikra Nr. 15 (išduota tik grąžinus ankstesnę nuomą). Bandomuosiuose duomenyse yra aukščiau aprašytas pavėluoto grąžinimo ir laukusio kliento atvejis.

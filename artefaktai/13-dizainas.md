@@ -8,15 +8,15 @@ Maketai sukurti kaip prototipai, skirti vartotojo sąsajai kurti ir trūkstamiem
 
 ## 2.3.1. Panašių sistemų apžvalga ir pasirinkti dizaino sprendimai
 
-Apžvelgtos trijų Lietuvos motociklų nuomos įmonių svetainės, aprašytos 1.1.4 skyriuje (`03-analogai.md`). Ekrano nuotraukos padarytos 2026-11-18 ir 2026-11-19, 1512 px pločio naršyklės lange (`darbas/ekrano-nuotraukos/`). Ketvirtojo analogo, SaaS sistemos RentSyst, rezervavimo ir administravimo sąsajos viešai nerodomos (svetainėje – tik pristatymas ir kainos), todėl apie jos dizainą duomenų nėra.
+Apžvelgtos trijų Lietuvos motociklų nuomos įmonių svetainės, aprašytos 1.1.4 skyriuje (`03-analogai.md`). Ekrano nuotraukos padarytos 2026-11-18 ir 2026-11-19, 1512 px pločio naršyklės lange (`artefaktai/13-dizainas/ekrano-nuotraukos/`). Ketvirtojo analogo, SaaS sistemos RentSyst, rezervavimo ir administravimo sąsajos viešai nerodomos (svetainėje – tik pristatymas ir kainos), todėl apie jos dizainą duomenų nėra.
 
 ### Bikerent (bikerent.lt)
 
-![Bikerent: paieškos forma](../darbas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png)
+![Bikerent: paieškos forma](13-dizainas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png)
 
 *Bikerent: paieškos forma pagrindiniame puslapyje (2026-11-18)*
 
-![Bikerent: motociklų sąrašas](../darbas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png)
+![Bikerent: motociklų sąrašas](13-dizainas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png)
 
 *Bikerent: motociklų sąrašas (2026-11-19)*
 
@@ -25,19 +25,19 @@ Apžvelgtos trijų Lietuvos motociklų nuomos įmonių svetainės, aprašytos 1.
 
 ### KuBa Motors (kubamotors.lt)
 
-![KuBa Motors: motociklų sąrašas](../darbas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png)
+![KuBa Motors: motociklų sąrašas](13-dizainas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png)
 
 *KuBa Motors: motociklų sąrašas kortelėmis (2026-11-19)*
 
-![KuBa Motors: filtrai](../darbas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png)
+![KuBa Motors: filtrai](13-dizainas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png)
 
 *KuBa Motors: filtrų langas (2026-11-19)*
 
-![KuBa Motors: užimtumo žyma](../darbas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png)
+![KuBa Motors: užimtumo žyma](13-dizainas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png)
 
 *KuBa Motors: kortelės su užimtumo žyma „Laisvas šiandien“ (2026-11-19)*
 
-![KuBa Motors: rezervacijos forma](../darbas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png)
+![KuBa Motors: rezervacijos forma](13-dizainas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png)
 
 *KuBa Motors: rezervacijos langas, 1 žingsnis iš 3 (2026-11-19)*
 
@@ -46,15 +46,15 @@ Apžvelgtos trijų Lietuvos motociklų nuomos įmonių svetainės, aprašytos 1.
 
 ### RideRent (riderent.lt)
 
-![RideRent: motociklų sąrašas](../darbas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png)
+![RideRent: motociklų sąrašas](13-dizainas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png)
 
 *RideRent: motociklų sąrašas (2026-11-18)*
 
-![RideRent: motociklo puslapis](../darbas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png)
+![RideRent: motociklo puslapis](13-dizainas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png)
 
 *RideRent: motociklo puslapis (2026-11-19)*
 
-![RideRent: rezervacijos forma](../darbas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png)
+![RideRent: rezervacijos forma](13-dizainas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png)
 
 *RideRent: rezervacijos forma motociklo puslapyje (2026-11-18)*
 
@@ -129,7 +129,7 @@ Viena šriftų šeima **Inter** (Google Fonts, nemokama, palaiko lietuviškas ra
 | EKRANAS04 | Išdavimų ir grąžinimų tvarkaraštis | Filialo darbuotojas | PA7–PA10, PA12–PA14 | FR 1.2.3 | 1280 px |
 | EKRANAS05 | Parko užimtumas | Administratorius | PA20 | FR 1.2.5 | 1280 px |
 
-Rezervacijos kelias: klientas pasirenka motociklą paieškos rezultatuose (EKRANAS01), įveda pažymėjimo duomenis ir mato kainą (EKRANAS02), gauna patvirtinimą (EKRANAS03) – 3 ekranai (NFR 1.3.2.3). Visi maketuose rodomi duomenys paimti iš bandomosios duomenų bazės (`darbas/duomenys.sql`); nuotraukos vietoje rodomas schematinis motociklas.
+Rezervacijos kelias: klientas pasirenka motociklą paieškos rezultatuose (EKRANAS01), įveda pažymėjimo duomenis ir mato kainą (EKRANAS02), gauna patvirtinimą (EKRANAS03) – 3 ekranai (NFR 1.3.2.3). Visi maketuose rodomi duomenys paimti iš bandomosios duomenų bazės (`db/duomenys.sql`); nuotraukos vietoje rodomas schematinis motociklas.
 
 #### EKRANAS01. Motociklų paieška
 

@@ -78,7 +78,7 @@ Ne iš eilės vienas po kito einantys ryšiai:
 | 4.4 Naktiniai testai | Pasiekiamumas: kas minutę vykdomi paieškos ir rezervacijos scenarijai, ≥ 99 % sėkmingų per naktį | NFR 1.3.3.2 |
 | | Atsako laikas esant 300 vienu metu dirbančių vartotojų apkrovai | NFR 1.3.3.1 |
 | | Funkcinė regresija: automatizuoti testavimo atvejai TA1–TA4, įskaitant vienalaikes rezervacijas | FR 1.2.1–FR 1.2.4, NFR 1.3.3.3 |
-| | Duomenų taisyklės, kurių neužtikrina duomenų bazės apribojimai (kaip `darbas/patikra.sql`) | FR 1.2.2–FR 1.2.5 |
+| | Duomenų taisyklės, kurių neužtikrina duomenų bazės apribojimai (kaip `db/patikra.sql`) | FR 1.2.2–FR 1.2.5 |
 | | Prieiga pagal vaidmenis: klientas neatidaro kito kliento rezervacijos tiesiogine nuoroda | NFR 1.3.5.1 |
 | | Nukreipimas iš HTTP į HTTPS | NFR 1.3.5.2 |
 | | Sąsajos ekrano nuotraukos 360 ir 1280 px pločio, palyginamos su ankstesnės nakties; LT ir EN vertimų pilnumas | NFR 1.3.1.1, NFR 1.3.2.1 |

@@ -84,7 +84,7 @@ Sąmoningi ryšių trūkumai, kurie jau paaiškinti artefaktuose: Darbuotojas į
 
 - Visų `.drawio` diagramų (07, 08, 09, 10, 11) užrašai sutampa su aprašymais: 22 panaudos atvejų, 7 procesų, 8 saugyklų, 3 išorinių esybių, 16 esybių, 18 lentelių ir 3 funkcijų programoje pavadinimai vienodi.
 - Skaičiai visuose artefaktuose vienodi: 22 panaudos atvejai (16 operacijų ir 6 iškviečiamos funkcijos), 7 procesai, 8 saugyklos, 50 srautų, 16 esybių, 18 lentelių, 29 ryšiai, 14 nefunkcinių reikalavimų, 4 testavimo atvejai, 16 duomenų taisyklių patikrų.
-- Senieji pavadinimai (`tikrintiPrieinamuma`, „Lygis“, „Prisijungimo bandymas“, „Pradžios data“, „vienos krypties nuoma“) likę tik pakeitimų istorijoje (būsenos eilutėse ir `sprendimai.md`).
+- Senieji pavadinimai (`tikrintiPrieinamuma`, „Lygis“, „Prisijungimo bandymas“, „Pradžios data“, „vienos krypties nuoma“) likę tik pakeitimų istorijoje (būsenos eilutėse ir `projektas/sprendimai.md`).
 
 ## Rasti neatitikimai ir pataisymai
 

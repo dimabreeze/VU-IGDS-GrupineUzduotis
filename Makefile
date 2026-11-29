@@ -4,8 +4,8 @@
 
 SHELL := /bin/bash
 
-# --- Docker duomenų bazė (darbas/docker-compose.yml)
-DC      := docker compose -f darbas/docker-compose.yml
+# --- Docker duomenų bazė (db/docker-compose.yml)
+DC      := docker compose -f db/docker-compose.yml
 DB_EXEC := $(DC) exec -T db psql -X -q -v ON_ERROR_STOP=1 -U motonuoma -d motonuoma
 DB_ENV  := PGHOST=localhost PGPORT=5433 PGUSER=motonuoma PGPASSWORD=motonuoma PGDATABASE=motonuoma
 
@@ -43,7 +43,7 @@ db-up: ## Paleisti Docker duomenų bazę (localhost:5433) ir palaukti, kol bus �
 	    echo "Sukurkite ją iš naujo: make db-reset"; exit 1; \
 	  fi; \
 	  echo -n "."; sleep 2; \
-	done; echo; echo "Duomenų bazė nepasiruošė per 2 min. (žr. docker compose -f darbas/docker-compose.yml logs)"; exit 1
+	done; echo; echo "Duomenų bazė nepasiruošė per 2 min. (žr. docker compose -f db/docker-compose.yml logs)"; exit 1
 
 db-down: ## Sustabdyti Docker duomenų bazę (duomenys išsaugomi)
 	@$(DC) down
@@ -55,22 +55,22 @@ db-reset: ## Sukurti Docker duomenų bazę iš naujo (pakeitus schema.sql, duome
 db-psql: ## Interaktyvus psql Docker duomenų bazėje (\q – išeiti)
 	@$(DC) exec db psql -U motonuoma -d motonuoma
 
-db-patikra: ## Taisyklių patikra (darbas/patikra.sql) Docker duomenų bazėje
+db-patikra: ## Taisyklių patikra (db/patikra.sql) Docker duomenų bazėje
 	@$(DC) exec -T db psql -X -q -U motonuoma -d motonuoma -f /patikra.sql
 	@$(DC) exec -T db psql -X -q -At -U motonuoma -d motonuoma -f /patikra.sql | $(TIKRINTI_PATIKRA) | tail -1
 
-db-testai: ## Funkcijų pavyzdžiai (darbas/funkciju_testai.sql) Docker duomenų bazėje
+db-testai: ## Funkcijų pavyzdžiai (db/funkciju_testai.sql) Docker duomenų bazėje
 	@$(DC) exec -T db psql -X -q -U motonuoma -d motonuoma -f /funkciju_testai.sql
 	@$(DC) exec -T db psql -X -q -At -U motonuoma -d motonuoma -f /funkciju_testai.sql | $(TIKRINTI_TESTUS) | tail -1
 
 db-lygiagreti: ## Dvi vienu metu pateiktos rezervacijos (NFR 1.3.3.3) Docker duomenų bazėje
-	@$(DB_ENV) sh darbas/lygiagreti_rezervacija.sh
+	@$(DB_ENV) sh db/lygiagreti_rezervacija.sh
 
-db-ataskaitu-testai: ## Statistinių ataskaitų patikra (darbas/ataskaitu_testai.sql) Docker duomenų bazėje
+db-ataskaitu-testai: ## Statistinių ataskaitų patikra (db/ataskaitu_testai.sql) Docker duomenų bazėje
 	@$(DC) exec -T db psql -X -q -U motonuoma -d motonuoma -f /ataskaitu_testai.sql
 	@$(DC) exec -T db psql -X -q -At -U motonuoma -d motonuoma -f /ataskaitu_testai.sql | grep '|' | $(TIKRINTI_TESTUS) | tail -1
 
-db-ataskaitos: ## Statistinių ataskaitų pavyzdžiai (darbas/ataskaitu_pavyzdziai.sql) Docker duomenų bazėje
+db-ataskaitos: ## Statistinių ataskaitų pavyzdžiai (db/ataskaitu_pavyzdziai.sql) Docker duomenų bazėje
 	@$(DC) exec -T db psql -X -q -v ON_ERROR_STOP=1 -U motonuoma -d motonuoma -f /ataskaitu_pavyzdziai.sql
 
 db-tikrinti: db-up db-patikra db-testai db-ataskaitu-testai db-lygiagreti ## Paleisti Docker duomenų bazę ir atlikti visas patikras
@@ -85,35 +85,35 @@ LOCAL_START = command -v initdb >/dev/null || { echo "Nerastas PostgreSQL 19 ($(
 	  -o "-p $(LOCAL_PORT) -k '' -c listen_addresses=127.0.0.1" start >/dev/null || exit 1; \
 	trap '$(LOCAL_ENV) pg_ctl -D "$(LOCAL_DIR)" stop >/dev/null; rm -rf "$(LOCAL_DIR)" "$(LOCAL_DIR).log"' EXIT; \
 	$(LOCAL_ENV) createdb motonuoma && \
-	$(LOCAL_ENV) psql -X -q -v ON_ERROR_STOP=1 -f darbas/schema.sql -f darbas/duomenys.sql -f darbas/funkcijos.sql \
-	  -f darbas/ataskaitos.sql
+	$(LOCAL_ENV) psql -X -q -v ON_ERROR_STOP=1 -f db/schema.sql -f db/duomenys.sql -f db/funkcijos.sql \
+	  -f db/ataskaitos.sql
 
 local-tikrinti: ## Visos patikros laikinoje PostgreSQL 19 duomenų bazėje be Docker (sukuriama ir ištrinama)
 	@$(LOCAL_START) && \
 	echo "== Taisyklių patikra" && \
-	$(LOCAL_ENV) psql -X -q -At -f darbas/patikra.sql | $(TIKRINTI_PATIKRA) && \
+	$(LOCAL_ENV) psql -X -q -At -f db/patikra.sql | $(TIKRINTI_PATIKRA) && \
 	echo "== Funkcijų pavyzdžiai" && \
-	$(LOCAL_ENV) psql -X -q -At -f darbas/funkciju_testai.sql | $(TIKRINTI_TESTUS) && \
+	$(LOCAL_ENV) psql -X -q -At -f db/funkciju_testai.sql | $(TIKRINTI_TESTUS) && \
 	echo "== Statistinės ataskaitos" && \
-	$(LOCAL_ENV) psql -X -q -At -f darbas/ataskaitu_testai.sql | grep '|' | $(TIKRINTI_TESTUS) && \
+	$(LOCAL_ENV) psql -X -q -At -f db/ataskaitu_testai.sql | grep '|' | $(TIKRINTI_TESTUS) && \
 	echo "== Lygiagrečios rezervacijos" && \
-	$(LOCAL_ENV) sh darbas/lygiagreti_rezervacija.sh
+	$(LOCAL_ENV) sh db/lygiagreti_rezervacija.sh
 
 local-ataskaitos: ## Statistinių ataskaitų pavyzdžiai laikinoje duomenų bazėje be Docker
 	@$(LOCAL_START) && \
-	$(LOCAL_ENV) psql -X -q -v ON_ERROR_STOP=1 -f darbas/ataskaitu_pavyzdziai.sql
+	$(LOCAL_ENV) psql -X -q -v ON_ERROR_STOP=1 -f db/ataskaitu_pavyzdziai.sql
 
-ataskaitu-pavyzdziai: ## Statistinių ataskaitų pavyzdžiai PDF ir PNG failais (darbas/ataskaitu-pavyzdziai/, ataskaitos 2 priedas)
+ataskaitu-pavyzdziai: ## Statistinių ataskaitų pavyzdžiai PDF ir PNG failais (artefaktai/12-ataskaitu-pavyzdziai/, ataskaitos 2 priedas)
 	@$(LOCAL_START) && \
-	$(LOCAL_ENV) python3 darbas/ataskaitu_pdf.py
+	$(LOCAL_ENV) python3 irankiai/ataskaitu_pdf.py
 
 # ---------------------------------------------------------------- failai
 
-duomenys: ## Iš naujo sugeneruoti darbas/duomenys.sql (generuoti_duomenis.py)
-	@python3 darbas/generuoti_duomenis.py
+duomenys: ## Iš naujo sugeneruoti db/duomenys.sql (generuoti_duomenis.py)
+	@python3 db/generuoti_duomenis.py
 
 iliustracijos: ## Iš naujo sugeneruoti funkcijų taisyklių iliustracijas (.drawio) iš iliustracijos.py
-	@python3 ataskaita/irankiai/iliustracijos.py
+	@python3 irankiai/iliustracijos.py
 
 diagramos: ## Eksportuoti visas diagramas į PNG (draw.io)
 	@command -v drawio >/dev/null || { echo "Nerastas drawio (brew install --cask drawio)"; exit 1; }
@@ -130,10 +130,10 @@ diagramos: ## Eksportuoti visas diagramas į PNG (draw.io)
 
 dizainas: ## Eksportuoti dizaino maketus į PNG (Google Chrome, Node.js ≥ 22, internetas šriftui)
 	@command -v node >/dev/null || { echo "Nerastas Node.js"; exit 1; }
-	node artefaktai/13-dizainas/eksportuoti.mjs
+	node irankiai/eksportuoti_dizaina.mjs
 
 ataskaita: ## Surinkti ataskaitą: .docx, Word programoje atnaujinti turinį ir išsaugoti PDF (atidaryta ataskaita uždaroma neišsaugojus)
-	python3 ataskaita/irankiai/surinkti.py
-	sh ataskaita/irankiai/word.sh
+	python3 irankiai/surinkti.py
+	sh irankiai/word.sh
 
 visi: duomenys local-tikrinti ## Sugeneruoti duomenis ir patikrinti be Docker

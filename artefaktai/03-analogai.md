@@ -2,7 +2,7 @@
 
 Medžiaga ataskaitos skyriui 1.1.4 „Egzistuojantys sprendimai“ ir skyriui 2.3.1 (dizaino apžvalga).
 
-Nagrinėjami keturi analogai: trys Lietuvos motociklų nuomos įmonių svetainės ir viena pasaulinė SaaS nuomos sistema. Visi duomenys patikrinti 2026-11-18 tiesiogiai svetainėse; ekrano nuotraukos yra `darbas/ekrano-nuotraukos/`. Pradinė rinkos apžvalga: `darbas/moto rentals LT.md`.
+Nagrinėjami keturi analogai: trys Lietuvos motociklų nuomos įmonių svetainės ir viena pasaulinė SaaS nuomos sistema. Visi duomenys patikrinti 2026-11-18 tiesiogiai svetainėse; ekrano nuotraukos yra `artefaktai/13-dizainas/ekrano-nuotraukos/`. Pradinė rinkos apžvalga: `artefaktai/03-analogai-uzrasai.md`.
 
 ## 1. Bikerent (bikerent.lt)
 

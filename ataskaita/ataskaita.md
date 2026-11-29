@@ -1,4 +1,4 @@
-<!-- Ataskaitos tekstas. Šaltinis – artefaktai/*.md; surenkama: python3 ataskaita/irankiai/surinkti.py -->
+<!-- Ataskaitos tekstas. Šaltinis – artefaktai/*.md; surenkama: python3 irankiai/surinkti.py -->
 
 # 1. Sistemos analizė
 
@@ -1223,33 +1223,33 @@ Apžvelgtos trijų Lietuvos motociklų nuomos įmonių svetainės, aprašytos 1.
 
 #### Bikerent (bikerent.lt)
 
-![Bikerent: paieškos forma pagrindiniame puslapyje (2026-11-18)](../darbas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png){failai=../darbas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png}
+![Bikerent: paieškos forma pagrindiniame puslapyje (2026-11-18)](../artefaktai/13-dizainas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/bikerent-paieskos-forma_2026-11-18.png}
 
-![Bikerent: motociklų sąrašas (2026-11-19)](../darbas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png}
+![Bikerent: motociklų sąrašas (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/bikerent-motociklu-sarasas_2026-11-19.png}
 
 - **Pasiteisina.** Paieška – pirmas elementas puslapyje: vienoje eilutėje paėmimo vieta, data ir laikas, grąžinimo vieta, data ir laikas ir vienas mygtukas „Ieškoti motociklų“. Šviesus fonas, tamsus tekstas, viena akcento spalva (oranžinė).
 - **Reikėtų keisti.** Sąraše kiekvienas motociklas užima visą ekrano plotį (nuotrauka kairėje, savybės dešinėje), todėl ekrane matomas tik vienas motociklas ir jų neįmanoma palyginti viename vaizde. Savybių mažai (klasė, pavarų dėžė, kilometrų limitas, kaina), nėra vairuotojo pažymėjimo kategorijos.
 
 #### KuBa Motors (kubamotors.lt)
 
-![KuBa Motors: motociklų sąrašas kortelėmis (2026-11-19)](../darbas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png}
+![KuBa Motors: motociklų sąrašas kortelėmis (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-motociklu-sarasas_2026-11-19.png}
 
-![KuBa Motors: filtrų langas (2026-11-19)](../darbas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png}
+![KuBa Motors: filtrų langas (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-filtrai_2026-11-19.png}
 
-![KuBa Motors: kortelės su užimtumo žyma „Laisvas šiandien“ (2026-11-19)](../darbas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png}
+![KuBa Motors: kortelės su užimtumo žyma „Laisvas šiandien“ (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-uzimtumas_2026-11-19.png}
 
-![KuBa Motors: rezervacijos langas, 1 žingsnis iš 3 (2026-11-19)](../darbas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png}
+![KuBa Motors: rezervacijos langas, 1 žingsnis iš 3 (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/kubamotors-rezervacijos-forma_2026-11-19.png}
 
 - **Pasiteisina.** Motociklai rodomi kortelėmis po tris eilutėje: nuotrauka, tipo ir variklio tūrio žyma, gamintojas ir metai, pavadinimas, galia ir svoris, kaina. Filtras pagal vairuotojo pažymėjimo kategoriją (A, A1, A2). Rezervacijos lange rodomas žingsnių skaičius („1 / 3“) ir juosta, rodanti, kiek liko.
 - **Reikėtų keisti.** Filtrai paslėpti atskirame lange, todėl nematyti, kurie taikomi. Užimtumas rodomas tik šiai dienai („Laisvas šiandien“), o ne pasirinktam laikotarpiui. Tamsiose kortelėse smulkus pilkas tekstas (galia, svoris, ypatybės) sunkiai įskaitomas. Kalendoriuje renkamos tik dienos, be laiko.
 
 #### RideRent (riderent.lt)
 
-![RideRent: motociklų sąrašas (2026-11-18)](../darbas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png){failai=../darbas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png}
+![RideRent: motociklų sąrašas (2026-11-18)](../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-motociklu-sarasas_2026-11-18.png}
 
-![RideRent: motociklo puslapis (2026-11-19)](../darbas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png){failai=../darbas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png}
+![RideRent: motociklo puslapis (2026-11-19)](../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-motociklo-puslapis_2026-11-19.png}
 
-![RideRent: rezervacijos forma motociklo puslapyje (2026-11-18)](../darbas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png){failai=../darbas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png}
+![RideRent: rezervacijos forma motociklo puslapyje (2026-11-18)](../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png){failai=../artefaktai/13-dizainas/ekrano-nuotraukos/riderent-rezervacijos-forma_2026-11-18.png}
 
 - **Pasiteisina.** Išsamios charakteristikos; užimtumo žyma ryškiu fonu; svarbios sąlygos (minimalus nuomos laikotarpis, avansas, 100 € užstatas) parašytos prie pat formos, kitokia spalva.
 - **Reikėtų keisti.** Nėra paieškos ir filtrų – visi modeliai viename ilgame puslapyje, kiekvienas per visą plotį. Kaina „Nuo 35,00 € – 50,00 €/Diena“ neaiški, kol nepasirinktos datos. Juodas fonas su pilku tekstu, slapukų juosta uždengia sąrašo apačią.
@@ -1655,16 +1655,16 @@ Lentelė: Nefunkcinių reikalavimų atsekamumo matrica {#lent:matrica-b}
 
 Statistinių ataskaitų (PA21, 1.4 skyrius) pavyzdžiai sugeneruoti iš bandomosios duomenų bazės (būsena 2026-11-19 12:00) ataskaitų funkcijomis, kurios skaičiuoja tik iš jau saugomų duomenų. Kiekviena ataskaita – atskiras PDF failas su viena lentele. Laikotarpis – 2026 m. nuomos sezonas (2026-04-01 – 2026-10-31), rezervacijų kanalų ataskaitos – 2026-01-01 – 2026-11-19. Pajamos – grąžintų nuomų galutinių kainų suma; baudos į ją jau įskaičiuotos, todėl rodomos kaip jos dalis.
 
-![Statistinė ataskaita: pajamos pagal filialą ir mėnesį {#pav:at-pajamos-filialai}](../darbas/ataskaitu-pavyzdziai/pajamos-filialai.png){plotis=17.2 failai=../darbas/ataskaitu-pavyzdziai/pajamos-filialai.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: pajamos pagal filialą ir mėnesį {#pav:at-pajamos-filialai}](../artefaktai/12-ataskaitu-pavyzdziai/pajamos-filialai.png){plotis=17.2 failai=../artefaktai/12-ataskaitu-pavyzdziai/pajamos-filialai.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: pajamos pagal motociklo modelį {#pav:at-pajamos-modeliai}](../darbas/ataskaitu-pavyzdziai/pajamos-modeliai.png){plotis=17.2 failai=../darbas/ataskaitu-pavyzdziai/pajamos-modeliai.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: pajamos pagal motociklo modelį {#pav:at-pajamos-modeliai}](../artefaktai/12-ataskaitu-pavyzdziai/pajamos-modeliai.png){plotis=17.2 failai=../artefaktai/12-ataskaitu-pavyzdziai/pajamos-modeliai.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: rezervacijų kanalai {#pav:at-kanalai}](../darbas/ataskaitu-pavyzdziai/rezervaciju-kanalai.png){plotis=17.4 failai=../darbas/ataskaitu-pavyzdziai/rezervaciju-kanalai.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: rezervacijų kanalai {#pav:at-kanalai}](../artefaktai/12-ataskaitu-pavyzdziai/rezervaciju-kanalai.png){plotis=17.4 failai=../artefaktai/12-ataskaitu-pavyzdziai/rezervaciju-kanalai.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: pavėluoti grąžinimai {#pav:at-velavimai}](../darbas/ataskaitu-pavyzdziai/pavelavimai.png){plotis=18.0 failai=../darbas/ataskaitu-pavyzdziai/pavelavimai.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: pavėluoti grąžinimai {#pav:at-velavimai}](../artefaktai/12-ataskaitu-pavyzdziai/pavelavimai.png){plotis=18.0 failai=../artefaktai/12-ataskaitu-pavyzdziai/pavelavimai.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: grąžinimai į kitą filialą {#pav:at-kitur}](../darbas/ataskaitu-pavyzdziai/grazinimai-kitur.png){plotis=15.4 failai=../darbas/ataskaitu-pavyzdziai/grazinimai-kitur.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: grąžinimai į kitą filialą {#pav:at-kitur}](../artefaktai/12-ataskaitu-pavyzdziai/grazinimai-kitur.png){plotis=15.4 failai=../artefaktai/12-ataskaitu-pavyzdziai/grazinimai-kitur.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: filialų balansas dėl grąžinimų į kitą filialą {#pav:at-balansas}](../darbas/ataskaitu-pavyzdziai/filialu-balansas.png){plotis=15.4 failai=../darbas/ataskaitu-pavyzdziai/filialu-balansas.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: filialų balansas dėl grąžinimų į kitą filialą {#pav:at-balansas}](../artefaktai/12-ataskaitu-pavyzdziai/filialu-balansas.png){plotis=15.4 failai=../artefaktai/12-ataskaitu-pavyzdziai/filialu-balansas.pdf,../db/ataskaitos.sql}
 
-![Statistinė ataskaita: motociklų naudojimas {#pav:at-naudojimas}](../darbas/ataskaitu-pavyzdziai/motociklu-naudojimas.png){plotis=18.1 failai=../darbas/ataskaitu-pavyzdziai/motociklu-naudojimas.pdf,../darbas/ataskaitos.sql}
+![Statistinė ataskaita: motociklų naudojimas {#pav:at-naudojimas}](../artefaktai/12-ataskaitu-pavyzdziai/motociklu-naudojimas.png){plotis=18.1 failai=../artefaktai/12-ataskaitu-pavyzdziai/motociklu-naudojimas.pdf,../db/ataskaitos.sql}
