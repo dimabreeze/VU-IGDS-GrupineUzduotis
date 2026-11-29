@@ -351,10 +351,7 @@ Diagramoje pavaizduoti visi trys vartotojai iš 1.1.3 skyriaus (klientas, filial
 #### Panaudos atvejų sąrašas
 
 Panaudos atvejų numeriai PA1–PA22 diagramoje nerodomi; jais remiamasi duomenų srautų diagramos ir struktūrinės schemos aprašymuose, testavimo atvejuose ir atsekamumo matricoje (1 priedas).  
-Aktoriai: 
-* K – klientas, 
-* D – filialo darbuotojas, 
-* A – administratorius.
+Aktoriai: K – klientas, D – filialo darbuotojas, A – administratorius.
 
 Lentelė: Panaudos atvejų sąrašas {#lent:pa}
 | Nr. | Panaudos atvejis | Aktoriai | Reikalavimas |
