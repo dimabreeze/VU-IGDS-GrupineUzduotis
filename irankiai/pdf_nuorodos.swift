@@ -14,6 +14,10 @@
 // Antraštės, reikalavimai, TA ir ekranai dokumente yra vienoje vietoje – nuoroda nukreipiama ten, kur jie iš
 // tikrųjų yra (Word kartais nurodo puslapį, esantį 1–2 puslapiais toliau). Lentelių eilutės (PA, P, DS, E) ir
 // šaltiniai – artimiausias puslapis nuo Word nurodytojo (±2), kuriame yra tas tekstas. Neradus – klaida.
+// Paskirties vieta puslapyje nustatoma visoms nuorodoms, net jei Word nurodė tinkamą puslapį: Word taško aukštis
+// dažnai yra eilute (kartais ir keliais šimtais taškų) žemiau tikslo, todėl žiūryklė tikslą nuslinkdavo už viršaus.
+// Taškas – 12 pt virš tikslo eilutės; paveikslui – jo viršus (po ankstesne teksto eilute virš pavadinimo),
+// lentelei – Word nurodytas taškas, jei jis tame pačiame puslapyje virš pavadinimo.
 // Naudojimas: pdf_nuorodos ataskaita.pdf
 import Foundation
 import PDFKit
@@ -44,7 +48,7 @@ func rule(_ raw: String) -> (test: Test, global: Bool)? {
         return ({ $0.contains("pav.") && $0.contains("(Ganto diagrama)") }, true)
     }
     let source = t.hasPrefix("[")
-    t = norm(t.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. ")))
+    t = norm(t.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. –")))
     func match(_ re: String) -> Bool { t.range(of: re, options: .regularExpression) != nil }
     if source { return ({ $0.hasPrefix(t + ". ") || $0.contains(" \(t). ") || $0.hasSuffix(" \(t).") }, false) }   // „1. 2. 3. … 9. Bikerent…“
     if match(#"^\d+ pried"#) { return ({ $0.hasPrefix(t + ". ") || $0 == t }, true) }
@@ -65,7 +69,7 @@ func rule(_ raw: String) -> (test: Test, global: Bool)? {
 
 // lentelės eilutės ID (PA1, P1, DS1, E1) iš nuorodos teksto
 func idKey(_ raw: String) -> String? {
-    let t = norm(raw.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. \n")))
+    let t = norm(raw.trimmingCharacters(in: CharacterSet(charactersIn: "()[];,. –\n")))
     return t.range(of: #"^(PA|DS|P|E)\d+$"#, options: .regularExpression) != nil ? t : nil
 }
 
@@ -79,57 +83,85 @@ let pageLines: [[(String, NSRange)]] = (0..<doc.pageCount).map { j in
     return out
 }
 
-// atitinkančių eilučių viršaus koordinatės puslapyje j
-func hits(_ j: Int, _ test: Test) -> [CGFloat] {
+func lineBounds(_ j: Int, _ r: NSRange) -> CGRect? {
     let page = doc.page(at: j)!
-    return pageLines[j].filter { test($0.0) }.compactMap { page.selection(for: $0.1) }
-        .map { min($0.bounds(for: page).maxY + 12, page.bounds(for: .mediaBox).maxY) }
+    return page.selection(for: r).map { $0.bounds(for: page) }
+}
+
+// paskirties taškas puslapyje j eilutei r: 12 pt virš jos; paveikslo pavadinimui – paveikslo viršus
+// (tarpas tarp ankstesnės teksto eilutės ir pavadinimo yra paveikslas; jei aukščiau teksto nėra – puslapio viršus)
+func target(_ j: Int, _ r: NSRange, _ line: String, wordY: CGFloat?) -> CGFloat? {
+    let top = doc.page(at: j)!.bounds(for: .mediaBox).maxY
+    guard let b = lineBounds(j, r) else { return nil }
+    if line.range(of: #"^\d+ lentelė\. "#, options: .regularExpression) != nil, let w = wordY, w > b.maxY {
+        return min(w, top)   // lentelės viršų žino tik Word: pavadinimas yra po lentele
+    }
+    if line.range(of: #"^\d+ pav\. "#, options: .regularExpression) != nil {
+        let above = pageLines[j].compactMap { lineBounds(j, $0.1) }.filter { $0.minY > b.maxY + 1 }.map { $0.minY }
+        return min((above.min() ?? top) - 1, top)
+    }
+    return min(b.maxY + 12, top)
+}
+
+// atitinkančių eilučių paskirties taškai puslapyje j
+func hits(_ j: Int, _ test: Test, wordY: CGFloat? = nil) -> [CGFloat] {
+    pageLines[j].filter { test($0.0) }.compactMap { target(j, $0.1, $0.0, wordY: wordY) }
 }
 
 func go(_ a: PDFAnnotation, _ j: Int, _ y: CGFloat) {
     a.action = PDFActionGoTo(destination: PDFDestination(page: doc.page(at: j)!, at: CGPoint(x: 0, y: y)))
 }
 
-var fixed = 0, moved = 0, failed: [String] = []
+var fixed = 0, moved = 0, placed = 0, failed: [String] = []
 for i in 0..<doc.pageCount {
     let page = doc.page(at: i)!
     for a in page.annotations where a.type == "Link" && a.url == nil {
         let raw = page.selection(for: a.bounds)?.string ?? ""
-        let k = ((a.destination ?? (a.action as? PDFActionGoTo)?.destination)?.page).map { doc.index(for: $0) }
+        let wd = a.destination ?? (a.action as? PDFActionGoTo)?.destination
+        let k = wd?.page.map { doc.index(for: $0) }
+        let wy: CGFloat? = wd.map { $0.point.y }.flatMap { $0 > 0 && $0 < 5000 ? $0 : nil }
         guard let (test, global) = rule(raw) else {
             if k == nil { failed.append("p\(i + 1) „\(norm(raw))“: nežinomas nuorodos tipas") }
             continue
         }
         var found: [(Int, CGFloat)] = []
         if global {   // vienintelė vieta dokumente
-            for j in 0..<doc.pageCount where !tocPages.contains(j) { found += hits(j, test).map { (j, $0) } }
-            if found.count != 1, let k = k, !hits(k, test).isEmpty { continue }   // keliose vietose, bet Word nurodė tinkamą
+            for j in 0..<doc.pageCount where !tocPages.contains(j) { found += hits(j, test, wordY: j == k ? wy : nil).map { (j, $0) } }
+            if found.count != 1, let k = k {   // keliose vietose, bet Word nurodė tinkamą puslapį – artimiausia Word taškui
+                let ys = hits(k, test, wordY: wy)
+                if let y = ys.min(by: { abs($0 - (wy ?? 0)) < abs($1 - (wy ?? 0)) }) { found = [(k, y)] }
+            }
         } else if let k = k {   // artimiausias puslapis nuo Word nurodytojo
             for j in [k, k - 1, k + 1, k - 2, k + 2] where j >= 0 && j < doc.pageCount && !tocPages.contains(j) {
-                if let y = hits(j, test).first { found = [(j, y)]; break }
+                if let y = hits(j, test, wordY: j == k ? wy : nil).first { found = [(j, y)]; break }
             }
             // PDFKit kartais sujungia visą lentelės stulpelį į vieną eilutę („Nr. PA1 PA2 … PA22“) –
             // tada tinka Word nurodytas puslapis, jei jame yra šis ID kaip atskiras žodis
-            if found.isEmpty, let key = idKey(raw),
-               (doc.page(at: k)?.string ?? "").range(of: #"(^|\s)\#(key)(\s|$)"#, options: .regularExpression) != nil { continue }
+            if found.isEmpty, let key = idKey(raw) {
+                let ns = (doc.page(at: k)?.string ?? "") as NSString
+                let r = ns.range(of: #"(?<=^|\s)\#(key)(?=\s|$)"#, options: .regularExpression)
+                if r.location != NSNotFound, let b = lineBounds(k, r) {
+                    found = [(k, min(b.maxY + 12, doc.page(at: k)!.bounds(for: .mediaBox).maxY))]
+                }
+            }
         }
         guard found.count == 1 else {
             failed.append("p\(i + 1) „\(norm(raw))“ -> \(k.map { "p\($0 + 1)" } ?? "nėra"): rasta vietų \(found.count)")
             continue
         }
         let (j, y) = found[0]
-        if k == j { continue }
+        if k == j, let w = wy, abs(w - y) < 0.5 { continue }
         go(a, j, y)
-        if k == nil { fixed += 1 } else { moved += 1 }
+        if k == nil { fixed += 1 } else if k != j { moved += 1 } else { placed += 1 }
     }
 }
 if !failed.isEmpty {
     FileHandle.standardError.write("KLAIDA: PDF nuorodos nepataisytos:\n  \(failed.joined(separator: "\n  "))\n".data(using: .utf8)!)
     exit(1)
 }
-if fixed + moved > 0 {
+if fixed + moved + placed > 0 {
     let tmp = URL(fileURLWithPath: path + ".tmp")
     guard doc.write(to: tmp) else { fatalError("KLAIDA: PDF neįrašytas") }
     _ = try FileManager.default.replaceItemAt(URL(fileURLWithPath: path), withItemAt: tmp)
 }
-print("PDF vidinės nuorodos: atkurta \(fixed), perkelta į tikrąjį puslapį \(moved)")
+print("PDF vidinės nuorodos: atkurta \(fixed), perkelta į tikrąjį puslapį \(moved), patikslinta vieta puslapyje \(placed)")
