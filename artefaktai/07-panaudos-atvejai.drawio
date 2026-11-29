@@ -7,67 +7,67 @@
         <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=center;fontStyle=1;fontSize=14;spacingTop=6;" value="Motociklų nuomos IS" vertex="1">
           <mxGeometry height="940" width="760" x="180" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="u3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.2)&lt;/b&gt;&lt;br&gt;Peržiūrėti savo rezervacijas" vertex="1">
+        <mxCell id="u3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA3&lt;/b&gt;&lt;br&gt;Peržiūrėti savo rezervacijas" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="u1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.1)&lt;/b&gt;&lt;br&gt;Ieškoti laisvų motociklų" vertex="1">
+        <mxCell id="u1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA1&lt;/b&gt;&lt;br&gt;Ieškoti laisvų motociklų" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="129" as="geometry" />
         </mxCell>
-        <mxCell id="u2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.2)&lt;/b&gt;&lt;br&gt;Rezervuoti motociklą" vertex="1">
+        <mxCell id="u2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA2&lt;/b&gt;&lt;br&gt;Rezervuoti motociklą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="208" as="geometry" />
         </mxCell>
-        <mxCell id="u7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.2, FR 1.2.3)&lt;/b&gt;&lt;br&gt;Tikrinti vairuotojo pažymėjimą" vertex="1">
+        <mxCell id="u7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA7&lt;/b&gt;&lt;br&gt;Tikrinti vairuotojo pažymėjimą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="288" as="geometry" />
         </mxCell>
-        <mxCell id="u4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.2)&lt;/b&gt;&lt;br&gt;Keisti rezervaciją" vertex="1">
+        <mxCell id="u4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA4&lt;/b&gt;&lt;br&gt;Keisti rezervaciją" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="368" as="geometry" />
         </mxCell>
-        <mxCell id="u5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.2)&lt;/b&gt;&lt;br&gt;Atšaukti rezervaciją" vertex="1">
+        <mxCell id="u5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA5&lt;/b&gt;&lt;br&gt;Atšaukti rezervaciją" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="450" as="geometry" />
         </mxCell>
-        <mxCell id="u11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.4)&lt;/b&gt;&lt;br&gt;Planuoti techninę priežiūrą" vertex="1">
+        <mxCell id="u11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA11&lt;/b&gt;&lt;br&gt;Planuoti techninę priežiūrą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="530" as="geometry" />
         </mxCell>
-        <mxCell id="u8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Peržiūrėti išdavimų ir grąžinimų tvarkaraštį" vertex="1">
+        <mxCell id="u8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA8&lt;/b&gt;&lt;br&gt;Peržiūrėti išdavimų ir grąžinimų tvarkaraštį" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="610" as="geometry" />
         </mxCell>
-        <mxCell id="u9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Įforminti išdavimą" vertex="1">
+        <mxCell id="u9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA9&lt;/b&gt;&lt;br&gt;Įforminti išdavimą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="690" as="geometry" />
         </mxCell>
-        <mxCell id="u10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Įforminti grąžinimą" vertex="1">
+        <mxCell id="u10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA10&lt;/b&gt;&lt;br&gt;Įforminti grąžinimą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="770" as="geometry" />
         </mxCell>
-        <mxCell id="u14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Apskaičiuoti baudą už pavėluotą grąžinimą" vertex="1">
+        <mxCell id="u14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA14&lt;/b&gt;&lt;br&gt;Apskaičiuoti baudą už pavėluotą grąžinimą" vertex="1">
           <mxGeometry height="60" width="150" x="280" y="890" as="geometry" />
         </mxCell>
-        <mxCell id="u6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Tikrinti motociklo užimtumą" vertex="1">
+        <mxCell id="u6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA6&lt;/b&gt;&lt;br&gt;Tikrinti motociklo užimtumą" vertex="1">
           <mxGeometry height="60" width="150" x="560" y="368" as="geometry" />
         </mxCell>
-        <mxCell id="u12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Užfiksuoti ridą ir būklę" vertex="1">
+        <mxCell id="u12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA12&lt;/b&gt;&lt;br&gt;Užfiksuoti ridą ir būklę" vertex="1">
           <mxGeometry height="60" width="150" x="520" y="690" as="geometry" />
         </mxCell>
-        <mxCell id="u13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Apskaičiuoti galutinę nuomos kainą" vertex="1">
+        <mxCell id="u13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA13&lt;/b&gt;&lt;br&gt;Apskaičiuoti galutinę nuomos kainą" vertex="1">
           <mxGeometry height="60" width="150" x="520" y="770" as="geometry" />
         </mxCell>
-        <mxCell id="u15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.3)&lt;/b&gt;&lt;br&gt;Grąžinti į kitą filialą" vertex="1">
+        <mxCell id="u15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA15&lt;/b&gt;&lt;br&gt;Grąžinti į kitą filialą" vertex="1">
           <mxGeometry height="60" width="150" x="520" y="890" as="geometry" />
         </mxCell>
-        <mxCell id="a1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Tvarkyti filialus" vertex="1">
+        <mxCell id="a1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA16&lt;/b&gt;&lt;br&gt;Tvarkyti filialus" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="a2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Tvarkyti motociklų modelius ir motociklus" vertex="1">
+        <mxCell id="a2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA17&lt;/b&gt;&lt;br&gt;Tvarkyti motociklų modelius ir motociklus" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="130" as="geometry" />
         </mxCell>
-        <mxCell id="a3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Tvarkyti tarifus" vertex="1">
+        <mxCell id="a3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA18&lt;/b&gt;&lt;br&gt;Tvarkyti tarifus" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="208" as="geometry" />
         </mxCell>
-        <mxCell id="a4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Tvarkyti darbuotojų paskyras" vertex="1">
+        <mxCell id="a4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA19&lt;/b&gt;&lt;br&gt;Tvarkyti darbuotojų paskyras" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="288" as="geometry" />
         </mxCell>
-        <mxCell id="a5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Peržiūrėti parko užimtumą" vertex="1">
+        <mxCell id="a5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA20&lt;/b&gt;&lt;br&gt;Peržiūrėti parko užimtumą" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="450" as="geometry" />
         </mxCell>
-        <mxCell id="a6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Formuoti statistines ataskaitas" vertex="1">
+        <mxCell id="a6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA21&lt;/b&gt;&lt;br&gt;Formuoti statistines ataskaitas" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="532" as="geometry" />
         </mxCell>
         <mxCell id="K" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Klientas" vertex="1">
@@ -191,7 +191,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="a7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;(FR 1.2.5)&lt;/b&gt;&lt;br&gt;Planuoti motociklų perkėlimą" vertex="1">
+        <mxCell id="a7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;PA22&lt;/b&gt;&lt;br&gt;Planuoti motociklų perkėlimą" vertex="1">
           <mxGeometry height="60" width="150" x="760" y="368" as="geometry" />
         </mxCell>
         <mxCell id="e31" edge="1" parent="1" source="A" style="endArrow=classic;endFill=1;html=1;rounded=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="a7">

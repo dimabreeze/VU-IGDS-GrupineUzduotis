@@ -2,9 +2,9 @@
 
 Medžiaga ataskaitos skyriui 1.4 „Panaudos atvejų diagrama“.
 
-**Būsena:** baigta 2026-11-18. Papildyta 2026-11-18 rengiant loginę ER diagramą (8 žingsnis): pridėtas PA22 „Planuoti motociklų perkėlimą“ (FR 1.2.5). Po 1 kontrolinio taško (2026-11-19) paaiškinta, kada pasirenkamas grąžinimo filialas (PA15). Aprašant funkcijas (12 žingsnis, 2026-11-19) pridėti paaiškinimai apie išdavimą ir pavėluotą grąžinimą (PA8, PA9). Papildyta 2026-11-28: pridėtas ryšys PA9 «include» PA7 ir PA21 ataskaitų sąrašas; PA4 ir PA22 paaiškinimai.
+**Būsena:** baigta 2026-11-18. Papildyta 2026-11-18 rengiant loginę ER diagramą (8 žingsnis): pridėtas PA22 „Planuoti motociklų perkėlimą“ (FR 1.2.5). Po 1 kontrolinio taško (2026-11-19) paaiškinta, kada pasirenkamas grąžinimo filialas (PA15). Aprašant funkcijas (12 žingsnis, 2026-11-19) pridėti paaiškinimai apie išdavimą ir pavėluotą grąžinimą (PA8, PA9). Papildyta 2026-11-28: pridėtas ryšys PA9 «include» PA7 ir PA21 ataskaitų sąrašas; PA4 ir PA22 paaiškinimai. Pakeista 2026-11-29: diagramos ovaluose vietoj FR numerių nurodyti PA numeriai.
 
-Diagramoje pavaizduoti visi trys vartotojai iš `02-vartotojai.md` (klientas, filialo darbuotojas, administratorius) ir jiems sistemoje prieinami panaudos atvejai. Kiekvieno panaudos atvejo ovale skliaustuose nurodytas funkcinio reikalavimo numeris (žr. `04-reikalavimai.md`), kad diagramą būtų galima susieti su reikalavimais. Panaudos atvejis „Tikrinti motociklo užimtumą“ naudojamas keliuose reikalavimuose (FR 1.2.1, FR 1.2.2, FR 1.2.4, FR 1.2.5), todėl numeris ovale nenurodytas.
+Diagramoje pavaizduoti visi trys vartotojai iš `02-vartotojai.md` (klientas, filialo darbuotojas, administratorius) ir jiems sistemoje prieinami panaudos atvejai. Kiekvieno panaudos atvejo ovale nurodytas jo numeris (PA1–PA22), o funkcinis reikalavimas, kuriam priklauso panaudos atvejis, nurodytas panaudos atvejų sąraše žemiau.
 
 Šaltinis: `artefaktai/07-panaudos-atvejai.drawio`, paveikslas: `artefaktai/07-panaudos-atvejai.png`.
 
@@ -46,8 +46,6 @@ Pagalbinė lentelė darbui (į ataskaitą perkeliama, jei reikės paaiškinti di
 | PA20 | Peržiūrėti parko užimtumą | A | FR 1.2.5 | – |
 | PA21 | Formuoti statistines ataskaitas | A | FR 1.2.5 | – |
 | PA22 | Planuoti motociklų perkėlimą | A | FR 1.2.5 | «include» PA6 |
-
-PA numeriai naudojami tik darbe (pvz., atsekamumo matricai) ir diagramoje nerodomi.
 
 ## Paaiškinimai
 

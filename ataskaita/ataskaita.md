@@ -338,7 +338,7 @@ Duomenys tarp naršyklės ir serverio perduodami tik šifruotu ryšiu (HTTPS), o
 
 ## 1.4. Panaudos atvejų diagrama
 
-Diagramoje pavaizduoti visi trys vartotojai iš 1.1.3 skyriaus (klientas, filialo darbuotojas, administratorius) ir jiems sistemoje prieinami panaudos atvejai. Kiekvieno panaudos atvejo ovale skliaustuose nurodytas funkcinio reikalavimo numeris (žr. 1.2 skyrių), kad diagramą būtų galima susieti su reikalavimais. Panaudos atvejis „Tikrinti motociklo užimtumą“ naudojamas keliuose reikalavimuose (FR 1.2.1, FR 1.2.2, FR 1.2.4, FR 1.2.5), todėl numeris ovale nenurodytas.
+Diagramoje pavaizduoti visi trys vartotojai iš 1.1.3 skyriaus (klientas, filialo darbuotojas, administratorius) ir jiems sistemoje prieinami panaudos atvejai. Kiekvieno panaudos atvejo ovale nurodytas jo numeris (PA1–PA22), o funkcinis reikalavimas, kuriam priklauso panaudos atvejis, nurodytas @lent:pa lent.
 
 ![Motociklų nuomos IS panaudos atvejų diagrama {#pav:pa}](../artefaktai/07-panaudos-atvejai.png){failai=../artefaktai/07-panaudos-atvejai.drawio,../artefaktai/07-panaudos-atvejai.png}
 
@@ -350,7 +350,7 @@ Diagramoje pavaizduoti visi trys vartotojai iš 1.1.3 skyriaus (klientas, filial
 
 #### Panaudos atvejų sąrašas
 
-Panaudos atvejų numeriai PA1–PA22 diagramoje nerodomi; jais remiamasi duomenų srautų diagramos ir struktūrinės schemos aprašymuose, testavimo atvejuose ir atsekamumo matricoje (1 priedas).  
+Panaudos atvejų numeriai PA1–PA22 nurodyti diagramos ovaluose; jais remiamasi duomenų srautų diagramos ir struktūrinės schemos aprašymuose, testavimo atvejuose ir atsekamumo matricoje (1 priedas).  
 Aktoriai: K – klientas, D – filialo darbuotojas, A – administratorius.
 
 Lentelė: Panaudos atvejų sąrašas {#lent:pa}
