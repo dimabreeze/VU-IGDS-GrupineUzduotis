@@ -208,7 +208,7 @@ Ko nepadarėme. Svarstėme privalomą tarpą tarp nuomų ir jį atmetėme: ilgų
 
 **B:** Kelis dalykus išėmėme sąmoningai.
 
-Nesėkmingų prisijungimų žurnalą ir paskyros blokavimą. Prisijungimą laikome bazine funkcija ir jo neprojektuojame. Vadinasi, diagramoje nebūtų proceso, kuris tą žurnalą pildytų. Esybių buvo penkiolika, liko keturiolika.
+Nesėkmingų prisijungimų žurnalą ir paskyros blokavimą. Prisijungimą laikome bazine funkcija ir jo neprojektuojame. Vadinasi, diagramoje nebūtų proceso, kuris tą žurnalą pildytų. Loginėje ER diagramoje – viena esybe mažiau.
 
 Mokėjimo faktą. Sistema apskaičiuoja kainą, baudą ir užstatą, bet pirmoje versijoje mokama filiale. Mokėjimas internetu – perspektyvinis reikalavimas PR 1.6.1.
 
@@ -397,6 +397,8 @@ Sutarta 2026-11-30 (klausimai, dėl kurių pastabų nebuvo, laikomi priimtais):
 - **Terminas 2026-11-23** 13 bloke neminimas.
 - **13 bloko skaidrė.** Tikslių datų tekste nebėra, todėl datų juosta 2026-11-18 – 2026-11-29 lieka ekrane: 0 bloke pažadame pasakyti, kada dirbome patys.
 - **Juokas apie mikroservisus.** „Mikroservisai“ – šnekamoji forma; norminis terminas – „mikropaslaugos“.
+- **9 blokas.** Sakinys „Esybių buvo penkiolika, liko keturiolika“ pakeistas į „Loginėje ER diagramoje – viena esybe mažiau“: 10 bloke minimos 16 esybių (Gamintojas ir Motociklo tipas atsirado vėliau), todėl skaičiai klausytojui prieštaravo.
+- **Skaidrės.** Pagal šį scenarijų – `gynimas/skaidres-3/` (pilna versija). Juokas apie makroservisą – tik balsu, ekrane jo nėra. Srautas P3 → DS4 diagramoje rodomas tik nuo 6 bloko (atsirado 2026-11-28). 10 minučių versijai numatyta ta pati skaidrių versija: 5–7, 9 blokų ir matricos eilutės skaidrės paslepiamos, rodoma paslėpta skaidrė „Dar trys scenarijai“.
 
 Ką prisiminti:
 

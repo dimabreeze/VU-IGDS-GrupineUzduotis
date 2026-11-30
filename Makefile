@@ -22,7 +22,7 @@ TIKRINTI_TESTUS  := awk -F'|' '{print} $$5 != "t" {klaida = 1} END {if (klaida) 
 
 .DEFAULT_GOAL := help
 .PHONY: help db-up db-down db-reset db-psql db-patikra db-testai db-lygiagreti db-ataskaitu-testai db-ataskaitos \
-        db-tikrinti local-tikrinti local-ataskaitos ataskaitu-pavyzdziai duomenys iliustracijos diagramos dizainas ataskaita visi
+        db-tikrinti local-tikrinti local-ataskaitos ataskaitu-pavyzdziai duomenys iliustracijos diagramos gynimo-diagramos dizainas ataskaita visi
 
 help: ## Šis sąrašas
 	@echo "Naudojimas: make <tikslas>"
@@ -127,6 +127,10 @@ diagramos: ## Eksportuoti visas diagramas į PNG (draw.io)
 	drawio -x -f png -s 3   -b 10 -o artefaktai/12-lygiagreti-rezervacija.png artefaktai/12-lygiagreti-rezervacija.drawio
 	drawio -x -f png -s 3   -b 10 -o artefaktai/12-pavelavimas.png        artefaktai/12-pavelavimas.drawio
 	@echo "Atidarykite PNG ir patikrinkite, ar jie pilni (ER diagramoms mastelis 1.5 – esant 2 drawio nupiešia ne viską)."
+
+gynimo-diagramos: ## Gynimo skaidrių diagramų kopijos ir PNG (gynimas/diagramos/, iš 09-dsd ir 08-loginis-er)
+	@command -v drawio >/dev/null || { echo "Nerastas drawio (brew install --cask drawio)"; exit 1; }
+	@python3 irankiai/gynimo_diagramos.py
 
 dizainas: ## Eksportuoti dizaino maketus į PNG (Google Chrome, Node.js ≥ 22, internetas šriftui)
 	@command -v node >/dev/null || { echo "Nerastas Node.js"; exit 1; }

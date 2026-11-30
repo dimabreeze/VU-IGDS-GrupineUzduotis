@@ -1,0 +1,61 @@
+<mxfile host="Electron">
+  <diagram name="Loginė ER diagrama" id="er8">
+    <mxGraphModel dx="1178" dy="808" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2485" pageHeight="1520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TAR" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=24;fontStyle=1;" value="Tarifas" vertex="1">
+          <mxGeometry height="52" width="200" x="835.038" y="541" as="geometry" />
+        </mxCell>
+        <mxCell id="BAUD" parent="1" style="shape=ext;double=1;rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=24;fontStyle=1;" value="Baudos pakopa" vertex="1">
+          <mxGeometry height="52" width="200" x="390.038" y="541" as="geometry" />
+        </mxCell>
+        <mxCell id="NUOMA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=24;fontStyle=1;" value="Nuoma" vertex="1">
+          <mxGeometry height="52" width="200" x="835.038" y="841" as="geometry" />
+        </mxCell>
+        <mxCell id="r_apima" parent="1" style="shape=rhombus;double=1;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;" value="apima" vertex="1">
+          <mxGeometry height="66" width="196" x="614.538" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="TAR" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="r_apima" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="r_apima" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="BAUD" value="N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a87" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="Galioja nuo" vertex="1">
+          <mxGeometry height="40" width="140" x="1046.9" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="e88" edge="1" parent="1" source="a87" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="TAR" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a89" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="Galioja iki" vertex="1">
+          <mxGeometry height="40" width="120" x="1002.72" y="659.879" as="geometry" />
+        </mxCell>
+        <mxCell id="e90" edge="1" parent="1" source="a89" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="TAR" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a91" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="&lt;span style=&quot;text-decoration: underline dashed;&quot;&gt;Vėlavimas nuo (val.)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="220" x="320.038" y="460.397" as="geometry" />
+        </mxCell>
+        <mxCell id="e92" edge="1" parent="1" source="a91" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="BAUD" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a95" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="Bauda" vertex="1">
+          <mxGeometry height="40" width="100" x="533.646" y="435.595" as="geometry" />
+        </mxCell>
+        <mxCell id="e96" edge="1" parent="1" source="a95" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="BAUD" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_ikain" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#0F766E;fontSize=22;strokeWidth=5;" value="įkainojama" vertex="1">
+          <mxGeometry height="66" width="196" x="837.038" y="684" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ik1" edge="1" parent="1" source="TAR" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=4;fontColor=#0F766E;" target="r_ikain" value="1">
+          <mxGeometry relative="1" x="-0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ik2" edge="1" parent="1" source="r_ikain" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=4;fontColor=#0F766E;" target="NUOMA" value="N">
+          <mxGeometry relative="1" x="0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="gynimo-drobe" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;"><mxGeometry x="280.038" y="395.595" width="946.8620000000001" height="537.405" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,28 @@
+<section id="er-6">
+<div class="head">
+<p class="eyebrow">Loginė ER diagrama · 1.5.2</p>
+<h2>Galiojimo data – kiekvienai kategorijai</h2>
+</div>
+<div class="split" style="align-items:flex-start">
+<div class="col" style="flex:0 0 938px">
+<img class="fig" src="/_blob/5faf322409bab40411fefc170ef7ce77" alt="ER iškarpa: Klientas – turi teisę (atributas Galioja iki) – Kategorija – reikalauja – Motociklo modelis" style="width:938px;height:600px">
+<p class="cap">Iškarpa iš loginės ER diagramos (1.5.2): ryšio atributas „Galioja iki“.</p>
+</div>
+<div class="col">
+<div class="callout fragment">
+<p class="cal">Atsisakytas sprendimas</p>
+<p class="txt" style="text-decoration:line-through">Sistema pati žino, kad A apima A2, A1 ir AM.</p>
+<p class="big2" style="font-size:36px">Tikrinama būtent ta kategorija, kurios reikia modeliui.</p>
+<p class="txt">Ką leidžia kategorija, nustato teisės aktai. Klientas pažymi visas pažymėjimo kategorijas. Kaina – viena užuomina formoje.</p>
+</div>
+</div>
+</div>
+<p class="pg"></p>
+<aside>6 blokas · B · 1 paspaudimas (kortelė „Atsisakytas sprendimas“).
+
+B: Duomenų modelyje tam reikėjo vieno sprendimo: galiojimo datą saugome kiekvienai kategorijai atskirai.
+
+[1 paspaudimas] Vieno sprendimo čia atsisakėme. Iš pradžių sistema pati žinojo, kad A kategorija apima A2, A1 ir AM. Bet ką leidžia kategorija, nustato teisės aktai: jie keičiasi ir skirtingose šalyse gali skirtis. Sistema jų nedubliuoja. Ji tikrina viena: ar pažymėjime yra būtent ta kategorija, kurios reikia modeliui. Taip dalį atsakomybės perdavėme klientui: registruodamas pažymėjimą, jis pažymi visas kategorijas, kurias šis suteikia. Klientas, turintis A, bet nepažymėjęs A2, gaus atsisakymą. Kaina maža – viena užuomina formoje.
+
+(Žurnale 2026-11-18 lygis užrašytas A1 < A2 < A; AM – iš kategorijų klasifikatoriaus.)</aside>
+</section>

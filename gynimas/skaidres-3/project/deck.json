@@ -1,0 +1,100 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T19:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Brrrūm IS gynimas – techninio projekto suderinimas",
+  "cover": "kvietimas",
+  "order": [
+    "kvietimas",
+    "grafikas",
+    "siandiena",
+    "problemos",
+    "rinka",
+    "maziausia",
+    "eilute",
+    "uve52",
+    "taisykle",
+    "er-4",
+    "dsd-4",
+    "dsd-5",
+    "pries-po",
+    "dsd-5p",
+    "kategorija",
+    "er-6",
+    "dsd-6",
+    "bauda",
+    "er-7",
+    "dsd-7",
+    "laukiantis",
+    "nepadareme",
+    "du-klientai",
+    "isvestis",
+    "dsd-8",
+    "ismeme",
+    "visas",
+    "skaiciai",
+    "pa9",
+    "patikra",
+    "po-parasu",
+    "is-tikruju",
+    "tvirtinti",
+    "demo",
+    "dar-trys",
+    "sutapimas",
+    "loginis-er",
+    "fizinis-er",
+    "struktura",
+    "tvarkarastis",
+    "ataskaita"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Posėdžio pradžia: kvietimas ir projekto grafikas, „Jūs esate čia“ (0 blokas).",
+      "start": "kvietimas"
+    },
+    "s2": {
+      "description": "Užsakovo šiandiena, rinka ir mažiausia sistema (1–3 blokai).",
+      "start": "siandiena"
+    },
+    "s3": {
+      "description": "Penki scenarijai: duomenų srautų diagrama auga nuo mažiausios sistemos iki visos (4–8 blokai).",
+      "start": "eilute"
+    },
+    "s4": {
+      "description": "Ką išėmėme, visas vaizdas, patikra ir kas bus po parašo (9–12 blokai).",
+      "start": "ismeme"
+    },
+    "s5": {
+      "description": "Išėjimas iš vaidmens ir prašymas tvirtinti (13–14 blokai).",
+      "start": "is-tikruju"
+    },
+    "s6": {
+      "description": "Atsarginės skaidrės: demonstracija, 10 minučių versijos skaidrė ir išsamios diagramos klausimams.",
+      "start": "demo"
+    }
+  },
+  "faces": {
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "instrument-sans": {
+      "family": "Instrument Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

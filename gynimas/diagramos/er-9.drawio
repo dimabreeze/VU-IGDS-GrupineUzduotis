@@ -1,0 +1,43 @@
+<mxfile host="Electron">
+  <diagram name="Loginė ER diagrama" id="er8">
+    <mxGraphModel dx="1178" dy="808" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2485" pageHeight="1520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PASK" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=24;fontStyle=1;" value="Paskyra" vertex="1">
+          <mxGeometry height="52" width="200" x="165.038" y="1181" as="geometry" />
+        </mxCell>
+        <mxCell id="KL" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=24;fontStyle=1;" value="Klientas" vertex="1">
+          <mxGeometry height="52" width="200" x="165.038" y="841" as="geometry" />
+        </mxCell>
+        <mxCell id="r_nau1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;" value="naudoja" vertex="1">
+          <mxGeometry height="66" width="196" x="167.038" y="1004" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="KL" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="r_nau1" value="1">
+          <mxGeometry relative="1" x="-0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="r_nau1" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="PASK" value="1">
+          <mxGeometry relative="1" x="0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="a97" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="&lt;u&gt;Prisijungimo vardas&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="220" x="360.038" y="1132" as="geometry" />
+        </mxCell>
+        <mxCell id="e98" edge="1" parent="1" source="a97" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="PASK" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a99" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="Slaptažodžio maiša" vertex="1">
+          <mxGeometry height="40" width="220" x="375.038" y="1187" as="geometry" />
+        </mxCell>
+        <mxCell id="e100" edge="1" parent="1" source="a99" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="PASK" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a101" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=20;" value="Vaidmuo" vertex="1">
+          <mxGeometry height="40" width="100" x="395.038" y="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="e102" edge="1" parent="1" source="a101" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#666666;" target="PASK" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_susijes" value="susijęs" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FBE4E4;strokeColor=#B91C1C;dashed=1;fontSize=22;fontColor=#B91C1C;fontStyle=8;"><mxGeometry x="167.038" y="1300" width="196" height="66" as="geometry" /></mxCell><mxCell id="g_prisij" value="Prisijungimo bandymas" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE4E4;strokeColor=#B91C1C;dashed=1;strokeWidth=2;fontSize=24;fontColor=#B91C1C;fontStyle=9;"><mxGeometry x="140.038" y="1420" width="250" height="52" as="geometry" /></mxCell><mxCell id="g_s1" value="" edge="1" parent="1" source="PASK" target="g_susijes" style="endArrow=none;html=1;strokeColor=#B91C1C;dashed=1;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="g_s2" value="" edge="1" parent="1" source="g_susijes" target="g_prisij" style="endArrow=none;html=1;strokeColor=#B91C1C;dashed=1;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="gynimo-drobe" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;"><mxGeometry x="100.03800000000001" y="801.0" width="535.0" height="711.0" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

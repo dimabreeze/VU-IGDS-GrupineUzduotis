@@ -13,7 +13,7 @@ Darbo planas: [`projektas/planas.md`](projektas/planas.md). Priimti sprendimai: 
 | `db/` | Bandomoji duomenų bazė savikontrolei (žr. žemiau) |
 | `irankiai/` | Ataskaitos surinkimo, paveikslų ir pavyzdžių generavimo įrankiai (paleidžiami per `Makefile`) |
 | `ataskaita/` | Galutinė ataskaita (`Brrrum_IS_ataskaita.docx` ir `.pdf`), jos tekstas `ataskaita.md` ir šablono kopija |
-| `gynimas/` | Gynimo medžiaga: dvi skaidrių versijos (šaltiniai), tikėtini klausimai, lydraštis dėstytojui (žr. `gynimas/README.md`); į ataskaitą neįeina |
+| `gynimas/` | Gynimo medžiaga: trys skaidrių versijos (šaltiniai; pagrindinė – 3, „Techninio projekto suderinimas“), diagramų kopijos skaidrėms, kalbos scenarijus, tikėtini klausimai (žr. `gynimas/README.md`); į ataskaitą neįeina |
 | `projektas/` | Darbo planas (`planas.md`), sprendimų žurnalas (`sprendimai.md`) ir perdavimo užrašai Claude Code sesijoms (`HANDOFF.md`) |
 | `saltiniai/` | Ataskaitos šablonas, laboratorinio darbo ER diagrama, dėstytojo anksčiau priimtos panaudos atvejų (PAD) ir duomenų srautų (DSD) diagramos bei Ganto diagrama (`lab-GANTT-diagrama.xlsx`), paskaitų skaidrės |
 | `.claude/agents/` | Claude Code pagalbinių agentų aprašai: `auditorius` (nuoseklumo patikra), `tikrintojas` (patikros ir surinkimas), `vykdytojas` (priimtų pakeitimų perkėlimas į visas kopijas), `recenzentas` (vertinimas dėstytojo akimis), `gynimo-ruosejas` (klausimai gynimui), `redaktorius` (lietuvių kalba) |
@@ -67,6 +67,7 @@ Savikontrolei sukurta PostgreSQL duomenų bazė su išgalvotais duomenimis (atas
 | `make duomenys` | Iš naujo sugeneruoja `duomenys.sql` |
 | `make iliustracijos` | Iš naujo sugeneruoja funkcijų taisyklių iliustracijas (`artefaktai/08-buvimo-vietos-taisykle.drawio`, `12-sutapimas`, `12-lygiagreti-rezervacija`, `12-pavelavimas`) skriptu `irankiai/iliustracijos.py` |
 | `make diagramos` | Eksportuoja visas `.drawio` diagramas į PNG (ER diagramos – mastelis 1.5, iliustracijos – 3, kitos – 2) |
+| `make gynimo-diagramos` | Sukuria gynimo skaidrių diagramų kopijas `gynimas/diagramos/` (iš `09-dsd` ir `08-loginis-er`, originalai nekeičiami) ir eksportuoja jas į PNG |
 | `make dizainas` | Eksportuoja sąsajos maketus (`artefaktai/13-dizainas/*.html`) į PNG per Google Chrome (reikia Node.js ≥ 22 ir interneto šriftui Inter) |
 | `make ataskaita` | Surenka ataskaitą: `.docx` ir PDF per Microsoft Word (žr. „Ataskaitos surinkimas“) |
 

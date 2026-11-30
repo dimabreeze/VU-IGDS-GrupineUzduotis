@@ -1,0 +1,38 @@
+<section id="isvestis" class="alt">
+<div class="head">
+<p class="eyebrow">Bandomoji duomenų bazė · make db-lygiagreti</p>
+<h2>Be užrakto – dvi, su užraktu – viena</h2>
+</div>
+<div class="split" style="align-items:flex-start;gap:40px">
+<div class="code term2 t24" style="flex:0 0 1110px;box-sizing:border-box">
+<p>make db-lygiagreti</p>
+<div class="blk fragment" data-fragment-index="1">
+<p class="h">== Be užrakto (tik palyginimui)</p>
+<p>Klientas 1:</p>
+<p>&#160;&#160;&#160;&#160;&#160;684 |</p>
+<p>Klientas 2:</p>
+<p>&#160;&#160;&#160;&#160;&#160;685 |</p>
+</div>
+<div class="blk fragment" data-fragment-index="3">
+<p class="h">== Su užraktu (taip veikia sistema)</p>
+<p>Klientas 1:</p>
+<p>&#160;&#160;&#160;&#160;&#160;686 |</p>
+<p>Klientas 2:</p>
+<p class="r">&#160;&#160;| Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)</p>
+</div>
+</div>
+<div class="col">
+<img class="fig fragment" data-fragment-index="2" src="/_blob/778b36efdad52eed93e38fac30a52c40" alt="Dvi vienu metu pateiktos rezervacijos: A užrakina motociklo įrašą, tikrina ir įrašo; B laukia, tada tikrina ir gauna „Motociklas užimtas“" style="width:514px;height:370px">
+<p class="cap fragment" data-fragment-index="2">Operacija: užrakina, tikrina, įrašo, nuima užraktą (2.2.1)</p>
+<p class="add fragment" data-fragment-index="3">NFR 1.3.3.3 · TA4</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>8 blokas · A ir B · 3 paspaudimai. Ši skaidrė – demonstracijos išvestis (make local-tikrinti, paleista 2026-11-30); jei gyva demonstracija nevyksta, rodoma vietoj jos.
+
+A: [1 paspaudimas] Be užrakto įrašytos abi. Du rezervacijų numeriai vienam motociklui.
+
+B: [2 paspaudimas] Sprendimas – užraktas. Funkcija tik tikrina. Transakciją valdo operacija: užrakina motociklo įrašą, tikrina, įrašo ir tik tada užraktą nuima. Antroji rezervacija palaukia, tikrina iš naujo ir jau mato pirmąją.
+
+A: [3 paspaudimas] Su užraktu pirmam klientui – rezervacijos numeris. Antram – „Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)“. Tai reikalavimas NFR 1.3.3.3 ir testavimo atvejis TA4. Jis vykdomas automatizuotai: ranka tos pačios akimirkos nepagausi.</aside>
+</section>

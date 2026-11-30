@@ -1,0 +1,43 @@
+<mxfile host="Electron">
+  <diagram name="Loginė ER diagrama" id="er8">
+    <mxGraphModel dx="1178" dy="808" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2485" pageHeight="1520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KAT" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=24;fontStyle=1;" value="Kategorija" vertex="1">
+          <mxGeometry height="52" width="200" x="165.038" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="MOD" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=24;fontStyle=1;" value="Motociklo modelis" vertex="1">
+          <mxGeometry height="52" width="200" x="835.038" y="281" as="geometry" />
+        </mxCell>
+        <mxCell id="KL" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=24;fontStyle=1;" value="Klientas" vertex="1">
+          <mxGeometry height="52" width="200" x="165.038" y="841" as="geometry" />
+        </mxCell>
+        <mxCell id="r_reik" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;" value="reikalauja" vertex="1">
+          <mxGeometry height="66" width="196" x="502.038" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="KAT" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="r_reik" value="1">
+          <mxGeometry relative="1" x="-0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="r_reik" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;" target="MOD" value="N">
+          <mxGeometry relative="1" x="0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="r_teise" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#0F766E;fontSize=22;strokeWidth=5;" value="turi teisę" vertex="1">
+          <mxGeometry height="66" width="196" x="167.038" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="KAT" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=4;fontColor=#0F766E;" target="r_teise" value="N">
+          <mxGeometry relative="1" x="-0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="r_teise" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=4;fontColor=#0F766E;" target="KL" value="M">
+          <mxGeometry relative="1" x="0.4" as="geometry" />
+        </mxCell>
+        <mxCell id="a51" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0F766E;fontSize=20;strokeWidth=5;" value="Galioja iki" vertex="1">
+          <mxGeometry height="40" width="120" x="309.99830000000003" y="635.78" as="geometry" />
+        </mxCell>
+        <mxCell id="e52" edge="1" parent="1" source="a51" style="endArrow=none;html=1;rounded=0;fontSize=22;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#0F766E;strokeWidth=4;fontColor=#0F766E;" target="r_teise" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gynimo-drobe" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;"><mxGeometry x="125.03800000000001" y="234.0" width="950.0" height="699.0" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
