@@ -1,0 +1,22 @@
+<section id="patikra" class="alt">
+<div class="head">
+<p class="eyebrow">Savikontrolė</p>
+<h2>Patikrinta veikiančia duomenų baze</h2>
+</div>
+<div class="stats">
+<div class="stat" style="--i:0"><p class="big n">16</p><p class="lbl">taisyklių patikrų – 0 pažeidimų</p></div>
+<div class="stat" style="--i:1"><p class="big n">24</p><p class="lbl">funkcijų atvejai – visi sutampa</p></div>
+<div class="stat" style="--i:2"><p class="big n">12</p><p class="lbl">ataskaitų atvejų – visi sutampa</p></div>
+<div class="stat" style="--i:3"><p class="big n">1</p><p class="lbl">iš 2 vienu metu pateiktų rezervacijų patvirtinta</p></div>
+</div>
+<p class="code">make local-tikrinti <span class="c"># ~8 s: schema, duomenys, funkcijos, visos patikros</span><br>Gerai: pažeidimų nėra (16 patikrų)<br>Gerai: visi 24 atvejai sutampa<br>Gerai: visi 12 atvejai sutampa</p>
+<p class="small">PostgreSQL: 18 lentelių pagal 2.2.2 skyrių, duomenų būsena 2026-11-19 12:00. Į ataskaitą neįeina – repozitorijos aplankas db/.</p>
+<p class="pg"></p>
+<aside>~0:30 (su demonstracija – +3–4 min., žr. skaidrę „Demonstracija“)
+
+Darbas – analizė ir projektas, programuoti nereikėjo. Bet norėjome įsitikinti, kad duomenų modelis ir funkcijos tikrai veikia. Todėl pagal fizinį modelį sukūrėme bandomąją PostgreSQL duomenų bazę su generuotais duomenimis ir įgyvendinome tris funkcijas bei ataskaitas.
+
+Viena komanda per kelias sekundes sukuria duomenų bazę ir patikrina viską: 16 duomenų taisyklių – nė vieno pažeidimo, 24 funkcijų pavyzdžiai ir 12 ataskaitų atvejų – rezultatai sutampa su laukiamais, o iš dviejų vienu metu pateiktų rezervacijų patvirtinama viena. Būtent iš šios duomenų bazės paimti testavimo atvejų pradiniai duomenys ir 2 priedo ataskaitų pavyzdžiai.
+
+Jei dėstytojas leidžia – parodome gyvai (skaidrė „Demonstracija“).</aside>
+</section>

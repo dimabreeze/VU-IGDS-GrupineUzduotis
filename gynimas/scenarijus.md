@@ -1,18 +1,18 @@
 # Gynimo scenarijus
 
-Darbo gynimo (2026-12-02) kalbos scenarijus. Pilna versija – apie 23 min. be demonstracijos, trumpa – 10 min. Skaidrės daromos pagal šį scenarijų: eilutė „Ekrane“ nusako tik tai, ką žiūrovas mato, o ne skaidrės dizainą. Būsena: pirmas variantas, 2026-11-30.
+Darbo gynimo (2026-12-02) kalbos scenarijus. Pilna versija – apie 23,5 min. be demonstracijos, trumpa – 10 min. Skaidrės daromos pagal šį scenarijų: eilutė „Ekrane“ nusako tik tai, ką žiūrovas mato, o ne skaidrės dizainą. Būsena: antras variantas (po Dmitrij pastabų), 2026-11-30.
 
 Sumanymas. Gynimas vyksta kaip užsakovo techninio projekto suderinimo posėdis. Sistema ekrane auga: duomenų srautų diagrama pradedama nuo mažiausios sistemos ir pildoma po kiekvieno scenarijaus. Skaidrėms naudojamos esamų diagramų kopijos, kuriose nereikalingi elementai pašalinti arba pritemdyti. Pradinė drobė vadinama „mažiausia sistema“: pirmojo diagramos varianto saugykloje nėra, yra tik pirmos dienos sąrašas „neįeina“ (`projektas/sprendimai.md`, 2026-11-18).
 
-A ir B – sąlyginiai kalbėtojai; 1, 8 ir 14 blokams reikia abiejų balsų.
+A – Antanas, B – Dmitrij (6 bloke – jo asmeninis pavyzdys); 1, 8 ir 14 blokams reikia abiejų balsų.
 
 Sistemos atsakymai kabutėse paimti iš ataskaitos ir iš `make local-tikrinti` išvesties (paleista 2026-11-30: 16 taisyklių be pažeidimų, 24 ir 12 atvejų sutampa, apie 8 s).
 
 ## 1. Arka
 
-Pradedame nuo Ganto diagramos: pagal užsakovo grafiką šią savaitę derinamas techninis projektas, todėl gynimas vyksta kaip tas posėdis. Parodome užsakovo šiandieną (du kanalai, viena lentelė) ir rinką, kurioje grąžinimo į kitą filialą nesiūlo niekas. Braižome mažiausią sistemą, kuri pakeistų „Excel“ lentelę, o šalia – sąrašą „neįeina“ su tuo pačiu grąžinimu. Posūkis: eilutę grąžiname, ir sistema ima augti – penki scenarijai, kiekvienas prideda blokų diagramoje ir kainuoja mums klaidą arba sąmoningą auką. Kulminacija – penktas scenarijus: pradžios scena pakartojama su sistema, be užrakto įrašomos abi rezervacijos, su užraktu – viena. Tada visas vaizdas, patikra bandomąja duomenų baze ir tai, kas bus po parašo. Pabaigoje išeiname iš vaidmens: tikros aštuonios darbo dienos, 106 sprendimai, Claude Code, prisipažinimas dėl apimties – ir prašome projektą patvirtinti.
+Pradedame nuo Ganto diagramos: pagal užsakovo grafiką šią savaitę derinamas techninis projektas, todėl gynimas vyksta kaip tas posėdis. Parodome užsakovo šiandieną (du kanalai, viena lentelė) ir rinką, kurioje grąžinimo į kitą filialą nesiūlo niekas. Braižome mažiausią sistemą, kuri pakeistų „Excel“ lentelę, o šalia – sąrašą „neįeina“ su tuo pačiu grąžinimu. Posūkis: eilutę grąžiname, ir sistema ima augti – penki scenarijai, kiekvienas prideda blokų diagramoje ir kainuoja mums klaidą, atsisakytą sprendimą arba sąmoningą auką. Kulminacija – penktas scenarijus: pradžios scena pakartojama su sistema, be užrakto įrašomos abi rezervacijos, su užraktu – viena. Tada visas vaizdas, patikra bandomąja duomenų baze ir tai, kas bus po parašo. Pabaigoje išeiname iš vaidmens: tikros aštuonios darbo dienos, 106 sprendimai, Claude Code, prisipažinimas dėl apimties – ir prašome projektą patvirtinti.
 
-## 2. Scenarijus (apie 23 min. be demonstracijos)
+## 2. Scenarijus (apie 23,5 min. be demonstracijos)
 
 ### 0. Kvietimas į posėdį – 0:45 – A
 
@@ -114,7 +114,7 @@ Buvo ir kompromisas. Grąžinimo filialas pasirenkamas rezervuojant, o ne grąž
 
 **Perėjimas.** „Motociklas būna užimtas ne tik tada, kai juo kas nors važiuoja.“
 
-### 5. „Motociklas servise“ – 1:15 – A
+### 5. „Motociklas servise“ – 1:30 – A
 
 **Tikslas.** Trys laikotarpių rūšys ir klaida duomenų srautų diagramoje.
 
@@ -122,29 +122,35 @@ Buvo ir kompromisas. Grąžinimo filialas pasirenkamas rezervuojant, o ne grąž
 
 Dabar turime tris laikotarpių rūšis: nuomą, techninę priežiūrą ir perkėlimą. Visoms taikomas tas pats užimtumo tikrinimas.
 
-Čia suklydome. Pirmame diagramos plane kiekvienas procesas pats skaitė nuomų, priežiūros ir perkėlimų saugyklas. Beveik visi srautai susikirto, diagrama tapo neįskaitoma. Perbraižėme – ir gavome daugiau nei tvarkingą paveikslą.
+Čia suklydome. Pirmame diagramos plane kiekvienas procesas pats skaitė nuomų, priežiūros ir perkėlimų saugyklas. Beveik visi srautai susikirto, diagrama tapo neįskaitoma. Ir tai buvo ne tik vaizdinis triukšmas. Pajutome, kad atsakomybė už užimtumo tikrinimą pasklido po visą sistemą ir mes prarandame procesų kontrolę.
 
-Dabar užimtumą tikrina tik procesas P1. Rezervacija, priežiūra ir perkėlimas siunčia jam motociklą ir laikotarpį ir gauna atsakymą. Taisyklė aprašyta vienoje vietoje, o ne keturiose, – ir vienoje funkcijoje, `tikrintiUzimtuma`.
+Persigrupavome ir užimtumo tikrinimą patikėjome vienam procesui – P1. Rezervacija, priežiūra ir perkėlimas siunčia jam motociklą ir laikotarpį ir gauna atsakymą. Taisyklė aprašyta vienoje vietoje, o ne keturiose, – ir vienoje funkcijoje, `tikrintiUzimtuma`.
+
+Pasaulyje, kuriame visi pamišę dėl mikroservisų, mus išgelbėjo vienas makroservisas.
 
 **Ekrane.** Duomenų srautų diagrama: atsiranda P4 ir DS6; paryškintos rodyklės iš P2, P4, P6 į P1 ir srautai iš DS5, DS6, DS7 į P1.
 
 **Perėjimas.** „Kol kas tikrinome tik motociklą. Dabar – klientą.“
 
-### 6. „Pažymėjimas baigiasi kelionės viduryje“ – 2:30 – B
+### 6. „Pažymėjimas baigiasi kelionės viduryje“ – 3:00 – B
 
-**Tikslas.** Kliento teisės tikrinimas, klaida dėl kategorijų lygio ir vienas pakeitimas, perėjęs per visus modelius.
+**Tikslas.** Kliento teisės tikrinimas, atsisakytas sprendimas dėl kategorijų apimties ir vienas pakeitimas, perėjęs per visus modelius.
 
 **B:** BMW F 900 R. Jam vairuoti reikia A kategorijos. Klientas ją turi ir nori motociklo nuo 2027-05-09 iki 2027-05-12.
 
 Rezervacijos dieną viskas tvarkoje. Bet jo A kategorija galioja iki 2027-05-10. Paskutines dvi dienas jis važiuotų be galiojančios kategorijos.
 
+Taip nutinka. Kartą pats nepastebėjau, kad mano pažymėjimas nebegalioja, – susigriebiau tik beveik po pusantro mėnesio. Norime, kad jūsų klientai pinigus leistų motociklų nuomai, o ne baudoms.
+
 Todėl tikriname visą nuomos laikotarpį, o ne rezervacijos dieną. Sistema atsako: „A kategorija galioja iki 2027-05-10, o nuoma baigiasi 2027-05-12“. Ekrane klientas mato būtent šį sakinį, su abiem datomis. Tai nefunkcinis reikalavimas NFR 1.3.2.4, ir jis galioja visiems atsisakymams, kuriuos šiandien girdite.
 
 Duomenų modelyje tam reikėjo vieno sprendimo: galiojimo datą saugome kiekvienai kategorijai atskirai.
 
-Čia buvo dar viena mūsų klaida. Pirmoje duomenų modelio versijoje kategorija turėjo lygį: A1 žemiau A2, A2 žemiau A. Sistema pati „žinojo“, kad A apima A2. Lygį išėmėme. Ką leidžia kategorija, nustato teisės aktai, ir skirtingose šalyse jie gali skirtis. Sistema jų nedubliuoja. Ji tikrina viena: ar pažymėjime yra būtent ta kategorija, kurios reikia modeliui. To kaina: registruojant pažymėjimą reikia pažymėti visas kategorijas, kurias jis suteikia. Klientas, turintis A, bet nepažymėjęs A2, gaus atsisakymą. Formoje apie tai primena užuomina.
+Vieno sprendimo čia atsisakėme. Iš pradžių sistema pati žinojo, kad A kategorija apima A2, A1 ir AM. Bet ką leidžia kategorija, nustato teisės aktai: jie keičiasi ir skirtingose šalyse gali skirtis. Sistema jų nedubliuoja. Ji tikrina viena: ar pažymėjime yra būtent ta kategorija, kurios reikia modeliui. Taip dalį atsakomybės perdavėme klientui: registruodamas pažymėjimą, jis pažymi visas kategorijas, kurias šis suteikia. Klientas, turintis A, bet nepažymėjęs A2, gaus atsisakymą. Kaina maža – viena užuomina formoje.
 
 Ir vėlesnis posūkis – po recenzijos. Pažymėjimo duomenis rezervuodamas įveda pats klientas, o dokumentą darbuotojas pamato tik filiale. Todėl dabar pažymėjimas tikrinamas du kartus: rezervuojant ir išduodant. Darbuotojas sutikrina dokumentą, prireikus pataiso duomenis, ir funkcija `tikrintiKlientoTeise` tikrina dar kartą.
+
+Taip, atrodytų, ką tik atsakomybę perdavėme klientui – ir iš karto pridėjome rankinio darbo darbuotojui. Deja, galutinė kontrolė turi likti filiale, ir be šio papildomo žingsnio neapsieisime.
 
 Šis vienas pakeitimas perėjo per visą projektą. Reikalavimas FR 1.2.3. Panaudos atvejų diagrama: PA9 įtraukia PA7. Duomenų srautų diagrama: naujas srautas iš P3 į DS4. Struktūrinė schema. Išdavimo formos aprašymas. Naujas TA2 žingsnis. Tokį pakeitimą galima atsekti, nes visur tie patys numeriai.
 
@@ -180,13 +186,15 @@ Ko nepadarėme. Svarstėme privalomą tarpą tarp nuomų ir jį atmetėme: ilgų
 
 **B:** Negaus. Jei abu paspaudžia „Patvirtinti rezervaciją“ tą pačią akimirką, abu patikrinimai įvyksta anksčiau, nei kuris nors spėja įrašyti. Abu mato: laisvas. Abu įrašo. Tas pats, kas su lentele, tik greičiau.
 
-**A:** Diagramoje to nepamatysi. Tai parodė bandomoji duomenų bazė: dvi rezervacijos tam pačiam 52 UVE, tas pats laikotarpis, vienu metu. Be užrakto įrašomos abi.
+**A:** Diagramoje to nepamatysi. Tai parodė bandomoji duomenų bazė: dvi rezervacijos tam pačiam 52 UVE, tas pats laikotarpis, vienu metu.
+
+*(Demonstracija: `make db-lygiagreti`. Išvestis komentuojama dviem dalimis: pirma „Be užrakto“, tada „Su užraktu“. Be demonstracijos ta pati išvestis rodoma skaidrėje.)*
+
+**A:** Be užrakto įrašytos abi. Du rezervacijų numeriai vienam motociklui.
 
 **B:** Sprendimas – užraktas. Funkcija tik tikrina. Transakciją valdo operacija: užrakina motociklo įrašą, tikrina, įrašo ir tik tada užraktą nuima. Antroji rezervacija palaukia, tikrina iš naujo ir jau mato pirmąją.
 
-*(Demonstracija: `make db-lygiagreti`. Be demonstracijos ta pati išvestis rodoma skaidrėje.)*
-
-**A:** Pirmam klientui – rezervacijos numeris. Antram – „Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)“. Tai reikalavimas NFR 1.3.3.3 ir testavimo atvejis TA4. Jis vykdomas automatizuotai: ranka tos pačios akimirkos nepagausi.
+**A:** Su užraktu pirmam klientui – rezervacijos numeris. Antram – „Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)“. Tai reikalavimas NFR 1.3.3.3 ir testavimo atvejis TA4. Jis vykdomas automatizuotai: ranka tos pačios akimirkos nepagausi.
 
 **B:** Pažiūrėkite į diagramą. Joje nieko naujo neatsirado. Užraktas nėra duomenų srautas, todėl duomenų srautų diagramoje jo nėra. Jis aprašytas 2.2.1 skyriuje, penkiais operacijos žingsniais.
 
@@ -194,15 +202,13 @@ Ko nepadarėme. Svarstėme privalomą tarpą tarp nuomų ir jį atmetėme: ilgų
 
 **Perėjimas.** „Sistema augo penkis kartus. Bet projektas – tai ir tai, ką iš jo išėmėme.“
 
-### 9. Ką išėmėme – 1:00 – B
+### 9. Ką išėmėme – 0:50 – B
 
 **Tikslas.** Sąmoningos aukos ir pirmosios versijos ribos.
 
 **B:** Kelis dalykus išėmėme sąmoningai.
 
 Nesėkmingų prisijungimų žurnalą ir paskyros blokavimą. Prisijungimą laikome bazine funkcija ir jo neprojektuojame. Vadinasi, diagramoje nebūtų proceso, kuris tą žurnalą pildytų. Esybių buvo penkiolika, liko keturiolika.
-
-Kliento gimimo datą. Sistema jos niekur nenaudoja, o nereikalingų asmens duomenų geriau nesaugoti.
 
 Mokėjimo faktą. Sistema apskaičiuoja kainą, baudą ir užstatą, bet pirmoje versijoje mokama filiale. Mokėjimas internetu – perspektyvinis reikalavimas PR 1.6.1.
 
@@ -262,17 +268,17 @@ Riziką mažina trys dalykai. Duomenų perkėlimas iš anksto išbandomas su len
 
 **Perėjimas.** „Čia posėdis baigiasi.“
 
-### 13. Kaip tai darėme iš tikrųjų – 1:45 – B, tada A
+### 13. Kaip tai darėme iš tikrųjų – 1:20 – B, tada A
 
-**Tikslas.** Išeiti iš vaidmens: tikros datos, apimtis, dirbtinis intelektas.
+**Tikslas.** Išeiti iš vaidmens: kaip dirbome iš tikrųjų, apimtis, dirbtinis intelektas.
 
 **B:** Trumpam grįžtame į auditoriją. „Brrrūm“ – išgalvota įmonė. O tai, kaip sistema augo, – ne.
 
-Darbą pradėjome 2026-11-18. Tą pačią dieną grąžinimą į kitą filialą išbraukėme, grąžinome ir sugalvojome buvimo vietos taisyklę. 2026-11-19 atsirado bandomoji duomenų bazė ir užraktas. 2026-11-20 – atsekamumo matrica ir kalbos patikra: 68 pastabos, šešias atmetėme. 2026-11-24 nusprendėme darbą daryti kaip tikrą projektą ir pervadinome užsakovą: senasis pavadinimas „MotoNuoma“ beveik sutapo su tikra įmone. 2026-11-28 – recenzijos pastabos. 2026-11-29 ataskaitą išsiuntėme.
+Darbą pradėjome lapkričio viduryje. Iš pradžių planavome remtis tuo, ką jau turėjome, – laboratorinio darbo ER diagramomis, logine ir fizine. Bet labai greitai grįžome į įprastą kūrimo ciklo ratą: analizė, projektavimas, patikra, pastabos – ir GOTO 1.
 
 Aštuonios darbo dienos. 57 pakeitimų įrašai saugykloje. 106 sprendimai žurnale, kiekvienas su data ir priežastimi. Viskas, ką šiandien pavadinome klaida ar posūkiu, ten užrašyta.
 
-**A:** Dirbome su Claude Code: jis tikrino nuoseklumą, kalbą ir recenzavo; sprendimus priėmėme mes. Recenzentas, kurio pastabas minėjome, – taip pat jis: paprašėme perskaityti darbą dėstytojo akimis.
+**A:** Dirbome su Claude Code: jis tikrino nuoseklumą, kalbą ir recenzavo; sprendimus priėmėme mes.
 
 Ir vienas prisipažinimas, tas pats, kurį parašėme lydraštyje. Į užduoties rėmus netilpome. Kai darbas įdomus, sunku sustoti per vidurį, o tą vidurį rasti kartais dar sunkiau.
 
@@ -299,18 +305,18 @@ Ir vienas prisipažinimas, tas pats, kurį parašėme lydraštyje. Į užduoties
 | 2 | 1:15 | 0:30 | Tik 8 svetainės ir eilutė apie grąžinimą į kitą filialą |
 | 3 | 1:15 | 0:40 | Be pažado „per dešimt minučių išaugs“ |
 | 4 | 3:15 | 2:15 | B dalis visa; iš A dalies palikti Perkėlimą ir TA1 |
-| 5–7 | 6:15 | 1:15 | Vienas blokas „Dar trys scenarijai“, tekstas po lentele |
+| 5–7 | 7:00 | 1:15 | Vienas blokas „Dar trys scenarijai“, tekstas po lentele |
 | 8 | 2:15 | 1:30 | Be demonstracijos, išvestis skaidrėje |
-| 9 | 1:00 | 0 | Vienas sakinys 10 bloke: „keturi perspektyviniai reikalavimai laukia antros versijos“ |
+| 9 | 0:50 | 0 | Vienas sakinys 10 bloke: „keturi perspektyviniai reikalavimai laukia antros versijos“ |
 | 10 | 1:30 | 0:50 | Skaičiai ir vienas sakinys apie matricą, be eilutės PA9 |
 | 11 | 1:15 | 0:30 | Trys skaičiai ir „tai ne realizacija“ |
 | 12 | 1:00 | 0:20 | Paleidimas ir staigus perėjimas |
-| 13 | 1:45 | 0:35 | 8 dienos, 106 sprendimai, Claude Code, prisipažinimas |
+| 13 | 1:20 | 0:35 | 8 dienos, 106 sprendimai, Claude Code, prisipažinimas |
 | 14 | 0:20 | 0:10 | Be pakeitimų |
 
 Iš viso – apie 10 min. Sutrumpinto 5–7 bloko tekstas:
 
-**A:** Sistema augo dar tris kartus. Techninė priežiūra tapo laikotarpiu, o ne būsena, ir užimtumą dabar tikrina vienas procesas P1. Vairuotojo pažymėjimo kategorija turi galioti visą nuomos laikotarpį ir tikrinama du kartus: rezervuojant ir išduodant. Kaina ir bauda skaičiuojamos pagal tarifą, galiojusį rezervacijos dieną, – tą patį, kurį klientas matė patvirtinime. Kiekvienas iš šių sprendimų prasidėjo nuo mūsų klaidos; jos visos užrašytos ataskaitoje ir sprendimų žurnale.
+**A:** Sistema augo dar tris kartus. Techninė priežiūra tapo laikotarpiu, o ne būsena, ir užimtumą dabar tikrina vienas procesas P1. Vairuotojo pažymėjimo kategorija turi galioti visą nuomos laikotarpį ir tikrinama du kartus: rezervuojant ir išduodant. Kaina ir bauda skaičiuojamos pagal tarifą, galiojusį rezervacijos dieną, – tą patį, kurį klientas matė patvirtinime. Nė vieno iš šių sprendimų nepriėmėme iš pirmo karto; kaip prie jų priėjome, užrašyta ataskaitoje ir sprendimų žurnale.
 
 Jei skiriama 30–40 min.: demonstracijos 8 ir 11 blokuose ir trys funkcijų kvietimai.
 
@@ -342,6 +348,8 @@ Silpnos vietos ir trumpi atsakymai:
 | Kokia komanda slypi už 9 programavimo savaičių | „Darbai iš dalies lygiagretūs: duomenų bazė – 4 savaitės, serveris – 8, sąsaja – 7. Komandos dydžio ir sąnaudų neskaičiavome.“ | 1.1.5; nėra duomenų |
 | „Tarifo ID“ lentelėje „Nuoma“ | „Jį galima išvesti iš modelio ir rezervacijos datos. Saugome kaip užfiksuotą faktą: tai tarifas, kurį klientas matė. Atitiktį tikrina taisyklė 2.2.2 skyriuje.“ | 1.5.2, 2.2.2; kaip nukrypimas ataskaitoje neįvardyta |
 | „Filialo ID“ lentelėje „Motociklas“ | „Naujas motociklas turi filialą dar iki pirmos nuomos, todėl iš istorijos jo išvesti negalima – kaip ir ridos.“ | pagal analogiją su „Rida“ (1.5.2); tiesiogiai neužrašyta |
+| Kas recenzavo darbą | „Claude Code: paprašėme perskaityti darbą dėstytojo akimis. Kiekvieną pastabą svarstėme patys.“ | žurnalas 2026-11-28, 2026-11-30; `.claude/agents/recenzentas.md` |
+| Ar „makroservisas“ reiškia monolitinę architektūrą | „Ne. P1 – duomenų srautų diagramos procesas, o ne diegimo vienetas. Architektūros stiliaus ataskaitoje nesirenkame.“ | 1.5.1; siūlymas, reikia sutarti |
 | Silpniausia vieta | „Administratoriaus dalis: PA16–PA22 neturi atskirų testavimo atvejų, ataskaitos neturi maketo.“ | 1 priedas, 3.1.2; siūlymas, reikia sutarti |
 
 ## 5. Faktai ir šaltiniai
@@ -359,26 +367,38 @@ Silpnos vietos ir trumpi atsakymai:
 | Perkėlimas, PA22, P6, DS7; filialų balanso ataskaita | 1.4, 1.5.1; žurnalas 2026-11-18, 2026-11-28 |
 | Techninė priežiūra – laikotarpis; pirmasis duomenų srautų diagramos planas neįskaitomas; užimtumą tikrina tik P1 | žurnalas 2026-11-18, 2026-11-19; 1.5.1 |
 | F 900 R: A kategorija galioja iki 2027-05-10, nuoma 2027-05-09 – 2027-05-12, atsisakymo tekstas | 2.2.1, TA2 (3 žingsnis), EKRANAS02 |
-| Kategorijos lygis A1 < A2 < A išimtas; užuomina formoje | žurnalas 2026-11-18; 1.5.2; 2.3.2 |
+| Pojūtis, kad atsakomybė už užimtumo tikrinimą pasklido po sistemą; juokas apie makroservisą | Dmitrij pastabos 2026-11-30; žurnale užrašytas tik diagramos neįskaitomumas |
+| Asmeninis pavyzdys: pažymėjimas nebegaliojo beveik pusantro mėnesio | Dmitrij žodžiai, 2026-11-30 |
+| Atsisakyta kategorijų apimties sistemoje (žurnale – atributas „Lygis“, A1 < A2 < A; kategorija AM – klasifikatoriuje); užuomina formoje | žurnalas 2026-11-18; 1.5.2; 2.3.2 |
 | Tikrinimas išduodant ir pakeitimų grandinė | žurnalas 2026-11-28 |
 | G 310 R: 10:00 → 13:00, pakopos 10 / 25 / 60 €, 145 €, pradžia 13:20, 1 para vietoj 2 | 2.2.1, TA3, EKRANAS04; funkcijų testų atvejai S1, S2 |
 | Kontrolinio taško radinys, ryšys „įkainojama“, nekeičiamas tarifas | žurnalas 2026-11-19; 1.5.2 |
 | Privalomas tarpas tarp nuomų atmestas; PR 1.6.4; galutinės kainos saugojimas | žurnalas 2026-11-19; 1.6; 2.2.2 |
 | Užraktas, 5 operacijos žingsniai, NFR 1.3.3.3, TA4; užraktas – ne duomenų srautas | 2.2.1, 1.3.3, 3.2 |
-| Be užrakto įrašomos abi rezervacijos, su užraktu – viena; demonstracija su 52 UVE; atsakymo tekstas | žurnalas 2026-11-19; `db/lygiagreti_rezervacija.sh`; paleista 2026-11-30 |
-| Išimta: prisijungimų žurnalas (15 → 14 esybių), gimimo data, mokėjimo faktas | žurnalas 2026-11-18, 2026-11-28; 1.1.2 |
+| Be užrakto įrašomos abi rezervacijos, su užraktu – viena; demonstracija su 52 UVE (pirma be užrakto, tada su užraktu); atsakymo tekstas | žurnalas 2026-11-19; `db/lygiagreti_rezervacija.sh`; paleista 2026-11-30 |
+| Išimta: prisijungimų žurnalas (15 → 14 esybių), mokėjimo faktas | žurnalas 2026-11-18, 2026-11-28; 1.1.2 |
 | 5 FR, 14 NFR, 4 PR, 22 PA; duomenų srautų diagramoje 3 išorės objektai, 7 procesai, 8 saugyklos, 50 srautų; 16 esybių, 18 lentelių, 5 ekranai, 4 TA | 1.2–1.6, 2.2.2, 2.3.2, 3.2 |
 | Matricos eilutė PA9 | 1 priedas |
 | 16 / 24 / 12, apie 8 s; duomenų bazė – ne ataskaitos dalis; duomenų bazių valdymo sistema nepasirinkta | žurnalas 2026-11-19, 2026-11-28; 2.2.2; paleista 2026-11-30 |
-| 8 darbo dienos, 57 pakeitimų įrašai, 106 sprendimai; 68 kalbos pastabos, 6 atmestos; pervadinimas | žurnalas; `git log` |
-| Formuluotė apie Claude Code; prisipažinimas dėl apimties | žurnalas 2026-11-30; `lydrastis.md` |
+| Pradinis planas – remtis laboratorinio darbo ER diagramomis; tą pačią dieną jos tapo idėjų šaltiniu, o ne pagrindu | žurnalas 2026-11-18 |
+| 8 darbo dienos, 57 pakeitimų įrašai, 106 sprendimai | žurnalas; `git log` |
+| Formuluotė apie Claude Code; prisipažinimas dėl apimties | žurnalas 2026-11-30; lydraštis dėstytojui (2026-11-29) |
 
-## 6. Atviri klausimai
+## 6. Sutarta ir ką prisiminti
 
-1. **8 blokas.** Žurnale sprendimas dėl užrakto užrašytas anksčiau nei bandymas duomenų bazėje, ir niekur nepasakyta, kad iš pradžių patikrinimą laikėme pakankamu. Todėl tekste – „Atrodytų…“ ir „tai parodė bandomoji duomenų bazė“. Jei iš tikrųjų suklydome ir tai pamatėme duomenų bazėje, galima pateikti kaip klaidą.
-2. **Recenzentas.** 13 bloke tiesiai pasakyta, kad recenzentas – Claude Code (pagal `projektas/HANDOFF.md`). Ar taip paliekame?
-3. **1 bloko scena** – 1.1.1 skyriaus problemos iliustracija, o ne dokumentuotas atvejis.
-4. **Mobilioji programėlė ir silpniausia vieta.** Abi formuluotės pasiūlytos rengiant scenarijų, ataskaitoje jų nėra.
-5. **Trys kalendoriai.** Bandomųjų duomenų pavyzdžiai datuoti 2027 m. geguže, t. y. iki paleidimo 2027-06-07. 4 bloke vieną kartą pasakyta „bandomieji duomenys“; šiam klausimui reikia būti pasiruošus.
-6. **Terminas 2026-11-23.** 13 bloke jis neminimas. Ar reikia?
-7. **Kas A ir kas B.**
+Sutarta 2026-11-30 (klausimai, dėl kurių pastabų nebuvo, laikomi priimtais):
+
+- **Kalbėtojai.** A – Antanas, B – Dmitrij.
+- **8 blokas.** Žurnale sprendimas dėl užrakto užrašytas anksčiau nei bandymas duomenų bazėje, ir niekur nepasakyta, kad iš pradžių patikrinimą laikėme pakankamu. Todėl tekste – „Atrodytų…“ ir „tai parodė bandomoji duomenų bazė“, o ne „suklydome“.
+- **Demonstracija.** `db/lygiagreti_rezervacija.sh` pirma rodo bandymą be užrakto, tada su užraktu – kaip 8 bloko tekste.
+- **Recenzentas.** 13 bloke jis neįvardijamas; į klausimą „kas recenzavo“ atsakoma pagal 4 skyriaus lentelę.
+- **1 bloko scena** – 1.1.1 skyriaus problemos iliustracija, o ne dokumentuotas atvejis.
+- **Mobilioji programėlė ir silpniausia vieta.** Abi formuluotės pasiūlytos rengiant scenarijų, ataskaitoje jų nėra.
+- **Terminas 2026-11-23** 13 bloke neminimas.
+- **13 bloko skaidrė.** Tikslių datų tekste nebėra, todėl datų juosta 2026-11-18 – 2026-11-29 lieka ekrane: 0 bloke pažadame pasakyti, kada dirbome patys.
+- **Juokas apie mikroservisus.** „Mikroservisai“ – šnekamoji forma; norminis terminas – „mikropaslaugos“.
+
+Ką prisiminti:
+
+- **Trys kalendoriai.** Bandomųjų duomenų pavyzdžiai datuoti 2027 m. geguže, t. y. iki paleidimo 2027-06-07. 4 bloke vieną kartą pasakyta „bandomieji duomenys“; šiam klausimui reikia būti pasiruošus.
+- **Kategorija AM.** Žurnale (2026-11-18) lygis užrašytas kaip A1 < A2 < A, be AM; 6 bloko sakinys „A kategorija apima A2, A1 ir AM“ remiasi kategorijų klasifikatoriumi (1.5.2) ir Dmitrij žodžiais.

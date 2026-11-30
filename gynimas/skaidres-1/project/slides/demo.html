@@ -1,0 +1,19 @@
+<section id="demo" class="alt">
+<div class="head">
+<p class="eyebrow backup">Atsarginė skaidrė · jei leis laikas</p>
+<h2>Demonstracija</h2>
+</div>
+<p class="code">make local-tikrinti <span class="c"># visos patikros, ~8 s</span><br>make db-up &amp;&amp; make db-psql<br>SET motonuoma.dabar = '2026-11-19 12:00';<br>SELECT * FROM "tikrintiUzimtuma"(22, '2027-05-05 10:00', '2027-05-08 10:00', 1, 2);<br>SELECT * FROM "tikrintiKlientoTeise"(33, 8, '2027-05-12 11:00');<br>SELECT * FROM "skaiciuotiKaina"(631, '2026-11-12 13:00');<br>\q<br>make db-lygiagreti <span class="c"># dvi rezervacijos vienu metu</span></p>
+<p class="small">Laukiama: „Motociklą reikia grąžinti į filialą Vilnius, nes 2027-05-12 10:00 ten prasideda kita jo nuoma“ · „Vairuotojo pažymėjime nėra A kategorijos“ · 145.00 / 25.00 · antram klientui „Motociklas užimtas…“</p>
+<p class="pg"></p>
+<aside>DEMONSTRACIJA · 3–4 min. Prieš gynimą: open -a OrbStack, make db-up (duomenų bazė turi jau veikti), terminale padidintas šriftas.
+
+1. make local-tikrinti – „Viena komanda sukuria tuščią duomenų bazę, įkelia schemą, duomenis ir funkcijas ir paleidžia visas patikras.“ Parodyti eilutes „Gerai: …“.
+2. make db-psql, tada SET motonuoma.dabar = '2026-11-19 12:00'; – „Duomenų būsena užfiksuota 2026-11-19 12:00.“
+3. tikrintiUzimtuma(22, …, 1, 2) – Honda CB500 Hornet (52 UVE): paimti Vilniuje ir grąžinti Kaune 2027-05-05 – 05-08 (filialai: 1 – Vilnius, 2 – Kaunas, 3 – Klaipėda). Atsakymas: grąžinti reikia į Vilnių, nes 2027-05-12 ten prasideda kita nuoma. Pakeitus paskutinį argumentą į 1 (grąžinimas į tą patį filialą) – laisvas.
+4. tikrintiKlientoTeise(33, 8, …) – klientas turi tik A1 kategoriją, o Ducati Panigale V2 (44 CBG) reikia A: „Vairuotojo pažymėjime nėra A kategorijos“.
+5. skaiciuotiKaina(631, …) – G 310 R: 2 paros × 60 € + 25 € bauda = 145 €.
+6. \q ir make db-lygiagreti – su užraktu antras klientas gauna „Motociklas užimtas“, be užrakto (tik palyginimui) abi rezervacijos įrašomos.
+
+Jei kas nors nepavyksta – nedelsti, grįžti į skaidrę „Patikrinta veikiančia duomenų baze“: ten tie patys rezultatai.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="lygiagreti" class="alt">
+<div class="split">
+<div class="col">
+<div class="head">
+<p class="eyebrow">NFR 1.3.3.3</p>
+<h2>Dvi rezervacijos tą pačią akimirką</h2>
+</div>
+<p class="point">Du klientai vienu metu rezervuoja tą patį motociklą tam pačiam laikotarpiui.</p>
+<p class="point">Rezervuojant motociklo įrašas <b>užrakinamas</b>: antroji operacija palaukia ir gauna atsakymą „Motociklas užimtas“.</p>
+<p class="point">Patvirtinama <b>tik viena</b> rezervacija – dvigubų rezervacijų nėra.</p>
+</div>
+<img class="fig" src="/_blob/1346c0bfb4d2cc0c1bac028ca4f30137" alt="Lygiagreti rezervacija: antroji operacija laukia, kol baigsis pirmoji, ir gauna atsakymą „Motociklas užimtas“" style="width:900px;height:650px">
+</div>
+<p class="pg"></p>
+<aside>~0:45
+
+Pagrindinė užsakovo problema – dvigubos rezervacijos. Jų negalima pašalinti vien tikrinant užimtumą: jei du klientai paspaudžia „Rezervuoti“ tą pačią akimirką, abu patikrinimai gali pamatyti, kad motociklas laisvas.
+
+Todėl rezervuojant motociklo įrašas užrakinamas: antroji operacija palaukia, kol pirmoji baigsis, tada patikrina iš naujo ir gauna atsakymą „Motociklas užimtas“. Taip įgyvendinamas NFR 1.3.3.3 – patvirtinama tik viena rezervacija. Tai tikrina ir testavimo atvejis TA4.</aside>
+</section>

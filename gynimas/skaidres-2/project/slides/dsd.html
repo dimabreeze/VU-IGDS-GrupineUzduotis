@@ -1,0 +1,31 @@
+<section id="dsd" class="alt">
+<div class="split">
+<div class="col">
+<div class="head">
+<p class="eyebrow">Duomenų srautų diagrama, 0 lygis</p>
+<h2>Užimtumą tikrina tik vienas procesas</h2>
+</div>
+<p class="point"><b>E</b> – išorinės esybės, <b>P</b> – procesai, <b>DS</b> – saugyklos</p>
+<p class="point step fragment" data-fragment-index="1"><b>1</b> Klientas (E1) rezervuoja 52 UVE – P2</p>
+<p class="point step fragment" data-fragment-index="2"><b>2</b> P2 klausia P1: ar laisvas ir kur bus?</p>
+<p class="point step fragment" data-fragment-index="3"><b>3</b> Patvirtinta nuoma – į DS5 Nuomos</p>
+<p class="point">Rezervacija, keitimas, priežiūra ir perkėlimas kreipiasi į <b>P1</b> – taisyklė gyvena vienoje vietoje.</p>
+</div>
+<div class="ovl" style="width:980px;height:690px">
+<img class="fig" src="/_blob/2d77d61169a1255a9b15998f918335a8" alt="Duomenų srautų diagrama: išorinės esybės E1–E3, procesai P1–P7, saugyklos DS1–DS8" style="width:980px;height:690px">
+<div class="dstep fragment" data-fragment-index="1"><svg aria-label="1 žingsnis: E1 Klientas siunčia rezervaciją procesui P2" width="980" height="690" viewBox="0 0 980 690"><path d="M392 451 Q352 461 350 471" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-opacity="0.85"/><path d="M392 451 Q352 461 350 471" fill="none" stroke="#0F766E" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/><polygon points="354,454 360,478 338,473" fill="#0F766E"/></svg></div>
+<div class="dstep fragment" data-fragment-index="2"><svg aria-label="2 žingsnis: P2 kreipiasi į P1, kuris tikrina užimtumą" width="980" height="690" viewBox="0 0 980 690"><path d="M353 403 Q468 333 568 394" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-opacity="0.85"/><path d="M353 403 Q468 333 568 394" fill="none" stroke="#0F766E" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/><polygon points="583,403 558,401 570,382" fill="#0F766E"/></svg></div>
+<div class="dstep fragment" data-fragment-index="3"><svg aria-label="3 žingsnis: patvirtinta nuoma įrašoma į DS5 Nuomos" width="980" height="690" viewBox="0 0 980 690"><path d="M305 376 Q295 314 354 306" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-opacity="0.85"/><path d="M305 376 Q295 314 354 306" fill="none" stroke="#0F766E" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/><polygon points="371,304 351,317 348,296" fill="#0F766E"/></svg></div>
+</div>
+</div>
+<p class="pg"></p>
+<aside>~1:15 · 3 paspaudimai: 52 UVE kelias per diagramą.
+
+Duomenų srautų diagrama – vienas, nulinis lygis: trys išorinės esybės, septyni procesai ir aštuonios duomenų saugyklos.
+
+Sekime mūsų herojų. Pirmas paspaudimas: klientas rezervuoja 52 UVE – užklausa ateina į procesą P2. Antras: P2 pats užimtumo netikrina, o klausia proceso P1 – ar motociklas laisvas ir kur jis tuo metu bus. Trečias: tik gavus patvirtinimą nuoma įrašoma į saugyklą DS5.
+
+Svarbiausias sprendimas: motociklo užimtumą tikrina tik procesas P1, o rezervacija, jos keitimas, techninė priežiūra ir perkėlimas kreipiasi į jį. Taip užimtumo taisyklė aprašyta vienoje vietoje ir negali „išsiskirti“ skirtinguose procesuose.
+
+Loginėje ER diagramoje yra 16 esybių (Chen notacija), fiziniame modelyje – 18 lentelių; jos – atsarginėse skaidrėse, jei bus klausimų.</aside>
+</section>

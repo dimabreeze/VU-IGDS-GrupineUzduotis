@@ -1,6 +1,6 @@
 # Perdavimo užrašai: IGDS kursinis darbas – Motociklų nuomos IS
 
-Data: 2026-11-29. Atlikti visi 16 plano žingsnių, abu kontroliniai taškai, sukurta bandomoji duomenų bazė (PostgreSQL 19, išgalvoti duomenys, Docker) ir padarytos pataisos po recenzijos (2026-11-21 – 2026-11-29, santrauka – 6 skyriuje). Ataskaita surinkta (`ataskaita/Brrrum_IS_ataskaita.docx` ir `.pdf`). Toliau – **gynimas 2026-11-30 – 2026-12-06 savaitę** (pasiruošti padeda agentas `gynimo-ruosejas`).
+Data: 2026-11-30. Atlikti visi 16 plano žingsnių, abu kontroliniai taškai, sukurta bandomoji duomenų bazė (PostgreSQL 19, išgalvoti duomenys, Docker) ir padarytos pataisos po recenzijos (2026-11-21 – 2026-11-29, santrauka – 6 skyriuje). Ataskaita surinkta (`ataskaita/Brrrum_IS_ataskaita.docx` ir `.pdf`). Toliau – **gynimas 2026-12-02 (trečiadienis)**: skaidrės, klausimai – `gynimas/` (pasiruošti padeda agentas `gynimo-ruosejas`).
 
 Šis failas skirtas naujai Claude Code sesijai: jame yra viskas, ko reikia darbui tęsti be pokalbio istorijos. Pirmiausia perskaityk jį visą, paskui `planas.md` ir `sprendimai.md` (abu – šiame aplanke) ir `CLAUDE.md` šakniniame aplanke. Sprendimai ir jų priežastys išsamiai aprašyti `sprendimai.md`; čia – tik svarbiausia ir tai, ko ten nėra.
 
@@ -46,7 +46,7 @@ Data: 2026-11-29. Atlikti visi 16 plano žingsnių, abu kontroliniai taškai, su
 
 ## 4. Saugyklos struktūra
 
-Aplankai pagal paskirtį (nuo 2026-11-29; atitikmenys „buvo → dabar“ – `sprendimai.md`, 2026-11-29): `artefaktai/` – darbo turinys, `db/` – bandomoji duomenų bazė, `irankiai/` – visi scenarijai, `ataskaita/` – ataskaita, `projektas/` – planas, sprendimų žurnalas ir šis failas.
+Aplankai pagal paskirtį (nuo 2026-11-29; atitikmenys „buvo → dabar“ – `sprendimai.md`, 2026-11-29): `artefaktai/` – darbo turinys, `db/` – bandomoji duomenų bazė, `irankiai/` – visi scenarijai, `ataskaita/` – ataskaita, `gynimas/` – gynimo medžiaga (nuo 2026-11-30), `projektas/` – planas, sprendimų žurnalas ir šis failas.
 
 | Kelias | Kas tai |
 |---|---|
@@ -66,8 +66,9 @@ Aplankai pagal paskirtį (nuo 2026-11-29; atitikmenys „buvo → dabar“ – `
 | `artefaktai/15-ganto-diagrama.*` | Ganto diagrama (1.1.5), projekto pradžia 2026-09-28 |
 | `artefaktai/16-atsekamumo-matrica.md` | Atsekamumo matrica: A (PA1–PA22), B (14 NFR), C (atvirkštinės patikros); A ir B – „1 priedas“ |
 | `db/` | `schema.sql`, `duomenys.sql` (generuoja `generuoti_duomenis.py`, rankomis neredaguoti), `patikra.sql` (16 patikrų), `funkcijos.sql`, `funkciju_testai.sql` (24 atvejai), `ataskaitos.sql`, `ataskaitu_testai.sql` (12), `ataskaitu_pavyzdziai.sql`, `lygiagreti_rezervacija.sh`, `docker-compose.yml` |
-| `irankiai/` | `surinkti.py` (`.docx` surinkimas), `word.sh` (Word: laukai, turinys, PDF), `pdf_nuorodos.swift` (PDF vidinės nuorodos), `ikona.swift` (failų piktogramos po paveikslais), `iliustracijos.py`, `ataskaitu_pdf.py` ir `pdf_png.swift` (ataskaitų pavyzdžiai), `eksportuoti_dizaina.mjs` (maketų PNG) |
+| `irankiai/` | `surinkti.py` (`.docx` surinkimas), `word.sh` (Word: laukai, turinys, PDF), `pdf_nuorodos.swift` (PDF vidinės nuorodos), `ikona.swift` (failų piktogramos po paveikslais), `iliustracijos.py`, `ataskaitu_pdf.py` ir `pdf_png.swift` (ataskaitų pavyzdžiai), `eksportuoti_dizaina.mjs` (maketų PNG), `skaidriu_perziura.py` (gynimo skaidrių peržiūra) |
 | `ataskaita/` | `ataskaita.md` (tekstas), `sablono-kopija.docx`, `Brrrum_IS_ataskaita.docx` ir `.pdf` (surenkami, rankomis netaisyti) |
+| `gynimas/` | Gynimo medžiaga (į ataskaitą neįeina): dviejų skaidrių versijų šaltiniai (`skaidres-1/`, `skaidres-2/` „Dvi kelionės“ – per visą pristatymą sekamas motociklas 52 UVE; skaidrės kuriamos „Claude“ skaidrių artefaktuose, nuorodos – `gynimas/README.md`), `vaizdai.json`, `gynimo-klausimai.html`, `scenarijus.md` (gynimo kalbos scenarijus, pagal jį daromos skaidrės), `lydrastis.md`; peržiūra – `irankiai/skaidriu_perziura.py` |
 | `saltiniai/` | Šablonas, laboratorinio darbo ER, dėstytojo priimti PAD, DSD ir Ganto pavyzdžiai, skaidrės (nekeisti) |
 | `.claude/agents/` | Pagalbiniai agentai (nuo 2026-11-27; nurodymai ir ataskaitos lietuviškai, rusiškai – tik jei užduotyje to aiškiai paprašyta). Tik skaito: `auditorius` (kopijų nuoseklumas), `recenzentas` (dėstytojo akimis), `gynimo-ruosejas` (klausimai gynimui), `redaktorius` (lietuvių kalba). `tikrintojas` paleidžia `make` patikras ir surinkimą, šaltinių netaiso. `vykdytojas` perkelia jau priimtą sprendimą į visas kopijas savo worktree (šaka nuo `main`; nekomituoti pagrindinio aplanko pakeitimai ten nepatenka). Niekas iš jų nekomituoja ir nesiunčia |
 
@@ -104,6 +105,7 @@ Pataisos (išsamiai – `sprendimai.md`):
 - 2026-11-24 – 11-25: TA „Pradiniai duomenys“ ir „Sąlygos po“ – sąrašais, su lentelėmis ir susijusiomis lentelėmis; užsakovas pervadintas į UAB „Brrrūm“; be nuorodų į šabloną; duomenų bazė perkelta į PostgreSQL 19.
 - 2026-11-27 – 11-28: pagalbiniai agentai; recenzento pastabos: pažymėjimas tikrinamas ir išduodant (PA9 «include» PA7, srautas P3 → DS4, TA2 6 žingsnis), PA21 ataskaitų turinys ir funkcijos (`db/ataskaitos.sql`, „2 priedas“), pastraipa „Kodėl ne paruošta SaaS sistema“, staigus perėjimas ir duomenų perkėlimas iš „Excel“ (Ganto 5.2 prieš paleidimą), nuomos būsenų perėjimai, Motociklo tipo „Pavadinimas EN“, pašalinti Kategorijos „Aprašymas“ ir Kliento „Gimimo data“, didesnės ER ir DSD, gulsti puslapiai siauromis paraštėmis.
 - 2026-11-29: reikalavimo lentelėje – numeris be „Nr.“; taisyklė „filialo darbuotojas visada priskirtas filialui“ (patikra Nr. 16); panaudos atvejų ovaluose – PA numeriai; Ganto diagrama pastumta savaite; saugyklos aplankai pertvarkyti (4 skyrius); patikrintos visos ataskaitos nuorodos ir pataisyta PDF nuorodų paskirties vieta; šaltinių sąrašas numeruojamas [1], [2], …; šis failas išverstas į lietuvių kalbą ir sutrumpintas.
+- 2026-11-30: gynimas paskirtas 2026-12-02; gynimo medžiaga – naujame aplanke `gynimas/` (dvi skaidrių versijos, klausimai, lydraštis); gynimo kalbos scenarijus – `gynimas/scenarijus.md` (gynimas kaip techninio projekto suderinimo posėdis).
 
 ## 7. Techninės pastabos
 

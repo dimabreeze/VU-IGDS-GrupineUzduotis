@@ -1,0 +1,83 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T17:45:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Brrrūm IS gynimas – dvi kelionės",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "dvi-keliones",
+    "dalis-analize",
+    "problema",
+    "analogai",
+    "skirtumai",
+    "reikalavimai",
+    "pa",
+    "gantas",
+    "dalis-projektas",
+    "dsd",
+    "taisykle",
+    "funkcijos",
+    "pavelavimas",
+    "lygiagreti",
+    "dizainas",
+    "dalis-patikra",
+    "testai",
+    "patikra",
+    "zurnalas",
+    "pabaiga",
+    "demo",
+    "sutapimas",
+    "loginis-er",
+    "fizinis-er",
+    "struktura",
+    "tvarkarastis",
+    "ataskaita"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Įžanga: kas mes ir dvi kelionės – motociklo 52 UVE ir mūsų.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Analizė: užsakovo problemos, analogai, reikalavimai, panaudos atvejai ir projekto grafikas.",
+      "start": "dalis-analize"
+    },
+    "s3": {
+      "description": "Projektas: 52 UVE kelias per duomenų srautus, buvimo vietos taisyklė, funkcijos ir ekranai.",
+      "start": "dalis-projektas"
+    },
+    "s4": {
+      "description": "Patikra: testavimo atvejai, bandomoji duomenų bazė, mūsų darbo žurnalas ir atsekamumo matrica.",
+      "start": "dalis-patikra"
+    },
+    "s5": {
+      "description": "Atsarginės skaidrės: demonstracija ir išsamios diagramos klausimams.",
+      "start": "demo"
+    }
+  },
+  "faces": {
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "instrument-sans": {
+      "family": "Instrument Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

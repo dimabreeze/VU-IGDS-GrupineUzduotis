@@ -2,8 +2,8 @@
 # Motociklų nuomos IS: dviejų vienu metu pateiktų rezervacijų pavyzdys (NFR 1.3.3.3, artefaktai/12-funkcijos.md).
 # Du klientai per dvi atskiras sesijas rezervuoja tą patį motociklą tam pačiam laikotarpiui. Funkcija "rezervuoti"
 # (db/funkcijos.sql) po patikrinimų palaukia 3 s, kad antroji sesija spėtų pradėti tikrinimą.
-#   1) su užraktu: antroji sesija laukia, kol pirmoji baigs transakciją, ir gauna „Motociklas užimtas“;
-#   2) be užrakto: abi sesijos nemato viena kitos rezervacijos ir abi ją įrašo – taip būtų be užrakto.
+#   1) be užrakto (tik palyginimui): abi sesijos nemato viena kitos rezervacijos ir abi ją įrašo;
+#   2) su užraktu (taip veikia sistema): antroji sesija laukia, kol pirmoji baigs transakciją, ir gauna „Motociklas užimtas“.
 # Įrašytos rezervacijos po kiekvieno bandymo ištrinamos.
 #
 # Prisijungimas – PostgreSQL aplinkos kintamaisiais (PGHOST, PGPORT, PGUSER, PGDATABASE, PGPASSWORD), pvz.,
@@ -29,5 +29,5 @@ bandymas() {
     psql -X -q -c "DELETE FROM \"Nuoma\" WHERE \"Motociklo ID\" = 22 AND \"Planuojama pradžia\" = '2027-05-05 10:00'"
 }
 
-bandymas "Su užraktu (taip veikia sistema)" true
 bandymas "Be užrakto (tik palyginimui)" false
+bandymas "Su užraktu (taip veikia sistema)" true

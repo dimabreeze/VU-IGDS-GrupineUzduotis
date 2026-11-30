@@ -1,0 +1,46 @@
+<section id="funkcijos" class="alt">
+<div class="head">
+<p class="eyebrow">Detalus projektavimas, 2.2.1</p>
+<h2>Trys funkcijos saugo verslo taisykles</h2>
+</div>
+<div class="grid3">
+<div class="card" style="--i:0">
+<div class="mini">
+<svg aria-label="Klientas nori paimti motociklą Vilniuje ir grąžinti Kaune, bet 05-12 Vilniuje prasideda kita nuoma" width="470" height="150" viewBox="0 0 470 150"><path d="M372 96 L92 96" fill="none" stroke="#B91C1C" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/><polygon points="70,96 90,86 90,106" fill="#B91C1C"/><path d="M218 82 L246 110 M246 82 L218 110" stroke="#B91C1C" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="96" r="22" fill="#0F766E" fill-opacity="0.15"/><circle cx="46" cy="96" r="10" fill="#0F766E"/><circle cx="400" cy="96" r="22" fill="#0F766E" fill-opacity="0.15"/><circle cx="400" cy="96" r="10" fill="#0F766E"/></svg>
+<p class="mini-l" style="left:0px;top:118px;width:140px">Kaunas</p>
+<p class="mini-l" style="left:340px;top:118px;width:130px;text-align:right">Vilnius</p>
+<p class="mini-tag" style="left:250px;top:8px;width:220px">05-12 – kita nuoma</p>
+</div>
+<h3 class="mono">tikrintiUzimtuma</h3><p class="txt">Datos ir filialas: nuoma, perkėlimas, techninė priežiūra.</p><p class="txt"><i>„Motociklą reikia grąžinti į filialą Vilnius, nes 2027-05-12 10:00 ten prasideda kita jo nuoma“</i></p></div>
+<div class="card" style="--i:1">
+<div class="mini">
+<svg aria-label="Vairuotojo pažymėjimas: A1 ir A2 kategorijos, A kategorija galioja iki 2027-05-10" width="470" height="150" viewBox="0 0 470 150"><rect x="1" y="1" width="468" height="148" rx="14" fill="#F7F9FB" stroke="#D5DEE6" stroke-width="2"/><rect x="20" y="20" width="76" height="96" rx="8" fill="#D5DEE6"/><circle cx="58" cy="56" r="16" fill="#B8C4D2"/><path d="M32 112 C32 88 84 88 84 112 Z" fill="#B8C4D2"/></svg>
+<p class="mini-l" style="left:116px;top:16px;width:340px">Vairuotojo pažymėjimas</p>
+<p class="mini-chip" style="left:116px;top:70px">A1</p>
+<p class="mini-chip" style="left:186px;top:70px">A2</p>
+<p class="mini-chip mini-bad" style="left:256px;top:70px">A iki 05-10</p>
+</div>
+<h3 class="mono">tikrintiKlientoTeise</h3><p class="txt">Tinkama kategorija, galiojanti visą nuomos laikotarpį.</p><p class="txt"><i>„A kategorija galioja iki 2027-05-10, o nuoma baigiasi 2027-05-12“</i></p></div>
+<div class="card" style="--i:2">
+<div class="mini">
+<svg aria-label="Kaina: 60 € pirma para, 60 € antra para ir 25 € bauda, iš viso 145 €" width="470" height="150" viewBox="0 0 470 150"><rect x="0" y="44" width="191" height="52" rx="8" fill="#0F766E"/><rect x="194" y="44" width="191" height="52" rx="8" fill="#0F766E"/><rect x="388" y="44" width="82" height="52" rx="8" fill="#B45309"/></svg>
+<p class="mini-l" style="left:0px;top:4px;width:180px">1 para</p>
+<p class="mini-l" style="left:194px;top:4px;width:180px">2 para</p>
+<p class="mini-l" style="left:388px;top:4px;width:82px">bauda</p>
+<p class="mini-in" style="left:16px;top:54px;width:160px">60 €</p>
+<p class="mini-in" style="left:210px;top:54px;width:160px">60 €</p>
+<p class="mini-in" style="left:398px;top:54px;width:70px">25 €</p>
+<p class="mini-sum" style="left:200px;top:104px;width:270px">= 145 €</p>
+</div>
+<h3 class="mono">skaiciuotiKaina</h3><p class="txt">Paros pagal tarifą, bauda pagal vėlavimo pakopą.</p><p class="txt"><i>2 paros × 60 € + 25 € bauda = 145 €</i></p></div>
+</div>
+<p class="small">Funkcijos grąžina ne tik „taip / ne“, bet ir priežastį, kurią sistema parodo vartotojui (NFR 1.3.2.4).</p>
+<p class="pg"></p>
+<aside>~1:00
+
+Sistemos struktūros modelyje šakos atitinka procesus P1–P7. Detaliai aprašėme tris funkcijas, kurios saugo verslo taisykles, kurių duomenų bazės apribojimai patys neužtikrina.
+
+Pirma – užimtumo tikrinimas: datos ir filialas, kaip ką tik matėme. Antra – vairuotojo pažymėjimo tikrinimas: kategorija turi tikti motociklui ir galioti visą nuomos laikotarpį; tikrinama rezervuojant ir dar kartą išduodant. Trečia – galutinės kainos skaičiavimas: paros pagal tarifą, galiojusį rezervacijos dieną, ir bauda pagal vėlavimo pakopą; pakopos nesumuojamos.
+
+Svarbu: kiekviena funkcija grąžina ne tik „taip arba ne“, bet ir priežastį, kurią vartotojas mato ekrane. Kabutėse – tikri funkcijų atsakymai iš bandomosios duomenų bazės.</aside>
+</section>

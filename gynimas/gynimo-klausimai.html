@@ -1,0 +1,343 @@
+<title>Brrrūm gynimo klausimai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Išdėstymas: viena skaitymo kolona; viršuje santrauka ir filtrai, toliau grandinė, klausimai, rizikos */
+:root {
+  --bg: #F7F9FB; --surface: #FFFFFF; --ink: #0F172A; --ink2: #475569; --line: #D9E1E8;
+  --accent: #0F766E; --accent-soft: #DDF1EE; --warn: #9A4A08; --warn-soft: #FDF0E1;
+  --hi: #B91C1C; --hi-soft: #FBE7E7; --mid: #8A5A00; --mid-soft: #FBF1D9; --lo: #475569; --lo-soft: #EEF2F5;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1620; --surface: #15202C; --ink: #E6EDF3; --ink2: #A3B1BF; --line: #2A3A4A;
+  --accent: #4FD1C1; --accent-soft: #123A37; --warn: #F2B46B; --warn-soft: #3A2A14;
+  --hi: #F59A9A; --hi-soft: #3E1D1F; --mid: #E8C46A; --mid-soft: #382F15; --lo: #A3B1BF; --lo-soft: #1E2B38; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1620; --surface: #15202C; --ink: #E6EDF3; --ink2: #A3B1BF; --line: #2A3A4A;
+  --accent: #4FD1C1; --accent-soft: #123A37; --warn: #F2B46B; --warn-soft: #3A2A14;
+  --hi: #F59A9A; --hi-soft: #3E1D1F; --mid: #E8C46A; --mid-soft: #382F15; --lo: #A3B1BF; --lo-soft: #1E2B38; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 8px 0 0; }
+p { margin: 0; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lead { color: var(--ink2); margin-top: 8px; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.stat b { font-size: 22px; display: block; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--ink2); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); }
+tr:last-child td { border-bottom: none; }
+.oneline { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
+
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.chip { font: 600 13px var(--sans); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.spacer { flex: 1; }
+.count { font-size: 13px; color: var(--ink2); }
+
+.qs { display: flex; flex-direction: column; gap: 10px; }
+details.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+details.q > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+details.q > summary::-webkit-details-marker { display: none; }
+.n { font: 600 13px var(--mono); color: var(--ink2); min-width: 26px; padding-top: 2px; }
+.qt { flex: 1; min-width: 0; font-weight: 600; }
+.badge { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.b-hi { background: var(--hi-soft); color: var(--hi); }
+.b-mid { background: var(--mid-soft); color: var(--mid); }
+.b-lo { background: var(--lo-soft); color: var(--lo); }
+.ans { padding: 0 14px 14px 50px; display: flex; flex-direction: column; gap: 8px; }
+.src { font-size: 13px; color: var(--ink2); }
+.todo { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-weight: 600; }
+.group-title { margin-top: 14px; }
+
+.risk { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.risks { display: flex; flex-direction: column; gap: 10px; }
+ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 520px) { .ans { padding-left: 14px; } h1 { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+
+<header>
+<p class="eyebrow">Grupinės užduoties gynimas · IGDS · 2026</p>
+<h1>Brrrūm gynimo klausimai</h1>
+<p class="lead">Tikėtini dėstytojo ir kurso draugų klausimai su trumpais atsakymais, kuriuos galima pasakyti garsiai. Atsakymai remiasi tik ataskaita ir <span class="mono">sprendimai.md</span>; kur jų nėra, pažymėta „Reikia sutarti“. Atsakymą parodo paspaudimas ant klausimo – patogu pasitikrinti vienas kitą.</p>
+<div class="stats">
+<div class="stat"><b>35</b><span>klausimai</span></div>
+<div class="stat"><b>18</b><span>aukštos tikimybės</span></div>
+<div class="stat"><b>6</b><span>reikia sutarti</span></div>
+<div class="stat"><b>5</b><span>didžiausios rizikos</span></div>
+</div>
+</header>
+
+<section>
+<h2>Modelių grandinė vienu žvilgsniu</h2>
+<div class="tablewrap"><table>
+<tr><th>Modelis</th><th>ID ir skaičiai</th><th>Kuo remiasi</th></tr>
+<tr><td>Pagrindas (1.1)</td><td>8 problemos, 6 tikslai, 3 vartotojai, 4 analogai</td><td>–</td></tr>
+<tr><td>Reikalavimai (1.2, 1.3, 1.6)</td><td>FR 1.2.1–FR 1.2.5; 14 NFR (išvaizda 3, paprastumas 4, veikimas 3, priežiūra 3, saugumas 2); PR 1.6.1–PR 1.6.4</td><td>FR sprendžia 1.1.1 problemas; PR – iš „Sistemos ribų“</td></tr>
+<tr><td>Panaudos atvejai (1.4)</td><td>3 aktoriai, PA1–PA22: 16 operacijų ir 6 iškviečiami (PA6, PA7, PA12–PA15)</td><td>Aktoriai = vartotojai; kiekvienas PA priklauso FR</td></tr>
+<tr><td>DSD, 0 lygis (1.5.1)</td><td>E1–E3, P1–P7, DS1–DS8, 50 srautų</td><td>E = aktoriai; P grupuoja PA; užimtumą tikrina tik P1</td></tr>
+<tr><td>Loginė ER, Chen (1.5.2)</td><td>16 esybių; silpnos: Išdavimas, Grąžinimas, Baudos pakopa; <code>M:N</code>: „turi teisę“, „perkeliamas“</td><td>Kiekviena esybė priklauso DS</td></tr>
+<tr><td>Fizinė ER ir lentelės (2.1.2, 2.2.2)</td><td>18 lentelių, 29 ryšiai, 3NF su sąmoningu nukrypimu</td><td><code>M:N</code> → tarpinė lentelė, <code>1:N</code> → <code>FK</code></td></tr>
+<tr><td>Struktūros modelis (2.1.1)</td><td>0 – IS, 1 – P1–P7, 2 – 16 operacijų, 3 – iškviečiamos funkcijos</td><td>Šakos – DSD procesai</td></tr>
+<tr><td>Funkcijos (2.2.1)</td><td><code>tikrintiUzimtuma</code> (PA6), <code>tikrintiKlientoTeise</code> (PA7), <code>skaiciuotiKaina</code> (PA13, PA14); užraktas – NFR 1.3.3.3</td><td>Tipai – iš 2.2.2 lentelių</td></tr>
+<tr><td>Ekranai (2.3.2)</td><td>EKRANAS01–EKRANAS05; rezervacija – 3 ekranai</td><td>Pranešimai – iš funkcijų priežasčių</td></tr>
+<tr><td>Testai (3)</td><td>TA1–TA4; 3.1.2 – 5 FR ir 14 NFR su „Kaip tikrinama“</td><td>TA = funkcija + PA + reikalavimai</td></tr>
+<tr><td>Ganto diagrama (1.1.5)</td><td>90 sav. (2026-09-28 – 2028-06-18), 6 etapai, paleidimas 2027-06-07 – 2027-06-13</td><td>Darbai susieti su reikalavimais</td></tr>
+<tr><td>Atsekamumo matrica (1 priedas)</td><td>A – PA1–PA22, B – 14 NFR</td><td>Visa grandinė vienoje lentelėje</td></tr>
+<tr><td>Bandomoji DB (ne ataskaitoje)</td><td><code>make local-tikrinti</code>: 16 patikrų, 24 funkcijų ir 12 ataskaitų atvejų, lygiagreti rezervacija</td><td>Schema = 2.2.2, funkcijos = 2.2.1</td></tr>
+</table></div>
+<p class="oneline"><b>Viena frazė:</b> problema → FR → PA → P (DSD) → DS → esybė → lentelė → schemos funkcija → algoritmo žingsnis → pranešimas ekrane → TA žingsnis → matricos eilutė.</p>
+</section>
+
+<section>
+<h2>Klausimai ir atsakymai</h2>
+<div class="filters" role="toolbar" aria-label="Klausimų filtrai">
+<button class="chip" id="f-all" data-f="all" aria-pressed="true">Visi</button>
+<button class="chip" id="f-hi" data-f="hi" aria-pressed="false">Aukšta tikimybė</button>
+<button class="chip" id="f-todo" data-f="todo" aria-pressed="false">Reikia sutarti</button>
+<span class="spacer"></span>
+<span class="count" id="count"></span>
+<button class="chip" id="toggle" aria-pressed="false">Atverti visus</button>
+</div>
+
+<div class="qs" id="qs">
+
+<h3 class="group-title">A. Pagrindimas ir analogai</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">1</span><span class="qt">Kokią problemą sprendžia sistema?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Dabar rezervacijos priimamos telefonu, el. paštu ir „Facebook“ žinutėmis, o laisvi motociklai tikrinami bendroje „Excel“ lentelėje, kurią pildo visi trys filialai. Todėl būna dvigubų rezervacijų, nėra momentinio patvirtinimo, kaina ir baudos skaičiuojamos ranka. Sistema leidžia klientui pačiam rasti ir rezervuoti motociklą su momentiniu patvirtinimu, tikrina pažymėjimo kategoriją ir leidžia grąžinimą į kitą filialą. Pirmasis tikslas – panaikinti dvigubas rezervacijas.</p>
+<p class="src">1.1.1, 1.1.2</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">2</span><span class="qt">Kodėl analogų keturi, kai šablonas prašo vieno ar dviejų?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Trys Lietuvos įmonės (Bikerent, KuBa Motors, RideRent) rodo, kaip rinka dirba dabar: rezervaciją dažnai tvirtina darbuotojas, ir visur grąžinama tik į tą patį filialą. Ketvirtasis, RentSyst, yra tikras produktas su gamintoju ir viešais įkainiais – jo reikia, kad atsakytume, kodėl nepirkti paruoštos SaaS sistemos.</p>
+<p class="src">1.1.4; spr. 2026-11-18</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">3</span><span class="qt">Kodėl ne paruošta SaaS sistema, pvz., RentSyst?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>„Basic“ planas mūsų parkui kainuotų apie 120 € per mėnesį be PVM. Bet viešai nėra informacijos, ar RentSyst tikrina kategoriją pagal motociklo klasę ir motociklo buvimo vietą grąžinant į kitą filialą, o įmonė šias taisykles nori užtikrinti sistemoje. Nuosava sistema neturi su parku augančio mokesčio, plėtra nepriklauso nuo tiekėjo, duomenys lieka įmonėje. Ekonominis pagrindimas sąmoningai neįtrauktas į darbo apimtį.</p>
+<p class="src">1.1.4 „Kodėl ne paruošta SaaS sistema“; spr. 2026-11-28</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">4</span><span class="qt">Ar UAB „Brrrūm“ tikra įmonė? Iš kur rinkos duomenys?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Užsakovas išgalvotas: 3 filialai, apie 40 motociklų, 15 modelių, sezonas balandis–spalis. Rinkos faktai tikri: 2026-11-18 peržiūrėjome aštuonių Lietuvos nuomos įmonių svetaines. Ankstesnį pavadinimą „MotoNuoma“ pakeitėme, nes jis beveik sutapo su tikra įmone MotoNuoma24.</p>
+<p class="src">1.1.1, šaltiniai [1]–[9]; spr. 2026-11-18, 2026-11-24</p></div></details>
+
+<h3 class="group-title">B. Reikalavimai ir sistemos ribos</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">5</span><span class="qt">Kuo funkcinis reikalavimas skiriasi nuo nefunkcinio?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Funkcinis sako, KĄ sistema daro, pvz., FR 1.2.2 – rezervacija. Nefunkcinis – KAIP ji turi veikti: atsako laikas, pasiekiamumas, saugumas, patogumas. Kiekvieną NFR formulavome išmatuojamai: 2 s esant 300 vartotojų, 99 % pasiekiamumas, ne daugiau kaip 3 ekranai. Kaip kiekvienas tikrinamas – 3.1.2.</p>
+<p class="src">1.3, 3.1.2; teorija – 10 paskaita</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">6</span><span class="qt">Kodėl tik 5 funkciniai reikalavimai?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>FR aprašymas ne ilgesnis kaip 3 sakiniai; jei netelpa – skaidome. Rezervacijos sukūrimas, keitimas ir atšaukimas sudaro vieną FR 1.2.2, nes tai viena veikla su patikslinimais. Smulkesnės funkcijos aprašytos kaip 22 panaudos atvejai.</p>
+<p class="src">1.2, 1.4; spr. 2026-11-18</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">7</span><span class="qt">Kodėl nėra registracijos ir prisijungimo?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Laikome tai bazine funkcija: atskiro FR, panaudos atvejo ir DSD proceso nėra, autentifikacija veikia pagal nutylėjimą. Dėl to iš modelio pašalinome ir nesėkmingų prisijungimų žurnalą bei paskyros blokavimą. Paskyra liko vaidmenims (NFR 1.3.5.1) ir slaptažodžio maišai (NFR 1.3.5.2).</p>
+<p class="src">1.5.1, 1.5.2 „Paskyra“; spr. 2026-11-18</p></div></details>
+
+<details class="q" data-p="hi" data-todo="1"><summary><span class="n">8</span><span class="qt">Kas sąmoningai neįtraukta? Kodėl nėra mokėjimų?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Šioje versijoje už nuomą mokama ir užstatas paliekamas filiale: sistema sumas apskaičiuoja, bet mokėjimo fakto neregistruoja. Neįeina ir mokėjimas dalimis, nuoma organizacijoms, buhalterinė integracija, išsamus pažeidimų registravimas, nuolaidos, mobilioji programėlė. Keturi iš jų aprašyti kaip PR 1.6.1–PR 1.6.4.</p>
+<p class="todo">Reikia sutarti: kodėl neįeina mobilioji programėlė – dokumentuose priežasties nėra (galima remtis tuo, kad sąsaja veikia nuo 360 px, NFR 1.3.1.1).</p>
+<p class="src">1.1.2 „Sistemos ribos“, 1.6; spr. 2026-11-18, 2026-11-19, 2026-11-28</p></div></details>
+
+<h3 class="group-title">C. Panaudos atvejų diagrama</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">9</span><span class="qt">Kas yra «include» ir «extend»? Pavyzdžiai.</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Su «include» bazinis atvejis visada įtraukia kitą: „Rezervuoti motociklą“ (PA2) visada tikrina užimtumą (PA6) ir pažymėjimą (PA7). Su «extend» atvejis papildo bazinį tik esant sąlygai: prie „Įforminti grąžinimą“ (PA10) – bauda [grąžinta pavėluotai] (PA14) ir grąžinimas į kitą filialą (PA15). Rodyklė nuo aktoriaus – aktorius inicijuoja atvejį.</p>
+<p class="src">1.4 „Žymėjimas“, „Paaiškinimai“</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">10</span><span class="qt">Kodėl PA6 ir PA7 neturi aktoriaus? Kodėl nėra atskiro neplanuotos priežiūros ar vėlavimo atvejo?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>PA6, PA7 ir PA12–PA15 yra įtraukiami arba papildantys atvejai – aktorius jų tiesiogiai nepaleidžia. Neplanuota priežiūra – esamų atvejų seka: darbuotojas susisiekia su klientu, perkelia rezervaciją (PA4) arba ją atšaukia (PA5), tada suplanuoja priežiūrą (PA11). Pavėluotas grąžinimas – taip pat: PA8 pažymi vėlavimą, toliau PA4 arba PA5.</p>
+<p class="src">1.4 „Paaiškinimai“; spr. 2026-11-18, 2026-11-19</p></div></details>
+
+<h3 class="group-title">D. Duomenų srautų diagrama</h3>
+
+<details class="q" data-p="hi" data-todo="1"><summary><span class="n">11</span><span class="qt">Kodėl DSD tik 0 lygio, be konteksto diagramos ir gilesnių lygių?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Nubraižėme vieną diagramą „0 lygis“, kaip dėstytojo anksčiau priimtame pavyzdyje: 3 išorinės esybės, 7 procesai, 8 saugyklos. Procesų vidų toliau skaido struktūros modelis (2 ir 3 lygiai) ir 2.2.1 funkcijų algoritmai.</p>
+<p class="todo">Reikia sutarti: esminio argumento (ne tik „kaip pavyzdyje“) dokumentuose nėra.</p>
+<p class="src">1.5.1, 2.1.1; spr. 2026-11-18</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">12</span><span class="qt">Kodėl užimtumą tikrina tik P1?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>P2, P4 ir P6 siunčia P1 motociklą ir laikotarpį ir gauna atsakymą – tai PA6 «include» atitikmuo. Taip DS5–DS7 skaito vienas procesas, o buvimo vietos taisyklė įgyvendinta vienoje vietoje. Bandėme, kad kiekvienas procesas pats skaitytų saugyklas, bet tada beveik visi srautai kirtosi ir diagrama tapo neįskaitoma.</p>
+<p class="src">1.5.1 „Modelio sprendimai“; spr. 2026-11-19</p></div></details>
+
+<h3 class="group-title">E. Loginė ir fizinė ER, normalizacija</h3>
+
+<details class="q" data-p="mid"><summary><span class="n">13</span><span class="qt">Kodėl loginė ER – Cheno žymėjimu, o fizinė – varnos pėda?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Loginiame lygmenyje atskirai matyti esybės, atributai, ryšiai, silpnos esybės ir ryšio atributas „Galioja iki“. Fiziniame – lentelės su raktais ir tipais, o linijų galai rodo kardinalumą ir privalomumą. Išvestinio atributo ženklą (punktyrinę elipsę) paėmėme iš [10].</p>
+<p class="src">1.5.2, 2.1.2; spr. 2026-11-18, 2026-11-19; teorija – 5 paskaita</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">14</span><span class="qt">Kas yra silpna esybė? Kur ji jūsų modelyje?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Silpna esybė neturi savo rakto ir identifikuojama per kitą esybę. Išdavimas ir Grąžinimas identifikuojami per Nuomą (<code>1:1</code>, jų <code>PK</code> kartu yra <code>FK</code> „Nuomos ID“). Baudos pakopa – per tarifą ir dalinį raktą „Vėlavimas nuo (val.)“. Išdavimą ir Grąžinimą atskyrėme, kad Nuomoje nebūtų tuščių laukų, kol motociklas neišduotas.</p>
+<p class="src">1.5.2, 2.2.2</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">15</span><span class="qt">Kaip iš 16 esybių gavote 18 lentelių?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Kiekviena esybė tapo lentele, <code>1:N</code> ir <code>1:1</code> ryšiai – išoriniais raktais. Du <code>M:N</code> ryšiai virto lentelėmis su sudėtiniu <code>PK</code>: „Kliento kategorija“ (su „Galioja iki“) ir „Perkeliamas motociklas“. Iš viso 18 lentelių ir 29 ryšiai.</p>
+<p class="src">2.1.2, 2.2.2</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">16</span><span class="qt">Kokioje normalinėje formoje lentelės? Kur nukrypstate?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>3NF: reikšmės atominės, neraktiniai atributai priklauso tik nuo viso rakto. Gamintoją ir tipą iškėlėme į klasifikatorius, kad „Enduro“ ir „enduro“ nebūtų dvi reikšmės. Sąmoningas nukrypimas – Grąžinimo „Galutinė kaina“ ir „Bauda“: jas galima apskaičiuoti, bet saugome kaip užfiksuotą atsiskaitymą, nes taisyklės gali keistis ir perskaičiuotos sumos nesutaptų su sumokėtomis.</p>
+<p class="src">2.2.2 „Normalizacija“; 1.5.2 „Klasifikatoriai“; teorija – 5 paskaita</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">17</span><span class="qt">Kodėl rezervacija ir nuoma – viena esybė? Kodėl kaina nekopijuojama į Nuomą?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Nuoma turi būseną: rezervuota → aktyvi (PA9) → užbaigta (PA10) arba rezervuota → atšaukta (PA5). Užbaigtos nuomos netrinamos – iš jų daromos ataskaitos. Kaina nekopijuojama, nes Nuoma susieta su tarifu, galiojusiu rezervavimo dieną. Tarifas, pagal kurį jau yra rezervacijų, nekeičiamas: jį uždarome data „Galioja iki“ ir kuriame naują.</p>
+<p class="src">1.5.2; spr. 2026-11-19, 2026-11-28</p></div></details>
+
+<h3 class="group-title">F. Funkcijos ir taisyklės</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">18</span><span class="qt">Paaiškinkite motociklo buvimo vietos taisyklę.</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Nuoma, perkėlimas ir priežiūra – motociklo užimtumo laikotarpiai. Naują galima įrašyti, jei: (1) jis nesutampa su kitais; (2) jo pradžioje motociklas bus tame filiale, kuriame laikotarpis prasideda; (3) jo pabaigoje motociklas bus ten, kur prasideda kitas jo laikotarpis. Pavyzdys: CB500 Hornet rezervuotas nuo 2027-05-12 Vilniuje. Nuomą 05-05–05-08 su grąžinimu į Kauną sistema atmes: „Motociklą reikia grąžinti į filialą Vilnius, nes 2027-05-12 10:00 ten prasideda kita jo nuoma“. Priežiūra vyksta ten, kur motociklas yra, ir jo vietos nekeičia.</p>
+<p class="src">1.5.2, 2.2.1 <code>tikrintiUzimtuma</code>; spr. 2026-11-18</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">19</span><span class="qt">Kaip užtikrinate, kad dvi vienu metu pateiktos rezervacijos nebūtų patvirtintos abi?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Funkcija tik tikrina, transakciją valdo operacija: pradeda transakciją, užrakina motociklo įrašą, kviečia <code>tikrintiUzimtuma</code> (rezervuojant ir <code>tikrintiKlientoTeise</code>), įrašo ir užraktą nuima tik patvirtinusi transakciją. Antroji rezervacija laukia, tada mato pirmąją ir gauna „Motociklas užimtas“. Užraktas nėra duomenų srautas, todėl DSD jo nėra. Tikrina TA4; bandomojoje DB be užrakto įrašomos abi, su užraktu – viena.</p>
+<p class="src">2.2.1 „Naudojimas įrašant laikotarpį“; NFR 1.3.3.3</p></div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">20</span><span class="qt">Kas vyksta, jei klientas vėluoja, o po jo motociklas jau rezervuotas?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Motociklo neišduodame, kol ankstesnė nuoma negrąžinta (PA9). Tvarkaraštyje vėluojanti nuoma pažymima kartu su kitu motociklo laikotarpiu (PA8). Darbuotojas kitą rezervaciją perkelia į kitą motociklą arba atšaukia; jei klientas sutinka palaukti, pakeičia jos pradžią į išdavimo laiką (PA4), todėl kaina už trumpesnį laikotarpį. Privalomo tarpo tarp nuomų neįvedėme: ilgų vėlavimų jis neišsprendžia, o prieinamumą mažina.</p>
+<p class="src">2.2.1 „Pavėluotas grąžinimas“; spr. 2026-11-19</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">21</span><span class="qt">Kaip tikrinama kategorija? Kodėl sistema nežino, kad A apima A2?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Tikriname, ar pažymėjime yra būtent ta kategorija, kurios reikalauja modelis, ir ar jos „Galioja iki“ ne ankstesnė už nuomos pabaigą; galiojimas saugomas kiekvienai kategorijai atskirai. Kokius motociklus leidžia kategorija, nustato teisės aktai, todėl jų nedubliuojame: registruojant pažymimos visos pažymėjimo kategorijos (turint A – ir A1, A2). Tikrinama rezervuojant, keičiant ir dar kartą išduodant.</p>
+<p class="src">1.5.2, 2.2.1 <code>tikrintiKlientoTeise</code>; spr. 2026-11-18, 2026-11-28</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">22</span><span class="qt">Kaip skaičiuojama kaina ir bauda?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Parų skaičius – planuojamas laikotarpis, padalytas iš 24 val. ir suapvalintas į viršų, padauginamas iš paros kainos; pridedama bauda. Grąžinus anksčiau kaina nemažinama, užstatas į ją neįeina. Bauda nesumuojama: taikoma viena pakopa pagal vėlavimo trukmę. Pavyzdys (NC750X, 2 paros po 84 €): laiku – 168 €, 3 val. 33 min. vėliau – 198 €.</p>
+<p class="src">2.2.1 <code>skaiciuotiKaina</code>; spr. 2026-11-19</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">23</span><span class="qt">Kodėl išsamiai aprašytos tik trys funkcijos?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Jose sutelktos sudėtingiausios taisyklės, kurių neišreikši duomenų bazės apribojimais, o jų klaida reikštų dvigubą rezervaciją, nuomą be teisės vairuoti ar neteisingą kainą. Kitos funkcijos daugiausia įveda ir rodo duomenis. Algoritmai suskaidyti į žingsnius, kad kiekvieną atsisakymo priežastį būtų galima susieti su TA.</p>
+<p class="src">2.2.1; spr. 2026-11-19, 2026-11-24</p></div></details>
+
+<h3 class="group-title">G. Testavimas ir atsekamumas</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">24</span><span class="qt">Kodėl tik 4 testavimo atvejai?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>TA sudarėme ten, kur klaidos rizika didžiausia: TA1–TA3 – trims funkcijoms, TA4 – vienalaikėms rezervacijoms (vykdomas automatizuotai, rankiniu būdu to paties momento nepasieksi). Tai atitinka dėstytojo vaizdo įraše duotą patarimą imti porą funkcinių ir vieną nefunkcinį reikalavimą. Kiti PA tikrinami testavimu pagal panaudos atvejus testavimo etape.</p>
+<p class="src">3.2, 3.1.2, 1 priedas; spr. 2026-11-19, 2026-11-20</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">25</span><span class="qt">Kokiu principu testuojate? Kodėl stulpeliai „Pavyko…“ tušti?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Sistemos lygiu per sąsają (juodoji dėžė), o po žingsnių tikriname, kas įrašyta DB (pilkoji dėžė, „Sąlygos po“). Duomenys – ekvivalenčių klasės ir ribinės reikšmės: besiliečiantys laikotarpiai, kategorija, baigianti galioti nuomos pabaigos dieną, vėlavimas ties baudos pakopos riba. Stulpeliai tušti, nes sistema dar nesukurta.</p>
+<p class="src">3, 3.2; teorija – 11 paskaita</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">26</span><span class="qt">Kaip vieno reikalavimo pakeitimas pereina per visus modelius?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Tikras pavyzdys – pažymėjimo tikrinimas išduodant. Papildėme FR 1.2.3; PA diagramoje atsirado PA9 «include» PA7; DSD – srautas P3 → DS4; struktūros modelyje „Įforminti išdavimą“ kviečia pažymėjimo tikrinimą; EKRANAS04 išdavimo formoje – pažymėjimo blokas; TA2 – naujas žingsnis; matricoje pasikeitė PA9 eilutė. ER nepasikeitė, nes „Kliento kategorija“ jau buvo.</p>
+<p class="src">spr. 2026-11-28</p></div></details>
+
+<h3 class="group-title">H. Dizainas</h3>
+
+<details class="q" data-p="mid"><summary><span class="n">27</span><span class="qt">Kodėl maketai – HTML, o ne draw.io?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Statiniai HTML ir CSS puslapiai su vienu bendru stiliaus failu, nufotografuoti 360 ir 1280 px pločiu. Draw.io eskizai neparodo spalvų, šrifto ir kaip išdėstymas keičiasi siaurame ekrane. Vienas stiliaus failas įgyvendina NFR 1.3.1.2, du pločiai – NFR 1.3.1.1, rezervacijos kelias EKRANAS01 → EKRANAS02 → EKRANAS03 – 3 ekranai (NFR 1.3.2.3).</p>
+<p class="src">2.3.2; spr. 2026-11-19</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">28</span><span class="qt">Kodėl paieškoje kortelė – modeliui, o rezervuojamas konkretus motociklas?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Klientas renkasi modelį, todėl vienodų motociklų kortelės tik kartotųsi; nuotrauka ir charakteristikos priskirtos modeliui. Rezervuojant sistema parenka laisvą to modelio motociklą, atitinkantį sąlygas (pvz., leidimą išvažiuoti į užsienį). Užimtumas tikrinamas kiekvienam motociklui.</p>
+<p class="src">NFR 1.3.1.3, 2.3.2 EKRANAS01</p></div></details>
+
+<h3 class="group-title">I. Ganto diagrama ir diegimas</h3>
+
+<details class="q" data-p="hi"><summary><span class="n">29</span><span class="qt">Kodėl 90 savaičių ir kodėl staigus perėjimas?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Visi šeši etapai: analizė 6, projektavimas 4, programavimas 9, testavimas 14 (prasideda paskutinę programavimo savaitę), diegimas 5, veikimas ir priežiūra 53 savaitės, iš jų 52 – garantinė priežiūra. Iš keturių perėjimo būdų pasirinkome staigų: lygiagrečiai pildant dvi rezervacijų vietas vėl atsirastų dvigubos rezervacijos. Riziką mažina išbandytas duomenų perkėlimas, UAT su perkeltais duomenimis ir garantinė priežiūra.</p>
+<p class="src">1.1.5; spr. 2026-11-20, 2026-11-28</p></div></details>
+
+<details class="q" data-p="mid"><summary><span class="n">30</span><span class="qt">Mokymai 2 savaites, o NFR 1.3.2.2 – „ne ilgiau kaip 3 val.“ Ar neprieštarauja?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Ne. 3 val. – vieno darbuotojo mokymas, 2 savaitės – visų trijų filialų mokymo laikotarpis. Mokoma kiekviename filiale atskirai, mažomis grupėmis, kad nė vienas filialas nesustotų sezono metu.</p>
+<p class="src">1.1.5; spr. 2026-11-28</p></div></details>
+
+<details class="q" data-p="lo" data-todo="1"><summary><span class="n">31</span><span class="qt">Kodėl pradžia 2026-09-28? Ar realu suprogramuoti per 9 savaites?</span><span class="badge b-lo">žema</span></summary><div class="ans">
+<p>Pradžią parinkome taip, kad techninio projekto suderinimas (2.5) sutaptų su gynimo savaite (2026-11-30 – 2026-12-06). Programavimo darbai iš dalies lygiagretūs: DB ir tikrinimo funkcijos 4 sav., serverio dalis 8, sąsaja 7, prieiga pagal vaidmenis – paskutinės 3.</p>
+<p class="todo">Reikia sutarti: komandos dydžio ir darbo sąnaudų dokumentuose nėra.</p>
+<p class="src">1.1.5; spr. 2026-11-20, 2026-11-29</p></div></details>
+
+<h3 class="group-title">J. Grupinis darbas ir įrankiai</h3>
+
+<details class="q" data-p="hi" data-todo="1"><summary><span class="n">32</span><span class="qt">Kaip pasidalijote darbą?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p class="todo">Reikia sutarti: dokumentuose nėra. Kiekvienas turi mokėti pats paaiškinti bet kurį artefaktą, ypač buvimo vietos taisyklę ir užraktą.</p>
+</div></details>
+
+<details class="q" data-p="hi"><summary><span class="n">33</span><span class="qt">Kam reikalinga bandomoji DB? Ar tai jau realizacija?</span><span class="badge b-hi">aukšta</span></summary><div class="ans">
+<p>Ne realizacija, o savikontrolė: PostgreSQL schema pagal fizinį modelį su išgalvotais duomenimis (būsena 2026-11-19 12:00). Ją tikrina 16 taisyklių patikrų, 24 funkcijų ir 12 ataskaitų atvejų bei lygiagrečios rezervacijos pavyzdys. Ja patikrinome, kad schema veikia ir kad funkcijų pavyzdžiai, TA ir maketų duomenys teisingi; sąsajos nėra. Ataskaitoje DBVS nepasirinkta – tik SQL standarto tipai. SQLite atmetėme, nes ji netikrina tipų, ilgių ir išorinių raktų.</p>
+<p class="src">2.2.2, 2 priedas; spr. 2026-11-19, 2026-11-25, 2026-11-28</p></div></details>
+
+<details class="q" data-p="mid" data-todo="1"><summary><span class="n">34</span><span class="qt">Kokius įrankius naudojote?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Diagramos – draw.io (šaltiniai <code>.drawio</code>, eksportuoti PNG), Ganto diagrama – Excel pagal dėstytojo pavyzdį, maketai – HTML ir CSS, bandomoji DB – PostgreSQL ir Docker. Viskas – Git saugykloje GitHub'e, po kiekvienu paveikslu – nuoroda į šaltinį. Ataskaita surenkama skriptu iš Markdown teksto į šablono kopiją.</p>
+<p class="todo">Reikia sutarti: ar ir kaip minėti DI įrankius (viešame README minimi Claude Code agentai).</p>
+<p class="src">spr. 2026-11-19, 2026-11-20</p></div></details>
+
+<details class="q" data-p="mid" data-todo="1"><summary><span class="n">35</span><span class="qt">Kur jūsų darbas silpniausias?</span><span class="badge b-mid">vidutinė</span></summary><div class="ans">
+<p>Užfiksuoti ribojimai, kuriuos galima įvardyti patiems: ekonominis pagrindimas neįeina; apie RentSyst kategorijų tikrinimą viešų duomenų nėra; ne visi PA turi TA; NFR 1.3.4.3 matuojamas tik veikimo etape; mokėjimo faktas neregistruojamas.</p>
+<p class="todo">Reikia sutarti: vieną atsakymą, kurį sakysite.</p>
+<p class="src">1.1.4, 3.1.2, 1 priedas, 1.1.2</p></div></details>
+
+</div>
+</section>
+
+<section>
+<h2>Didžiausios rizikos</h2>
+<div class="risks">
+<div class="risk"><p><b>1. Darbo pasidalijimas ir DI įrankiai.</b> Kas ką darė, neužrašyta, o viešas README mini Claude Code. Reikia vieno bendro atsakymo, ir kiekvienas turi pats paaiškinti bet kurį artefaktą.</p></div>
+<div class="risk"><p><b>2. „Tai jūs vis dėlto programavote?“</b> Bandomoji DB nėra ataskaitos dalis, bet 2 priedo ataskaitos sugeneruotos iš jos. Atsakymas – 33 klausimas: savikontrolė, ne realizacija; DBVS ataskaitoje nepasirinkta.</p></div>
+<div class="risk"><p><b>3. Normalizacija.</b> Kaip nukrypimas nurodytos tik „Galutinė kaina“ ir „Bauda“. Gali paklausti apie Nuomos „Tarifo ID“ (išvedamas iš modelio ir rezervacijos datos) ar Motociklo „Filialo ID“ ir „Rida“ (dabartinė būsena iš istorijos). „Rida“ paaiškinta 1.5.2, kitiems paruošti atsakymą.</p></div>
+<div class="risk"><p><b>4. Argumentai „kaip paskaitoje“.</b> Kodėl DSD tik 0 lygis, kodėl Chen – dokumentuose tik nuoroda į pavyzdį. Paruošti po vieną esminį sakinį.</p></div>
+<div class="risk"><p><b>5. Ganto diagramos realumas.</b> 9 programavimo savaitės, bet komandos dydžio ir sąnaudų nėra.</p></div>
+<div class="risk"><p><b>Dar nesutarta:</b> kodėl neįeina mobilioji programėlė; ką vadinti silpniausia vieta; paieškos našumas – <code>tikrintiUzimtuma</code> kviečiama kiekvienam motociklui, o NFR 1.3.3.1 reikalauja 2 s esant 300 vartotojų.</p></div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  const items = [...document.querySelectorAll('details.q')];
+  const groups = [...document.querySelectorAll('.group-title')];
+  const chips = [...document.querySelectorAll('[data-f]')];
+  const count = document.getElementById('count');
+  const toggle = document.getElementById('toggle');
+  let filter = 'all';
+  try { filter = localStorage.getItem('brrrum-filtras') || 'all'; } catch (e) {}
+
+  function apply() {
+    let shown = 0;
+    items.forEach(d => {
+      const ok = filter === 'all' || (filter === 'hi' && d.dataset.p === 'hi') || (filter === 'todo' && d.dataset.todo === '1');
+      d.hidden = !ok; if (ok) shown++;
+    });
+    groups.forEach(g => {
+      let el = g.nextElementSibling, any = false;
+      while (el && !el.classList.contains('group-title')) { if (el.matches('details.q') && !el.hidden) any = true; el = el.nextElementSibling; }
+      g.hidden = !any;
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filter)));
+    count.textContent = shown + ' iš ' + items.length;
+  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    filter = c.dataset.f; try { localStorage.setItem('brrrum-filtras', filter); } catch (e) {}
+    apply();
+  }));
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-pressed') !== 'true';
+    items.forEach(d => { if (!d.hidden) d.open = open; });
+    toggle.setAttribute('aria-pressed', String(open));
+    toggle.textContent = open ? 'Suskleisti visus' : 'Atverti visus';
+  });
+  apply();
+})();
+</script>
