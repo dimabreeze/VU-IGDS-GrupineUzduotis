@@ -22,7 +22,7 @@ TIKRINTI_TESTUS  := awk -F'|' '{print} $$5 != "t" {klaida = 1} END {if (klaida) 
 
 .DEFAULT_GOAL := help
 .PHONY: help db-up db-down db-reset db-psql db-patikra db-testai db-lygiagreti db-ataskaitu-testai db-ataskaitos \
-        db-tikrinti local-tikrinti local-ataskaitos ataskaitu-pavyzdziai duomenys iliustracijos diagramos gynimo-diagramos dizainas ataskaita visi
+        db-tikrinti local-tikrinti local-ataskaitos ataskaitu-pavyzdziai duomenys iliustracijos diagramos gynimo-diagramos gynimo-pptx dizainas ataskaita visi
 
 help: ## Šis sąrašas
 	@echo "Naudojimas: make <tikslas>"
@@ -131,6 +131,10 @@ diagramos: ## Eksportuoti visas diagramas į PNG (draw.io)
 gynimo-diagramos: ## Gynimo skaidrių diagramų kopijos ir PNG (gynimas/diagramos/, iš 09-dsd ir 08-loginis-er)
 	@command -v drawio >/dev/null || { echo "Nerastas drawio (brew install --cask drawio)"; exit 1; }
 	@python3 irankiai/gynimo_diagramos.py
+
+gynimo-pptx: ## 10 minučių gynimo skaidrės PowerPoint formatu su paspaudimų animacijomis (gynimas/skaidres-4/skaidres-4.pptx)
+	@command -v uv >/dev/null || { echo "Nerastas uv (brew install uv)"; exit 1; }
+	@uv run -q --with python-pptx python3 irankiai/skaidres_pptx.py gynimas/skaidres-4 gynimas/skaidres-4/skaidres-4.pptx
 
 dizainas: ## Eksportuoti dizaino maketus į PNG (Google Chrome, Node.js ≥ 22, internetas šriftui)
 	@command -v node >/dev/null || { echo "Nerastas Node.js"; exit 1; }

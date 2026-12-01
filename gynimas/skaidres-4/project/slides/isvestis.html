@@ -1,0 +1,39 @@
+<section id="isvestis" class="alt">
+<div class="head">
+<p class="eyebrow">Bandomoji duomenų bazė · make db-lygiagreti</p>
+<h2>Be užrakto – dvi, su užraktu – viena</h2>
+</div>
+<div class="split" style="align-items:flex-start;gap:40px">
+<div class="code term2 t24" style="flex:0 0 1110px;box-sizing:border-box">
+<p>make db-lygiagreti</p>
+<div class="blk fragment" data-fragment-index="1">
+<p class="h">== Be užrakto (tik palyginimui)</p>
+<p>Klientas 1:</p>
+<p>&#160;&#160;&#160;&#160;&#160;684 |</p>
+<p>Klientas 2:</p>
+<p>&#160;&#160;&#160;&#160;&#160;685 |</p>
+</div>
+<div class="blk fragment" data-fragment-index="2">
+<p class="h">== Su užraktu (taip veikia sistema)</p>
+<p>Klientas 1:</p>
+<p>&#160;&#160;&#160;&#160;&#160;686 |</p>
+<p>Klientas 2:</p>
+<p class="r">&#160;&#160;| Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)</p>
+</div>
+</div>
+<div class="col">
+<img class="fig fragment" data-fragment-index="2" src="/_blob/a4d5083f853c6c6dc7059613a78e003f" alt="Dvi vienu metu pateiktos rezervacijos: A užrakina motociklo įrašą, tikrina ir įrašo; B laukia, tada tikrina ir gauna „Motociklas užimtas“" style="width:514px;height:370px">
+<p class="cap fragment" data-fragment-index="2">Operacija: užrakina, tikrina, įrašo, nuima užraktą (2.2.1)</p>
+<p class="add fragment" data-fragment-index="2">NFR 1.3.3.3 · TA4</p>
+</div>
+</div>
+<p class="pg"></p>
+<img class="moto" src="/_blob/ea7123f1aa4a8827eb218b92c27fc663" alt="">
+<aside>8 blokas · A · 2 paspaudimai. Bandomosios duomenų bazės išvestis (make local-tikrinti, paleista 2026-11-30); gyvos demonstracijos nėra.
+
+A: Tai parodė bandomoji duomenų bazė, kurią sukūrėme pagal fizinį modelį.
+▶ 1 paspaudimas
+Be užrakto įrašytos abi rezervacijos.
+▶ 2 paspaudimas
+Su užraktu pirmam klientui – rezervacijos numeris, antram – „Motociklas užimtas 2027-05-05 10:00 – 2027-05-08 10:00 (nuoma)“. Tai NFR 1.3.3.3 ir TA4.</aside>
+</section>

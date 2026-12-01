@@ -1,0 +1,85 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T09:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Brrrūm IS gynimas – 10 minučių versija",
+  "cover": "kvietimas",
+  "order": [
+    "kvietimas",
+    "grafikas",
+    "siandiena",
+    "problemos",
+    "rinka",
+    "maziausia",
+    "scen-1",
+    "uve52",
+    "taisykle",
+    "dsd-4",
+    "dar-trys",
+    "scen-5",
+    "du-klientai",
+    "isvestis",
+    "dsd-8",
+    "visas",
+    "is-tikruju",
+    "tvirtinti",
+    "demo",
+    "sutapimas",
+    "loginis-er",
+    "fizinis-er",
+    "struktura",
+    "tvarkarastis",
+    "ataskaita",
+    "kategorija",
+    "bauda",
+    "ismeme",
+    "pa9",
+    "po-parasu"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Posėdžio pradžia: kvietimas ir projekto grafikas (0 blokas).",
+      "start": "kvietimas"
+    },
+    "s2": {
+      "description": "Užsakovo šiandiena, rinka ir mažiausia sistema (1–3 blokai).",
+      "start": "siandiena"
+    },
+    "s3": {
+      "description": "Scenarijai: duomenų srautų diagrama auga iki visos; kulminacija – dvi vienu metu pateiktos rezervacijos ir patikra (4–8, 11 blokai).",
+      "start": "scen-1"
+    },
+    "s4": {
+      "description": "Visas vaizdas, mūsų darbas ir prašymas tvirtinti (10, 13, 12 ir 14 blokai).",
+      "start": "visas"
+    },
+    "s5": {
+      "description": "Atsarginės skaidrės klausimams, įskaitant kelias iš pilnos versijos.",
+      "start": "demo"
+    }
+  },
+  "faces": {
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "instrument-sans": {
+      "family": "Instrument Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

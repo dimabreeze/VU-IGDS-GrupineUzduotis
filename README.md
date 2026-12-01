@@ -67,6 +67,7 @@ Savikontrolei sukurta PostgreSQL duomenų bazė su išgalvotais duomenimis (atas
 | `make duomenys` | Iš naujo sugeneruoja `duomenys.sql` |
 | `make iliustracijos` | Iš naujo sugeneruoja funkcijų taisyklių iliustracijas (`artefaktai/08-buvimo-vietos-taisykle.drawio`, `12-sutapimas`, `12-lygiagreti-rezervacija`, `12-pavelavimas`) skriptu `irankiai/iliustracijos.py` |
 | `make diagramos` | Eksportuoja visas `.drawio` diagramas į PNG (ER diagramos – mastelis 1.5, iliustracijos – 3, kitos – 2) |
+| `make gynimo-pptx` | Surenka 10 minučių gynimo skaidres PowerPoint formatu `gynimas/skaidres-4/skaidres-4.pptx`: kiekviena skaidrė – kadrai kiekvienam paspaudimui, kitas kadras atsiranda paspaudus, kalbėtojo pastabos perkeliamos (tekstas – paveikslas; į saugyklą nekeliama) |
 | `make gynimo-diagramos` | Sukuria gynimo skaidrių diagramų kopijas `gynimas/diagramos/` (iš `09-dsd` ir `08-loginis-er`, originalai nekeičiami) ir eksportuoja jas į PNG |
 | `make dizainas` | Eksportuoja sąsajos maketus (`artefaktai/13-dizainas/*.html`) į PNG per Google Chrome (reikia Node.js ≥ 22 ir interneto šriftui Inter) |
 | `make ataskaita` | Surenka ataskaitą: `.docx` ir PDF per Microsoft Word (žr. „Ataskaitos surinkimas“) |

@@ -66,7 +66,7 @@ p { font-size: 32px; line-height: 1.35; margin: 0; }
 
 .pg {
   position: absolute;
-  right: 128px;
+  right: 204px;
   bottom: 64px;
   width: 200px;
   font-size: 24px;
@@ -162,10 +162,6 @@ table.t tr.us { background: var(--teal-soft); }
 section.cover { background: var(--dark); justify-content: space-between; }
 section.cover h1 { font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -6px; color: var(--on-dark); margin: 0; }
 section.cover .head { width: 900px; }
-.map { position: absolute; left: 1100px; top: 236px; width: 692px; height: 520px; animation: rise 700ms ease-out 250ms both; }
-.map svg { position: absolute; left: 0; top: 40px; width: 692px; height: 460px; }
-.map .city { position: absolute; width: 130px; font-size: 28px; font-weight: 600; color: var(--on-dark); }
-.map .route { position: absolute; left: 196px; top: 0; width: 380px; font-size: 24px; color: #5EEAD4; text-align: center; }
 section.cover .sub { font-size: 40px; line-height: 1.25; color: var(--on-dark2); }
 section.cover .eyebrow { color: #5EEAD4; }
 section.cover .who { font-size: 32px; color: var(--on-dark); }
@@ -451,3 +447,23 @@ section.real .pg { color: var(--on-dark2); }
 .lg .ok2, .lg .hl2 { font-size: 34px; }
 .lg .new { font-size: 36px; }
 .term2.t24 p { font-size: 24px; }
+
+/* motociklo piešinys: kuo arčiau pabaigos, tuo labiau išpieštas (6 etapai) */
+/* apatinis dešinysis kampas, apatinėje paraštėje (160 px); paveikslas tik mažinamas (224 × 196 → 168 × 147), ne didinamas */
+.moto { position: absolute; right: 20px; bottom: 8px; width: 168px; height: 147px; pointer-events: none; }
+section.real .moto, section.statement .moto { filter: invert(1); }
+section.cover .eskizas { position: absolute; left: 1240px; top: 250px; width: 452px; height: 442px; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); animation: rise 700ms ease-out 250ms both; }
+
+/* scenarijų viršeliai (pereinamosios skaidrės): paveikslai neištempiami, popierius – baltas, kraštai išblukinti, uždedami „multiply“ */
+section.scover { flex-direction: row; align-items: center; gap: 72px; }
+section.scover .pics { display: flex; gap: 24px; align-items: center; flex: 0 0 auto; }
+section.scover .pics img { display: block; mix-blend-mode: multiply; }
+section.scover .stxt { display: flex; flex-direction: column; gap: 24px; }
+section.scover h2 { font-size: 76px; letter-spacing: -1.5px; }
+section.scover .lead { font-size: 36px; line-height: 1.3; }
+/* du klientai (1 ir 8 blokai) */
+.kl { display: flex; align-items: center; gap: 24px; }
+.kl img { height: 260px; flex: 0 0 auto; mix-blend-mode: multiply; }
+.kl img.fragment { opacity: 0; transition: opacity 400ms ease-out; }
+.kl img.fragment.visible { opacity: 1; }
+.kl .point { margin-left: 24px; }
