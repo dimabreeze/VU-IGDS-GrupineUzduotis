@@ -66,7 +66,7 @@ p { font-size: 32px; line-height: 1.35; margin: 0; }
 
 .pg {
   position: absolute;
-  right: 204px;
+  right: 240px;
   bottom: 64px;
   width: 200px;
   font-size: 24px;
@@ -448,10 +448,11 @@ section.real .pg { color: var(--on-dark2); }
 .lg .new { font-size: 36px; }
 .term2.t24 p { font-size: 24px; }
 
-/* motociklo piešinys: kuo arčiau pabaigos, tuo labiau išpieštas (6 etapai) */
-/* apatinis dešinysis kampas, apatinėje paraštėje (160 px); paveikslas tik mažinamas (224 × 196 → 168 × 147), ne didinamas */
-.moto { position: absolute; right: 20px; bottom: 8px; width: 168px; height: 147px; pointer-events: none; }
-section.real .moto, section.statement .moto { filter: invert(1); }
+/* motociklo piešinys: kuo arčiau pabaigos, tuo labiau išpieštas (12 etapų) */
+/* apatinis dešinysis kampas, apatinėje paraštėje (160 px); paveikslas tik mažinamas (256 × 196 → 192 × 147), ne didinamas;
+   puslapio numeris (.pg, right: 240px) baigiasi 28 px kairiau piešinio; ant fono – „multiply“, tamsiose skaidrėse – invertuotas ir „screen“ */
+.moto { position: absolute; right: 20px; bottom: 8px; width: 192px; height: 147px; pointer-events: none; mix-blend-mode: multiply; }
+section.real .moto, section.statement .moto { filter: invert(1); mix-blend-mode: screen; }
 section.cover .eskizas { position: absolute; left: 1240px; top: 250px; width: 452px; height: 442px; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); animation: rise 700ms ease-out 250ms both; }
 
 /* scenarijų viršeliai (pereinamosios skaidrės): paveikslai neištempiami, popierius – baltas, kraštai išblukinti, uždedami „multiply“ */
@@ -471,3 +472,10 @@ section.scover .lead { font-size: 36px; line-height: 1.3; }
 /* 10 min.: pirmo plano schema ant duomenų srautų diagramos (skaidrė „Dar trys“) – vienas paveikslas,
    šaltinis gynimas/vaizdai/pirmas-planas.html; trečiu paspaudimu ją uždengia kitas diagramos paveikslas */
 .dbox img.ovl { left: 24px; top: 24px; width: 640px; height: 300px; border: none; border-radius: 14px; background: none; box-shadow: 0 8px 32px rgba(30, 41, 59, 0.18); }
+
+/* 10 min.: Ganto diagrama dviem dalimis (gynimas/diagramos/ganto-1.png, ganto-2.png, irankiai/gynimo_ganto.py), abi tuo pačiu masteliu */
+.gant1 { position: relative; flex: 0 0 auto; }
+.gant1 img { display: block; background: #FFFFFF; }
+.gant1 svg { position: absolute; left: 0; top: 0; }
+.gant1 .tagp { position: absolute; font-size: 24px; line-height: 1.3; font-weight: 700; color: #F7FBFA; background: var(--teal); border-radius: 999px; padding: 6px 16px; white-space: nowrap; }
+img.gant2 { display: block; background: #FFFFFF; flex: 0 0 auto; }

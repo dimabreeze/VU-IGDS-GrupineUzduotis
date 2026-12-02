@@ -131,6 +131,7 @@ diagramos: ## Eksportuoti visas diagramas į PNG (draw.io)
 gynimo-diagramos: ## Gynimo skaidrių diagramų kopijos ir PNG (gynimas/diagramos/, iš 09-dsd ir 08-loginis-er)
 	@command -v drawio >/dev/null || { echo "Nerastas drawio (brew install --cask drawio)"; exit 1; }
 	@python3 irankiai/gynimo_diagramos.py
+	@uv run -q --with pillow python3 irankiai/gynimo_ganto.py
 
 gynimo-pptx: ## 10 minučių gynimo skaidrės PowerPoint formatu su paspaudimų animacijomis (gynimas/skaidres-4/skaidres-4.pptx)
 	@command -v uv >/dev/null || { echo "Nerastas uv (brew install uv)"; exit 1; }
