@@ -20,6 +20,8 @@ import re
 import sys
 
 SAKNIS = pathlib.Path(__file__).resolve().parent.parent
+# paveikslas, kurio failo nėra, pakeičiamas permatomu 1 × 1 GIF
+TUSCIAS = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 PAGRINDAS = """* { margin: 0 } body { font: 32px/1.2 sans-serif; background: #777 }
 body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important;
@@ -48,7 +50,11 @@ def main():
         blob = m.group(1)
         if blob not in vaizdai:
             sys.exit(f'KLAIDA: paveikslo {blob} nėra gynimas/vaizdai.json')
-        return 'file://' + str(SAKNIS / vaizdai[blob])
+        failas = SAKNIS / vaizdai[blob]
+        if not failas.exists():
+            # svetimi paveikslai (gynimas/vaizdai/svetimi/) ištrinti – jų vietoje tuščia
+            return TUSCIAS
+        return 'file://' + str(failas)
 
     skaidres = []
     for sid in tik or rinkinys['order']:

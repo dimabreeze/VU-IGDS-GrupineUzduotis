@@ -30,6 +30,8 @@ from pptx import Presentation
 from pptx.util import Emu
 
 SAKNIS = pathlib.Path(__file__).resolve().parent.parent
+# skaidrėje paveikslas, kurio failo nėra, pakeičiamas permatomu 1 × 1 GIF
+TUSCIAS = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 sys.path.insert(0, str(SAKNIS / 'irankiai'))
 from skaidriu_perziura import PAGRINDAS  # noqa: E402
 
@@ -125,12 +127,18 @@ def main():
     sriftai = ''.join(f'<link rel="stylesheet" href="{f["href"]}">'
                       for f in {f['href']: f for f in rinkinys['faces'].values() if 'href' in f}.values())
 
+    nera = set()
+
     def paveikslas(m):
         if m.group(1) not in vaizdai:
             sys.exit(f'KLAIDA: paveikslo {m.group(1)} nėra gynimas/vaizdai.json')
         failas = SAKNIS / vaizdai[m.group(1)]
         if not failas.exists():
-            sys.exit(f'KLAIDA: nėra failo {failas}')
+            # svetimi paveikslai (gynimas/vaizdai/svetimi/) ištrinti – jų vietoje tuščia
+            if failas not in nera:
+                nera.add(failas)
+                print(f'Įspėjimas: nėra failo {failas.relative_to(SAKNIS)} – vietoje paveikslo tuščia', file=sys.stderr)
+            return TUSCIAS
         return 'file://' + str(failas)
 
     darbai, skaidres = [], []

@@ -11,9 +11,7 @@ Thumbs.db
 # Claude Code subagentų worktree
 .claude/worktrees/
 
-# Gynimo skaidrių svetimi paveikslai – į viešą saugyklą nekeliami (tik vietoje ir artefakte)
+# Svetimi paveikslai (teisių į juos neturime) – 2026-12-04 ištrinti; jei vėl atsirastų, į viešą saugyklą nekeliami
 gynimas/vaizdai/svetimi/
-# PPTX su svetimais paveikslais – surenkamas `make gynimo-pptx`
-gynimas/skaidres-*/*.pptx
 
 __pycache__/
